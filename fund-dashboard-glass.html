@@ -6,76 +6,70 @@
 <title>2026Q2 · 场外基金投资看板</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
   /* ============================================================
-     Liquid Glass Design System — 场外基金投资决策看板
-     Aesthetic: premium corporate, light glassmorphism, airy depth
+     Liquid Glass Design System v4 — Apple/Stripe Aesthetic
+     Principles: generous whitespace, typographic clarity,
+     physical tactility, restrained decoration
      ============================================================ */
 
   :root {
-    /* --- Surface & Background --- */
-    --bg-base:        hsl(220 20% 97%);
-    --bg-wash:        hsl(220 25% 98%);
-    --bg-mesh:        hsl(222 18% 95%);
+    /* --- Surface --- */
+    --bg-base:        hsl(240 5% 96%);
 
-    /* --- Glass Tiers (lower opacity = more transparency = visible glass) --- */
-    --glass-strong:   hsl(0 0% 100% / 0.52);
-    --glass-medium:   hsl(0 0% 100% / 0.38);
-    --glass-light:    hsl(0 0% 100% / 0.28);
-    --glass-border:   hsl(0 0% 100% / 0.35);
-    --glass-blur:     24px;
-    --glass-blur-sm:  16px;
+    /* --- Glass (2 tiers) --- */
+    --glass-strong:   hsl(0 0% 100% / 0.62);
+    --glass-medium:   hsl(0 0% 100% / 0.45);
+    --glass-blur:     22px;
+    --glass-blur-sm:  14px;
 
-    /* --- Accent — refined indigo --- */
-    --accent:         hsl(243 75% 59%);
-    --accent-soft:    hsl(243 75% 94%);
-    --accent-muted:   hsl(243 40% 72%);
-    --accent-deep:    hsl(243 65% 42%);
+    /* --- Accent --- */
+    --accent:         hsl(246 70% 58%);
+    --accent-soft:    hsl(246 70% 94%);
+    --accent-deep:    hsl(246 60% 42%);
 
     /* --- Semantic --- */
-    --danger:         hsl(0 72% 51%);
-    --danger-soft:    hsl(0 72% 94%);
-    --warning:        hsl(38 92% 50%);
-    --warning-soft:   hsl(38 92% 93%);
-    --success:        hsl(142 60% 42%);
-    --success-soft:   hsl(142 60% 93%);
-    --info:           hsl(200 70% 50%);
-    --info-soft:      hsl(200 70% 93%);
+    --danger:         hsl(0 70% 50%);
+    --danger-soft:    hsl(0 70% 94%);
+    --warning:        hsl(38 90% 48%);
+    --warning-soft:   hsl(38 90% 93%);
+    --success:        hsl(142 55% 42%);
+    --success-soft:   hsl(142 55% 93%);
+    --info:           hsl(200 65% 50%);
+    --info-soft:      hsl(200 65% 93%);
 
-    /* --- A-share tradition: red = up, green = down --- */
-    --up:             hsl(0 72% 51%);
-    --down:           hsl(142 60% 42%);
+    /* --- A-share: red=up, green=down --- */
+    --up:             hsl(0 70% 50%);
+    --down:           hsl(142 55% 42%);
 
     /* --- Text --- */
-    --text-primary:   hsl(222 20% 12%);
-    --text-secondary: hsl(220 12% 46%);
-    --text-muted:     hsl(220 10% 62%);
-    --text-inverse:   hsl(0 0% 98%);
+    --text-primary:   hsl(240 8% 12%);
+    --text-secondary: hsl(240 5% 42%);
+    --text-muted:     hsl(240 4% 56%);
 
     /* --- Typography --- */
-    --ff-display:     'Sora', 'PingFang SC', 'Microsoft YaHei', sans-serif;
-    --ff-body:        'PingFang SC', 'Microsoft YaHei', 'Hiragino Sans GB', -apple-system, sans-serif;
+    --ff-display:     'Inter', 'PingFang SC', 'Microsoft YaHei', -apple-system, sans-serif;
+    --ff-body:        'Inter', 'PingFang SC', 'Microsoft YaHei', -apple-system, sans-serif;
     --ff-mono:        'JetBrains Mono', 'SF Mono', 'Consolas', monospace;
 
-    /* --- Spacing scale (4dp) --- */
-    --sp-1:  4px;   --sp-2:  8px;   --sp-3:  12px;  --sp-4:  16px;
-    --sp-5:  20px;  --sp-6:  24px;  --sp-8:  32px;  --sp-10: 40px;
-    --sp-12: 48px;  --sp-16: 64px;
+    /* --- Spacing (6dp scale) --- */
+    --sp-1:  6px;   --sp-2:  12px;  --sp-3:  18px;  --sp-4:  24px;
+    --sp-5:  30px;  --sp-6:  36px;  --sp-8:  48px;  --sp-10: 60px;
+    --sp-12: 72px;
 
     /* --- Radius --- */
-    --r-sm:  10px;  --r-md:  16px;  --r-lg:  22px;  --r-xl:  28px;
+    --r-sm:  12px;  --r-md:  18px;  --r-lg:  24px;  --r-xl:  32px;
 
     /* --- Shadows --- */
-    --shadow-xs:  0 1px 2px hsl(220 20% 0% / 0.04);
-    --shadow-sm:  0 2px 8px hsl(220 20% 0% / 0.06);
-    --shadow-md:  0 8px 24px hsl(220 20% 0% / 0.07), 0 2px 6px hsl(220 20% 0% / 0.04);
-    --shadow-lg:  0 16px 40px hsl(220 20% 0% / 0.09), 0 4px 12px hsl(220 20% 0% / 0.05);
-    --shadow-glow: 0 0 0 3px hsl(243 75% 59% / 0.15);
+    --shadow-xs:  0 1px 2px hsl(240 8% 0% / 0.04);
+    --shadow-sm:  0 1px 4px hsl(240 8% 0% / 0.05), 0 4px 8px hsl(240 8% 0% / 0.04);
+    --shadow-md:  0 2px 8px hsl(240 8% 0% / 0.06), 0 8px 24px hsl(240 8% 0% / 0.07);
+    --shadow-lg:  0 4px 12px hsl(240 8% 0% / 0.08), 0 16px 48px hsl(240 8% 0% / 0.10);
 
     /* --- Transitions --- */
     --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
-    --ease-out-quint: cubic-bezier(0.22, 1, 0.36, 1);
+    --ease-spring:   cubic-bezier(0.34, 1.56, 0.64, 1);
   }
 
   /* ============================================================
@@ -91,150 +85,85 @@
 
   body {
     font-family: var(--ff-body);
-    font-size: 0.925rem;
+    font-size: 0.9rem;
     line-height: 1.6;
     color: var(--text-primary);
     background: var(--bg-base);
     min-height: 100vh;
     position: relative;
     overflow-x: hidden;
+    /* 3 subtle floating light orbs — Apple-style ambient depth */
     background-image:
-      /* --- Light source: bright warm glow from top-left --- */
-      radial-gradient(ellipse 50% 40% at 5% 5%, hsl(42 95% 88% / 0.45), transparent 65%),
-
-      /* --- Blob 1: Vibrant indigo-purple, top-center-left --- */
-      radial-gradient(ellipse 70% 55% at 20% 30%, hsl(253 70% 68% / 0.35), transparent 70%),
-
-      /* --- Blob 2: Teal-cyan, top-right --- */
-      radial-gradient(ellipse 55% 50% at 85% 18%, hsl(187 55% 55% / 0.32), transparent 70%),
-
-      /* --- Blob 3: Warm amber-gold, bottom-left --- */
-      radial-gradient(ellipse 60% 50% at 10% 75%, hsl(36 85% 68% / 0.38), transparent 70%),
-
-      /* --- Blob 4: Cornflower blue, bottom-right --- */
-      radial-gradient(ellipse 55% 55% at 82% 80%, hsl(218 55% 65% / 0.34), transparent 70%),
-
-      /* --- Blob 5: Rose-mauve, center --- */
-      radial-gradient(ellipse 42% 38% at 50% 48%, hsl(342 52% 72% / 0.25), transparent 70%),
-
-      /* --- Blob 6: Sky blue, upper-middle-right --- */
-      radial-gradient(ellipse 45% 44% at 62% 38%, hsl(200 55% 66% / 0.28), transparent 70%),
-
-      /* --- Grain texture overlay --- */
-      url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.02'/%3E%3C/svg%3E");
+      radial-gradient(ellipse 60% 50% at 15% 20%, hsl(250 65% 70% / 0.22), transparent 65%),
+      radial-gradient(ellipse 50% 45% at 82% 75%, hsl(190 50% 60% / 0.20), transparent 65%),
+      radial-gradient(ellipse 40% 35% at 50% 50%, hsl(40 70% 65% / 0.16), transparent 65%);
   }
 
-  /* ============================================================
-     Animated floating blobs (pseudo-elements)
-     Two large blurred shapes drift slowly for subtle motion
-     ============================================================ */
-  body::before,
-  body::after {
+  /* Single animated blob — gentle drift for living background */
+  body::before {
     content: '';
     position: fixed;
+    width: 50vw; height: 50vw;
+    max-width: 600px; max-height: 600px;
     border-radius: 50%;
+    background: hsl(250 65% 70% / 0.18);
     filter: blur(100px);
+    top: -8%;
+    left: -6%;
     z-index: -1;
     pointer-events: none;
+    animation: drift 25s ease-in-out infinite alternate;
   }
 
-  body::before {
-    width: 56vw;
-    height: 56vw;
-    max-width: 720px;
-    max-height: 720px;
-    background: hsl(253 72% 68% / 0.30);
-    top: -14%;
-    left: -10%;
-    animation: drift-blob-1 24s ease-in-out infinite alternate;
-  }
-
-  body::after {
-    width: 46vw;
-    height: 46vw;
-    max-width: 560px;
-    max-height: 560px;
-    background: hsl(36 82% 72% / 0.28);
-    bottom: -12%;
-    right: -8%;
-    animation: drift-blob-2 28s ease-in-out infinite alternate 6s;
-  }
-
-  @keyframes drift-blob-1 {
-    0%   { transform: translate(0, 0) scale(1);     }
-    25%  { transform: translate(7vw, 5vh) scale(1.06); }
-    50%  { transform: translate(2vw, 10vh) scale(0.96); }
-    75%  { transform: translate(9vw, 2vh) scale(1.04); }
-    100% { transform: translate(3vw, 7vh) scale(1.02); }
-  }
-
-  @keyframes drift-blob-2 {
-    0%   { transform: translate(0, 0) scale(1);      }
-    25%  { transform: translate(-5vw, -9vh) scale(1.05); }
-    50%  { transform: translate(-9vw, -3vh) scale(0.94); }
-    75%  { transform: translate(-3vw, -8vh) scale(1.06); }
-    100% { transform: translate(-6vw, -5vh) scale(1.03);  }
+  @keyframes drift {
+    0%   { transform: translate(0, 0) scale(1); }
+    33%  { transform: translate(4vw, 3vh) scale(1.05); }
+    66%  { transform: translate(-2vw, -3vh) scale(0.96); }
+    100% { transform: translate(2vw, 2vh) scale(1.02); }
   }
 
   /* ============================================================
-     Container
+     Container — generous max-width, airy padding
      ============================================================ */
   .container {
-    max-width: 1440px;
+    max-width: 1280px;
     margin: 0 auto;
-    padding: var(--sp-6) var(--sp-5);
+    padding: var(--sp-5) var(--sp-4);
   }
 
   /* ============================================================
-     LIQUID GLASS CARD SYSTEM
-     Physics: light from top-left. Each card = frosted glass pane
-     with bright rim highlights, specular top-edge reflection,
-     iridescent color fringing, and multi-layer depth shadow.
+     LIQUID GLASS CARDS v4 — refined, minimal, physical
      ============================================================ */
 
-  /* --- Shared glass foundation --- */
   .glass,
-  .glass-medium,
-  .glass-light {
+  .glass-medium {
     position: relative;
-    overflow: hidden;
     transition: transform 0.35s var(--ease-out-expo),
                 box-shadow 0.35s var(--ease-out-expo);
   }
 
-  /* --- .glass — primary data panels --- */
+  /* Primary glass */
   .glass {
     background:
-      /* Iridescent diagonal wash — faint violet-to-cyan shift */
-      linear-gradient(
-        135deg,
-        hsl(253 70% 68% / 0.06) 0%,
-        transparent 35%,
-        transparent 65%,
-        hsl(187 55% 55% / 0.05) 100%
-      ),
+      radial-gradient(ellipse 100% 100% at 0% 0%, hsl(250 65% 70% / 0.06) 0%, transparent 45%),
+      radial-gradient(ellipse 100% 100% at 100% 100%, hsl(190 50% 60% / 0.04) 0%, transparent 45%),
+      linear-gradient(145deg, hsl(250 65% 70% / 0.02) 0%, transparent 40%, transparent 60%, hsl(190 50% 60% / 0.02) 100%),
       var(--glass-strong);
-    backdrop-filter: blur(var(--glass-blur));
-    -webkit-backdrop-filter: blur(var(--glass-blur));
-    border: 1px solid hsl(0 0% 100% / 0.30);
+    backdrop-filter: url(#liquidGlass) blur(var(--glass-blur));
+    -webkit-backdrop-filter: url(#liquidGlass) blur(var(--glass-blur));
+    border: 1px solid hsl(0 0% 100% / 0.28);
     border-radius: var(--r-lg);
     box-shadow:
-      /* Bright rim light — top + left edges catch the light */
-      inset 0 1px 0    hsl(0 0% 100% / 0.70),
-      inset 1px 0 0    hsl(0 0% 100% / 0.35),
-      /* Dark rim — bottom + right edges in shadow */
-      inset 0 -1px 0   hsl(220 20% 20% / 0.08),
-      inset -1px 0 0   hsl(220 20% 20% / 0.04),
-      /* Depth shadow stack — near to far */
-      0 1px 3px         hsl(220 20% 10% / 0.05),
-      0 4px 16px        hsl(220 20% 10% / 0.07),
-      0 12px 40px       hsl(220 20% 10% / 0.09);
+      inset 0 1px 1px  hsl(0 0% 100% / 0.6),
+      inset 0 -1px 1px hsl(240 8% 0% / 0.06),
+      0 1px 3px         hsl(240 8% 10% / 0.04),
+      0 4px 16px        hsl(240 8% 10% / 0.06),
+      0 12px 40px       hsl(240 8% 10% / 0.08);
   }
 
-  /* --- Top-edge specular reflection (::after) — the "glass shine" --- */
+  /* Specular reflection on top edge */
   .glass::after,
-  .glass-medium::after,
-  .glass-light::after {
+  .glass-medium::after {
     content: '';
     position: absolute;
     inset: 0;
@@ -244,123 +173,58 @@
   }
 
   .glass::after {
-    background: linear-gradient(
-      170deg,
-      hsl(0 0% 100% / 0.32) 0%,
-      hsl(0 0% 100% / 0.10) 12%,
-      transparent 38%
-    );
+    background: linear-gradient(170deg, hsl(0 0% 100% / 0.28) 0%, hsl(0 0% 100% / 0.06) 12%, transparent 32%);
   }
 
-  /* --- .glass-medium — secondary cards --- */
+  /* Secondary glass */
   .glass-medium {
     background:
-      linear-gradient(
-        135deg,
-        hsl(253 70% 68% / 0.04) 0%,
-        transparent 30%,
-        transparent 70%,
-        hsl(187 55% 55% / 0.03) 100%
-      ),
+      radial-gradient(ellipse 100% 100% at 0% 0%, hsl(250 65% 70% / 0.04) 0%, transparent 40%),
       var(--glass-medium);
-    backdrop-filter: blur(var(--glass-blur));
-    -webkit-backdrop-filter: blur(var(--glass-blur));
-    border: 1px solid hsl(0 0% 100% / 0.25);
+    backdrop-filter: url(#liquidGlass) blur(var(--glass-blur));
+    -webkit-backdrop-filter: url(#liquidGlass) blur(var(--glass-blur));
+    border: 1px solid hsl(0 0% 100% / 0.22);
     border-radius: var(--r-md);
     box-shadow:
-      inset 0 1px 0    hsl(0 0% 100% / 0.55),
-      inset 1px 0 0    hsl(0 0% 100% / 0.25),
-      inset 0 -1px 0   hsl(220 20% 20% / 0.06),
-      inset -1px 0 0   hsl(220 20% 20% / 0.03),
-      0 1px 2px         hsl(220 20% 10% / 0.03),
-      0 3px 10px        hsl(220 20% 10% / 0.05),
-      0 8px 28px        hsl(220 20% 10% / 0.07);
+      inset 0 1px 1px  hsl(0 0% 100% / 0.45),
+      inset 0 -1px 1px hsl(240 8% 0% / 0.04),
+      0 1px 2px         hsl(240 8% 10% / 0.03),
+      0 3px 10px        hsl(240 8% 10% / 0.05),
+      0 8px 24px        hsl(240 8% 10% / 0.06);
   }
 
   .glass-medium::after {
-    background: linear-gradient(
-      170deg,
-      hsl(0 0% 100% / 0.22) 0%,
-      hsl(0 0% 100% / 0.06) 10%,
-      transparent 32%
-    );
+    background: linear-gradient(170deg, hsl(0 0% 100% / 0.19) 0%, hsl(0 0% 100% / 0.04) 10%, transparent 28%);
   }
 
-  /* --- .glass-light — subtle overlays --- */
-  .glass-light {
-    background: var(--glass-light);
-    backdrop-filter: blur(var(--glass-blur-sm));
-    -webkit-backdrop-filter: blur(var(--glass-blur-sm));
-    border: 1px solid hsl(0 0% 100% / 0.20);
-    border-radius: var(--r-sm);
-    box-shadow:
-      inset 0 1px 0    hsl(0 0% 100% / 0.40),
-      inset 0 -1px 0   hsl(220 20% 20% / 0.03),
-      0 1px 2px         hsl(220 20% 10% / 0.02),
-      0 2px 6px         hsl(220 20% 10% / 0.04);
-  }
-
-  .glass-light::after {
-    background: linear-gradient(
-      170deg,
-      hsl(0 0% 100% / 0.16) 0%,
-      hsl(0 0% 100% / 0.04) 8%,
-      transparent 28%
-    );
-  }
-
-  /* --- Hover: glass lifts toward the light --- */
+  /* Hover: subtle lift */
   .glass:hover {
     box-shadow:
-      inset 0 1px 0    hsl(0 0% 100% / 0.80),
-      inset 1px 0 0    hsl(0 0% 100% / 0.45),
-      inset 0 -1px 0   hsl(220 20% 20% / 0.10),
-      inset -1px 0 0   hsl(220 20% 20% / 0.05),
-      0 2px 6px         hsl(220 20% 10% / 0.06),
-      0 6px 22px        hsl(220 20% 10% / 0.09),
-      0 16px 48px       hsl(220 20% 10% / 0.11);
+      inset 0 1px 1px  hsl(0 0% 100% / 0.7),
+      inset 0 -1px 1px hsl(240 8% 0% / 0.07),
+      0 2px 6px         hsl(240 8% 10% / 0.05),
+      0 6px 20px        hsl(240 8% 10% / 0.08),
+      0 16px 48px       hsl(240 8% 10% / 0.10);
     transform: translateY(-2px);
   }
 
   .glass-medium:hover {
     box-shadow:
-      inset 0 1px 0    hsl(0 0% 100% / 0.65),
-      inset 1px 0 0    hsl(0 0% 100% / 0.30),
-      inset 0 -1px 0   hsl(220 20% 20% / 0.07),
-      0 2px 4px         hsl(220 20% 10% / 0.04),
-      0 5px 16px        hsl(220 20% 10% / 0.07),
-      0 12px 36px       hsl(220 20% 10% / 0.09);
+      inset 0 1px 1px  hsl(0 0% 100% / 0.55),
+      0 2px 4px         hsl(240 8% 10% / 0.04),
+      0 5px 14px        hsl(240 8% 10% / 0.06),
+      0 10px 32px       hsl(240 8% 10% / 0.08);
     transform: translateY(-1px);
   }
 
-  .glass-light:hover {
-    box-shadow:
-      inset 0 1px 0    hsl(0 0% 100% / 0.48),
-      0 2px 4px         hsl(220 20% 10% / 0.03),
-      0 4px 12px        hsl(220 20% 10% / 0.06);
-    transform: translateY(-1px);
-  }
-
-  /* --- Ensure card content sits above the ::after reflection --- */
+  /* Content sits above reflection */
   .glass > *,
-  .glass-medium > *,
-  .glass-light > * {
-    position: relative;
-    z-index: 1;
-  }
-
-  /* Solid surface for data-heavy areas where readability is paramount */
-  .surface {
-    background: hsl(0 0% 100%);
-    border: 1px solid hsl(220 15% 90%);
-    border-radius: var(--r-lg);
-    box-shadow: var(--shadow-xs);
-  }
+  .glass-medium > * { position: relative; z-index: 2; }
 
   /* ============================================================
-     Grid System
+     Grid
      ============================================================ */
-  .grid { display: grid; gap: var(--sp-4); }
+  .grid { display: grid; gap: var(--sp-3); }
   .grid-2  { grid-template-columns: 1fr 1fr; }
   .grid-3  { grid-template-columns: repeat(3, 1fr); }
   .grid-4  { grid-template-columns: repeat(4, 1fr); }
@@ -375,16 +239,16 @@
     flex-wrap: wrap;
     align-items: flex-end;
     justify-content: space-between;
-    padding-bottom: var(--sp-5);
-    margin-bottom: var(--sp-5);
-    border-bottom: 1px solid hsl(220 15% 88%);
-    gap: var(--sp-3);
+    padding-bottom: var(--sp-4);
+    margin-bottom: var(--sp-4);
+    border-bottom: 1px solid hsl(240 8% 88%);
+    gap: var(--sp-2);
   }
 
   .header-left h1 {
     font-family: var(--ff-display);
-    font-size: clamp(1.6rem, 3.5vw, 2.4rem);
-    font-weight: 800;
+    font-size: clamp(1.5rem, 3vw, 2.1rem);
+    font-weight: 700;
     letter-spacing: -0.025em;
     color: var(--text-primary);
     line-height: 1.15;
@@ -396,7 +260,7 @@
 
   .header-left .subtitle {
     font-family: var(--ff-mono);
-    font-size: 0.72rem;
+    font-size: 0.68rem;
     color: var(--text-muted);
     letter-spacing: 0.08em;
     text-transform: uppercase;
@@ -406,32 +270,34 @@
   .header-right {
     display: flex;
     align-items: center;
-    gap: var(--sp-3);
+    gap: var(--sp-2);
   }
 
   .date-badge {
     font-family: var(--ff-mono);
-    font-size: 0.82rem;
+    font-size: 0.78rem;
     font-weight: 600;
     color: var(--text-primary);
-    padding: var(--sp-2) var(--sp-4);
+    padding: var(--sp-1) var(--sp-3);
     background: var(--glass-medium);
-    backdrop-filter: blur(var(--glass-blur-sm));
-    -webkit-backdrop-filter: blur(var(--glass-blur-sm));
-    border: 1px solid hsl(0 0% 100% / 0.5);
+    backdrop-filter: url(#liquidGlass) blur(var(--glass-blur-sm));
+    -webkit-backdrop-filter: url(#liquidGlass) blur(var(--glass-blur-sm));
+    border: 1px solid hsl(0 0% 100% / 0.4);
     border-radius: var(--r-sm);
+    transition: transform 0.2s var(--ease-out-expo), box-shadow 0.2s var(--ease-out-expo);
   }
+  .date-badge:hover { transform: translateY(-1px); box-shadow: var(--shadow-sm); }
 
   .status-pill {
     display: inline-flex;
     align-items: center;
     gap: var(--sp-1);
     font-family: var(--ff-mono);
-    font-size: 0.7rem;
+    font-size: 0.66rem;
     font-weight: 600;
-    letter-spacing: 0.05em;
+    letter-spacing: 0.04em;
     color: var(--warning);
-    padding: var(--sp-1) var(--sp-3);
+    padding: 3px 12px;
     background: var(--warning-soft);
     border-radius: 999px;
   }
@@ -444,22 +310,21 @@
   }
 
   /* ============================================================
-     Alert Banner — glass with amber warning
+     Alert — minimal glass banner
      ============================================================ */
   .alert {
     display: flex;
     align-items: flex-start;
-    gap: var(--sp-4);
-    padding: var(--sp-4) var(--sp-5);
+    gap: var(--sp-3);
+    padding: var(--sp-3) var(--sp-4);
     margin-bottom: var(--sp-5);
-    background: var(--warning-soft);
-    border: 1px solid hsl(38 92% 50% / 0.3);
-    border-radius: var(--r-lg);
-    position: relative;
+    background: hsl(38 90% 48% / 0.08);
+    border: 1px solid hsl(38 90% 48% / 0.20);
+    border-radius: var(--r-md);
   }
 
   .alert-icon {
-    width: 38px; height: 38px;
+    width: 32px; height: 32px;
     display: flex;
     align-items: center;
     justify-content: center;
@@ -467,54 +332,52 @@
     color: white;
     border-radius: 50%;
     font-family: var(--ff-display);
-    font-size: 1.1rem;
-    font-weight: 800;
+    font-size: 0.95rem;
+    font-weight: 700;
     flex-shrink: 0;
-    box-shadow: 0 0 0 6px hsl(38 92% 50% / 0.18);
   }
 
   .alert-content h3 {
     font-family: var(--ff-display);
-    font-size: 0.85rem;
-    font-weight: 700;
-    color: hsl(38 60% 28%);
-    margin-bottom: var(--sp-1);
+    font-size: 0.82rem;
+    font-weight: 600;
+    color: hsl(38 50% 30%);
+    margin-bottom: 2px;
     letter-spacing: -0.01em;
   }
   .alert-content p {
-    font-size: 0.8rem;
-    color: hsl(38 30% 35%);
+    font-size: 0.76rem;
+    color: hsl(38 25% 38%);
     line-height: 1.55;
   }
-  .alert-content strong { font-weight: 700; color: hsl(38 60% 25%); }
+  .alert-content strong { font-weight: 600; }
 
   /* ============================================================
-     Section Headers
+     Section Headers — clean, minimal
      ============================================================ */
   .section-head {
     display: flex;
     align-items: center;
-    gap: var(--sp-3);
-    margin: var(--sp-8) 0 var(--sp-4);
+    gap: var(--sp-2);
+    margin: var(--sp-8) 0 var(--sp-3);
+  }
+  .section-head h2 {
+    font-family: var(--ff-display);
+    font-size: 0.95rem;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+    color: var(--text-primary);
+  }
+  .section-head .accent-dot {
+    width: 7px; height: 7px;
+    background: var(--accent);
+    border-radius: 50%;
+    flex-shrink: 0;
   }
   .section-head .line {
     flex: 1;
     height: 1px;
-    background: hsl(220 15% 85%);
-  }
-  .section-head h2 {
-    font-family: var(--ff-display);
-    font-size: 1rem;
-    font-weight: 700;
-    letter-spacing: 0.02em;
-    color: var(--text-primary);
-    white-space: nowrap;
-  }
-  .section-head .accent-dot {
-    width: 8px; height: 8px;
-    background: var(--accent);
-    border-radius: 50%;
-    flex-shrink: 0;
+    background: hsl(240 8% 86%);
   }
 
   /* ============================================================
@@ -524,27 +387,27 @@
     display: flex;
     align-items: center;
     gap: var(--sp-2);
-    margin-bottom: var(--sp-4);
-    padding-bottom: var(--sp-3);
-    border-bottom: 1px solid hsl(220 15% 88%);
+    margin-bottom: var(--sp-3);
+    padding-bottom: var(--sp-2);
+    border-bottom: 1px solid hsl(240 8% 88%);
   }
   .card-header .dot {
-    width: 8px; height: 8px;
+    width: 7px; height: 7px;
     background: var(--accent);
-    border-radius: 3px;
+    border-radius: 2px;
     flex-shrink: 0;
   }
   .card-header h3 {
     font-family: var(--ff-display);
-    font-size: 0.8rem;
-    font-weight: 700;
-    letter-spacing: 0.03em;
+    font-size: 0.78rem;
+    font-weight: 600;
+    letter-spacing: -0.01em;
     color: var(--text-primary);
   }
   .card-header .tag {
     margin-left: auto;
     font-family: var(--ff-mono);
-    font-size: 0.66rem;
+    font-size: 0.62rem;
     font-weight: 600;
     color: var(--accent);
     padding: 2px 10px;
@@ -552,9 +415,9 @@
     border-radius: 999px;
     letter-spacing: 0.04em;
   }
-  .card-header .tag.warn  { color: hsl(38 60% 35%); background: var(--warning-soft); }
-  .card-header .tag.good  { color: hsl(142 50% 32%); background: var(--success-soft); }
-  .card-header .tag.info  { color: hsl(200 60% 35%); background: var(--info-soft); }
+  .card-header .tag.warn  { color: hsl(38 50% 35%); background: var(--warning-soft); }
+  .card-header .tag.good  { color: hsl(142 45% 32%); background: var(--success-soft); }
+  .card-header .tag.info  { color: hsl(200 55% 35%); background: var(--info-soft); }
 
   /* ============================================================
      Valuation Bars
@@ -565,49 +428,55 @@
     display: grid;
     grid-template-columns: 100px 1fr 60px;
     align-items: center;
-    gap: var(--sp-3);
+    gap: var(--sp-2);
   }
 
   .bar-label {
     font-family: var(--ff-body);
-    font-size: 0.78rem;
+    font-size: 0.76rem;
     font-weight: 600;
     text-align: right;
     color: var(--text-primary);
   }
 
   .bar-track {
-    height: 22px;
-    background: hsl(220 15% 92%);
+    height: 20px;
+    background: hsl(240 8% 90%);
     border-radius: 999px;
     overflow: hidden;
-    position: relative;
   }
 
   .bar-fill {
     height: 100%;
     border-radius: 999px;
-    transition: width 1s var(--ease-out-expo);
-    position: relative;
+    transform-origin: left center;
+    animation: bar-spring 1s var(--ease-spring) both;
   }
   .bar-fill::after {
     content: '';
     position: absolute; inset: 0;
-    background: linear-gradient(180deg, hsl(0 0% 100% / 0.3) 0%, transparent 50%);
+    background: linear-gradient(180deg, hsl(0 0% 100% / 0.25) 0%, transparent 50%);
     border-radius: 999px;
   }
 
-  .bar-fill.hot  { background: linear-gradient(90deg, hsl(0 60% 55%), var(--danger)); }
-  .bar-fill.warm { background: linear-gradient(90deg, var(--warning), hsl(28 80% 52%)); }
-  .bar-fill.mild { background: linear-gradient(90deg, hsl(200 55% 55%), var(--info)); }
-  .bar-fill.cool { background: hsl(150 30% 55%); }
+  .bar-fill.hot  { background: linear-gradient(90deg, hsl(0 60% 50%), var(--danger)); }
+  .bar-fill.warm { background: linear-gradient(90deg, var(--warning), hsl(28 75% 48%)); }
+  .bar-fill.mild { background: linear-gradient(90deg, hsl(200 50% 52%), var(--info)); }
+  .bar-fill.cool { background: hsl(150 25% 50%); }
 
   .bar-val {
     font-family: var(--ff-mono);
-    font-size: 0.74rem;
-    font-weight: 700;
+    font-size: 0.72rem;
+    font-weight: 600;
     text-align: left;
   }
+
+  .bar-group .bar-row:nth-child(1) .bar-fill { animation-delay: 0.05s; }
+  .bar-group .bar-row:nth-child(2) .bar-fill { animation-delay: 0.12s; }
+  .bar-group .bar-row:nth-child(3) .bar-fill { animation-delay: 0.19s; }
+  .bar-group .bar-row:nth-child(4) .bar-fill { animation-delay: 0.26s; }
+  .bar-group .bar-row:nth-child(5) .bar-fill { animation-delay: 0.33s; }
+  .bar-group .bar-row:nth-child(6) .bar-fill { animation-delay: 0.40s; }
 
   /* ============================================================
      Signal Grid
@@ -615,90 +484,148 @@
   .signal-grid {
     display: grid;
     grid-template-columns: 1fr 1fr;
-    gap: var(--sp-2);
+    gap: var(--sp-1);
   }
 
   .signal-item {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    padding: var(--sp-2) var(--sp-3);
-    background: hsl(220 20% 97%);
+    padding: var(--sp-1) var(--sp-2);
+    background: hsl(240 8% 96%);
     border-radius: var(--r-sm);
-    transition: background 0.2s var(--ease-out-quint);
+    transition: background 0.2s var(--ease-out-expo);
   }
-  .signal-item:hover { background: hsl(220 20% 94%); }
+  .signal-item:hover { background: hsl(240 8% 92%); }
 
   .signal-left { display: flex; align-items: center; gap: var(--sp-2); }
 
   .signal-dot {
-    width: 10px; height: 10px;
+    width: 9px; height: 9px;
     border-radius: 50%;
     flex-shrink: 0;
   }
-  .signal-dot.r { background: var(--danger); box-shadow: 0 0 8px hsl(0 72% 51% / 0.35); }
-  .signal-dot.y { background: var(--warning); box-shadow: 0 0 8px hsl(38 92% 50% / 0.35); }
-  .signal-dot.g { background: var(--success); box-shadow: 0 0 8px hsl(142 60% 42% / 0.35); }
+  .signal-dot.r { background: var(--danger); box-shadow: 0 0 7px hsl(0 70% 50% / 0.3); }
+  .signal-dot.y { background: var(--warning); box-shadow: 0 0 7px hsl(38 90% 48% / 0.3); }
+  .signal-dot.g { background: var(--success); box-shadow: 0 0 7px hsl(142 55% 42% / 0.3); }
 
-  .signal-label { font-size: 0.76rem; font-weight: 500; }
+  .signal-label { font-size: 0.74rem; font-weight: 500; }
   .signal-status {
     font-family: var(--ff-mono);
-    font-size: 0.68rem;
+    font-size: 0.66rem;
     font-weight: 600;
   }
   .signal-status.bad  { color: var(--danger); }
-  .signal-status.warn { color: hsl(38 60% 38%); }
-  .signal-status.good { color: hsl(142 50% 35%); }
+  .signal-status.warn { color: hsl(38 50% 38%); }
+  .signal-status.good { color: hsl(142 45% 35%); }
 
   .verdict-box {
     margin-top: var(--sp-3);
-    padding: var(--sp-3);
+    padding: var(--sp-2) var(--sp-3);
     background: var(--warning-soft);
-    border: 1px solid hsl(38 92% 50% / 0.25);
+    border: 1px solid hsl(38 90% 48% / 0.20);
     border-radius: var(--r-sm);
     display: flex;
     align-items: flex-start;
     gap: var(--sp-2);
-    font-size: 0.74rem;
-    color: hsl(38 40% 30%);
+    font-size: 0.72rem;
+    color: hsl(38 30% 32%);
     line-height: 1.6;
   }
-  .verdict-box strong { color: hsl(38 60% 25%); }
+  .verdict-box strong { color: hsl(38 50% 28%); }
 
   /* ============================================================
-     Theme Cards (4-column)
+     THEME CARD CAROUSEL — horizontal scroll with snap
      ============================================================ */
-  .theme-card {
-    padding: var(--sp-5) var(--sp-4);
-    text-align: center;
-    transition: transform 0.25s var(--ease-out-quint), box-shadow 0.25s var(--ease-out-quint);
-    cursor: default;
-  }
-  .theme-card:hover {
-    transform: translateY(-3px);
-    box-shadow: var(--shadow-md);
+  .carousel-wrap {
+    position: relative;
+    margin: 0 calc(-1 * var(--sp-2));
   }
 
+  .carousel {
+    display: flex;
+    gap: var(--sp-3);
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scroll-behavior: smooth;
+    padding: var(--sp-1) var(--sp-2) var(--sp-3);
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+  }
+  .carousel::-webkit-scrollbar { display: none; }
+
+  .carousel-card {
+    flex: 0 0 calc(25% - 14px);
+    min-width: 240px;
+    scroll-snap-align: start;
+    padding: var(--sp-4) var(--sp-3);
+    text-align: center;
+    cursor: pointer;
+    user-select: none;
+  }
+
+  .carousel-fade-l,
+  .carousel-fade-r {
+    position: absolute;
+    top: 0; bottom: 0;
+    width: 48px;
+    pointer-events: none;
+    z-index: 3;
+  }
+  .carousel-fade-l {
+    left: 0;
+    background: linear-gradient(90deg, var(--bg-base) 0%, transparent 100%);
+  }
+  .carousel-fade-r {
+    right: 0;
+    background: linear-gradient(270deg, var(--bg-base) 0%, transparent 100%);
+  }
+
+  .carousel-btn {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 36px; height: 36px;
+    border-radius: 50%;
+    border: 1px solid hsl(240 8% 86%);
+    background: hsl(0 0% 100% / 0.85);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1rem;
+    color: var(--text-primary);
+    z-index: 4;
+    transition: all 0.2s var(--ease-out-expo);
+    box-shadow: var(--shadow-sm);
+  }
+  .carousel-btn:hover { background: white; box-shadow: var(--shadow-md); transform: translateY(-50%) scale(1.05); }
+  .carousel-btn.prev { left: -14px; }
+  .carousel-btn.next { right: -14px; }
+
+  /* Theme icon */
   .theme-icon {
-    width: 52px; height: 52px;
+    width: 48px; height: 48px;
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    font-size: 1.5rem;
+    font-size: 1.3rem;
     background: var(--accent-soft);
     border-radius: var(--r-md);
-    margin-bottom: var(--sp-3);
+    margin-bottom: var(--sp-2);
   }
 
-  .theme-card h4 {
+  .carousel-card h4 {
     font-family: var(--ff-display);
-    font-size: 0.84rem;
+    font-size: 0.82rem;
     font-weight: 700;
     margin-bottom: var(--sp-1);
     letter-spacing: -0.01em;
   }
-  .theme-card p {
-    font-size: 0.72rem;
+  .carousel-card p {
+    font-size: 0.7rem;
     color: var(--text-secondary);
     line-height: 1.55;
   }
@@ -706,13 +633,13 @@
   .theme-tags {
     display: flex;
     flex-wrap: wrap;
-    gap: var(--sp-1);
+    gap: 4px;
     justify-content: center;
-    margin-top: var(--sp-3);
+    margin-top: var(--sp-2);
   }
   .theme-tag {
     font-family: var(--ff-mono);
-    font-size: 0.64rem;
+    font-size: 0.6rem;
     font-weight: 600;
     padding: 2px 8px;
     color: var(--accent);
@@ -721,158 +648,61 @@
   }
 
   /* ============================================================
-     Sector Heatmap Tags
+     TAB SWITCHER — for strategy / exit-plan cards
      ============================================================ */
-  .sector-group { margin-bottom: var(--sp-3); }
-  .sector-group-label {
-    font-family: var(--ff-mono);
-    font-size: 0.66rem;
-    font-weight: 600;
-    color: var(--text-muted);
-    margin-bottom: var(--sp-2);
-    letter-spacing: 0.06em;
-    text-transform: uppercase;
-  }
-  .sector-tags { display: flex; flex-wrap: wrap; gap: var(--sp-1); }
-
-  .sector-tag {
-    font-family: var(--ff-mono);
-    font-size: 0.68rem;
-    font-weight: 600;
-    padding: 3px 10px;
-    border-radius: 999px;
-    transition: transform 0.15s var(--ease-out-quint);
-  }
-  .sector-tag:hover { transform: scale(1.04); }
-
-  .sector-tag.heat { background: hsl(0 72% 51% / 0.1); color: hsl(0 65% 45%); }
-  .sector-tag.warm { background: hsl(38 92% 50% / 0.1); color: hsl(38 60% 38%); }
-  .sector-tag.mild { background: hsl(200 70% 50% / 0.1); color: hsl(200 55% 40%); }
-  .sector-tag.cool { background: hsl(220 15% 90%); color: var(--text-secondary); }
-
-  /* ============================================================
-     Macro Table
-     ============================================================ */
-  .macro-table { width: 100%; border-collapse: collapse; }
-  .macro-table td {
-    font-family: var(--ff-mono);
-    font-size: 0.72rem;
-    padding: var(--sp-2) var(--sp-3);
-    border-bottom: 1px solid hsl(220 15% 90%);
-  }
-  .macro-table tr:last-child td { border-bottom: none; }
-  .macro-table td:first-child { color: var(--text-secondary); }
-  .macro-table td:last-child { text-align: right; font-weight: 600; }
-  .macro-table .up { color: var(--up); }
-  .macro-table .dn  { color: var(--down); }
-
-  /* ============================================================
-     Fund Table
-     ============================================================ */
-  .fund-table-wrap { overflow-x: auto; }
-
-  .fund-table { width: 100%; border-collapse: collapse; }
-  .fund-table thead th {
-    font-family: var(--ff-mono);
-    font-size: 0.66rem;
-    font-weight: 600;
-    color: var(--text-muted);
-    text-align: left;
-    padding: var(--sp-2) var(--sp-3);
-    border-bottom: 2px solid hsl(220 15% 85%);
-    letter-spacing: 0.05em;
-    text-transform: uppercase;
-  }
-  .fund-table tbody td {
-    font-family: var(--ff-mono);
-    font-size: 0.71rem;
-    padding: var(--sp-2) var(--sp-3);
-    border-bottom: 1px solid hsl(220 15% 92%);
-    vertical-align: middle;
-  }
-  .fund-table .fund-name {
-    font-family: var(--ff-body);
-    font-weight: 600;
-    color: var(--text-primary);
-  }
-  .fund-table .fund-code { color: var(--accent); }
-  .fund-table .fund-weight { color: var(--accent-deep); font-weight: 700; }
-  .fund-table .fund-note { color: var(--text-muted); font-size: 0.66rem; }
-
-  /* ============================================================
-     Donut Chart (CSS conic-gradient)
-     ============================================================ */
-  .donut-wrap {
+  .tab-nav {
     display: flex;
-    align-items: center;
-    gap: var(--sp-5);
-    justify-content: center;
-    padding: var(--sp-3) 0;
+    gap: 2px;
+    margin-bottom: var(--sp-3);
+    background: hsl(240 8% 90%);
+    border-radius: var(--r-sm);
+    padding: 3px;
   }
 
-  .donut-chart {
-    width: 150px; height: 150px;
-    border-radius: 50%;
-    background: conic-gradient(
-      var(--accent) 0% 40%,
-      hsl(243 50% 68%) 40% 50%,
-      var(--warning) 50% 75%,
-      var(--success) 75% 85%,
-      hsl(220 12% 80%) 85% 100%
-    );
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    flex-shrink: 0;
-    box-shadow: var(--shadow-md);
-  }
-  .donut-chart::after {
-    content: '';
-    width: 56px; height: 56px;
-    background: white;
-    border-radius: 50%;
-    box-shadow: inset 0 1px 3px hsl(220 20% 0% / 0.06);
-  }
-
-  .donut-legend { font-size: 0.7rem; }
-  .donut-legend-item {
-    display: flex;
-    align-items: center;
-    gap: var(--sp-2);
-    margin-bottom: var(--sp-1);
-    font-family: var(--ff-mono);
+  .tab-btn {
+    flex: 1;
+    padding: var(--sp-1) var(--sp-2);
+    border: none;
+    background: transparent;
+    font-family: var(--ff-display);
+    font-size: 0.74rem;
+    font-weight: 600;
     color: var(--text-secondary);
+    cursor: pointer;
+    border-radius: calc(var(--r-sm) - 3px);
+    transition: all 0.25s var(--ease-out-expo);
+    white-space: nowrap;
   }
-  .donut-legend-swatch {
-    width: 11px; height: 11px;
-    border-radius: 3px;
-    flex-shrink: 0;
+  .tab-btn.active {
+    background: white;
+    color: var(--text-primary);
+    box-shadow: var(--shadow-xs);
   }
+  .tab-btn:hover:not(.active) { color: var(--text-primary); }
 
-  /* ============================================================
-     Strategy Cards
-     ============================================================ */
-  .strategy-card {
-    padding: var(--sp-5);
-    transition: transform 0.25s var(--ease-out-quint), box-shadow 0.25s var(--ease-out-quint);
+  .tab-panel {
+    display: none;
+    animation: fade-up 0.4s var(--ease-out-expo);
   }
-  .strategy-card:hover {
-    transform: translateY(-2px);
-    box-shadow: var(--shadow-md);
+  .tab-panel.active { display: block; }
+
+  /* Strategy card inside tab */
+  .strategy-card {
+    padding: var(--sp-4);
   }
 
   .strategy-num {
-    width: 38px; height: 38px;
+    width: 34px; height: 34px;
     display: flex;
     align-items: center;
     justify-content: center;
     font-family: var(--ff-display);
-    font-size: 1rem;
-    font-weight: 800;
+    font-size: 0.9rem;
+    font-weight: 700;
     color: var(--accent);
     background: var(--accent-soft);
     border-radius: var(--r-md);
-    margin-bottom: var(--sp-3);
+    margin-bottom: var(--sp-2);
   }
 
   .strategy-card h4 {
@@ -883,29 +713,166 @@
     letter-spacing: -0.01em;
   }
   .strategy-card p {
-    font-size: 0.74rem;
+    font-size: 0.72rem;
     color: var(--text-secondary);
     line-height: 1.75;
   }
   .strategy-card p strong { color: var(--text-primary); }
 
   /* ============================================================
+     Sector Heatmap Tags
+     ============================================================ */
+  .sector-group { margin-bottom: var(--sp-2); }
+  .sector-group-label {
+    font-family: var(--ff-mono);
+    font-size: 0.62rem;
+    font-weight: 600;
+    color: var(--text-muted);
+    margin-bottom: var(--sp-1);
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+  .sector-tags { display: flex; flex-wrap: wrap; gap: 4px; }
+
+  .sector-tag {
+    font-family: var(--ff-mono);
+    font-size: 0.66rem;
+    font-weight: 600;
+    padding: 2px 10px;
+    border-radius: 999px;
+    transition: transform 0.15s var(--ease-out-expo), box-shadow 0.15s var(--ease-out-expo);
+  }
+  .sector-tag:hover { transform: translateY(-1px); box-shadow: 0 2px 8px hsl(0 0% 0% / 0.06); }
+
+  .sector-tag.heat { background: hsl(0 70% 50% / 0.1); color: hsl(0 60% 42%); }
+  .sector-tag.warm { background: hsl(38 90% 48% / 0.1); color: hsl(38 50% 38%); }
+  .sector-tag.mild { background: hsl(200 65% 50% / 0.1); color: hsl(200 50% 38%); }
+  .sector-tag.cool { background: hsl(240 8% 90%); color: var(--text-secondary); }
+
+  /* ============================================================
+     Macro Table
+     ============================================================ */
+  .macro-table { width: 100%; border-collapse: collapse; }
+  .macro-table td {
+    font-family: var(--ff-mono);
+    font-size: 0.7rem;
+    padding: var(--sp-1) var(--sp-2);
+    border-bottom: 1px solid hsl(240 8% 90%);
+  }
+  .macro-table tr:last-child td { border-bottom: none; }
+  .macro-table td:first-child { color: var(--text-secondary); }
+  .macro-table td:last-child { text-align: right; font-weight: 600; }
+  .macro-table .up { color: var(--up); }
+  .macro-table .dn  { color: var(--down); }
+
+  .macro-table tr { transition: background 0.2s var(--ease-out-expo); }
+  .macro-table tr:hover { background: hsl(240 8% 95%); }
+
+  /* ============================================================
+     Fund Table
+     ============================================================ */
+  .fund-table-wrap { overflow-x: auto; }
+
+  .fund-table { width: 100%; border-collapse: collapse; }
+  .fund-table thead th {
+    font-family: var(--ff-mono);
+    font-size: 0.62rem;
+    font-weight: 600;
+    color: var(--text-muted);
+    text-align: left;
+    padding: var(--sp-1) var(--sp-2);
+    border-bottom: 2px solid hsl(240 8% 84%);
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+  }
+  .fund-table tbody td {
+    font-family: var(--ff-mono);
+    font-size: 0.68rem;
+    padding: var(--sp-1) var(--sp-2);
+    border-bottom: 1px solid hsl(240 8% 92%);
+    vertical-align: middle;
+  }
+  .fund-table .fund-name {
+    font-family: var(--ff-body);
+    font-weight: 600;
+    color: var(--text-primary);
+  }
+  .fund-table .fund-code { color: var(--accent); }
+  .fund-table .fund-weight { color: var(--accent-deep); font-weight: 700; }
+  .fund-table .fund-note { color: var(--text-muted); font-size: 0.64rem; }
+
+  .fund-table tbody tr { transition: background 0.2s var(--ease-out-expo); }
+  .fund-table tbody tr:hover { background: hsl(240 8% 95%); }
+
+  /* ============================================================
+     Donut Chart
+     ============================================================ */
+  .donut-wrap {
+    display: flex;
+    align-items: center;
+    gap: var(--sp-4);
+    justify-content: center;
+    padding: var(--sp-2) 0;
+  }
+
+  .donut-chart {
+    width: 140px; height: 140px;
+    border-radius: 50%;
+    background: conic-gradient(
+      var(--accent) 0% 40%,
+      hsl(246 45% 65%) 40% 50%,
+      var(--warning) 50% 75%,
+      var(--success) 75% 85%,
+      hsl(240 5% 78%) 85% 100%
+    );
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    box-shadow: var(--shadow-md);
+  }
+  .donut-chart::after {
+    content: '';
+    width: 50px; height: 50px;
+    background: white;
+    border-radius: 50%;
+    box-shadow: inset 0 1px 3px hsl(240 8% 0% / 0.05);
+  }
+
+  .donut-legend { font-size: 0.68rem; }
+  .donut-legend-item {
+    display: flex;
+    align-items: center;
+    gap: var(--sp-1);
+    margin-bottom: 2px;
+    font-family: var(--ff-mono);
+    color: var(--text-secondary);
+  }
+  .donut-legend-swatch {
+    width: 10px; height: 10px;
+    border-radius: 2px;
+    flex-shrink: 0;
+  }
+
+  /* ============================================================
      DCA / Discipline Boxes
      ============================================================ */
   .discipline-box {
-    padding: var(--sp-3);
+    padding: var(--sp-2);
     border-radius: var(--r-sm);
-    font-size: 0.76rem;
+    font-size: 0.74rem;
+    transition: transform 0.2s var(--ease-out-expo), box-shadow 0.2s var(--ease-out-expo);
   }
-  .discipline-box strong { display: block; margin-bottom: var(--sp-1); }
+  .discipline-box:hover { transform: translateY(-1px); box-shadow: var(--shadow-sm); }
+  .discipline-box strong { display: block; margin-bottom: 2px; }
 
-  .discipline-box.danger  { background: var(--danger-soft); border: 1px solid hsl(0 72% 51% / 0.2); }
-  .discipline-box.danger strong { color: hsl(0 65% 42%); }
-  .discipline-box.warning { background: var(--warning-soft); border: 1px solid hsl(38 92% 50% / 0.2); }
-  .discipline-box.warning strong { color: hsl(38 60% 35%); }
-  .discipline-box.success { background: var(--success-soft); border: 1px solid hsl(142 60% 42% / 0.2); }
-  .discipline-box.success strong { color: hsl(142 50% 32%); }
-  .discipline-box.neutral { background: hsl(220 20% 96%); border: 1px solid hsl(220 15% 88%); }
+  .discipline-box.danger  { background: var(--danger-soft); border: 1px solid hsl(0 70% 50% / 0.18); }
+  .discipline-box.danger strong { color: hsl(0 60% 40%); }
+  .discipline-box.warning { background: var(--warning-soft); border: 1px solid hsl(38 90% 48% / 0.18); }
+  .discipline-box.warning strong { color: hsl(38 50% 35%); }
+  .discipline-box.success { background: var(--success-soft); border: 1px solid hsl(142 55% 42% / 0.18); }
+  .discipline-box.success strong { color: hsl(142 45% 32%); }
+  .discipline-box.neutral { background: hsl(240 8% 95%); border: 1px solid hsl(240 8% 86%); }
 
   /* ============================================================
      Conclusion Grid
@@ -913,32 +880,32 @@
   .conc-grid {
     display: grid;
     grid-template-columns: repeat(4, 1fr);
-    gap: var(--sp-3);
+    gap: var(--sp-2);
   }
   .conc-item {
-    padding: var(--sp-4);
+    padding: var(--sp-3);
     border-radius: var(--r-md);
-    transition: transform 0.2s var(--ease-out-quint);
+    transition: transform 0.25s var(--ease-out-expo), box-shadow 0.25s var(--ease-out-expo);
   }
-  .conc-item:hover { transform: translateY(-2px); }
+  .conc-item:hover { transform: translateY(-2px); box-shadow: var(--shadow-md); }
 
   .conc-item h4 {
     font-family: var(--ff-display);
-    font-size: 0.76rem;
+    font-size: 0.74rem;
     font-weight: 700;
-    margin-bottom: var(--sp-2);
+    margin-bottom: var(--sp-1);
     letter-spacing: -0.01em;
   }
   .conc-item p {
-    font-size: 0.7rem;
+    font-size: 0.68rem;
     color: var(--text-secondary);
     line-height: 1.8;
   }
 
-  .conc-danger  { background: var(--danger-soft);  border: 1px solid hsl(0 72% 51% / 0.15); }
-  .conc-warning { background: var(--warning-soft); border: 1px solid hsl(38 92% 50% / 0.15); }
-  .conc-success { background: var(--success-soft); border: 1px solid hsl(142 60% 42% / 0.15); }
-  .conc-info    { background: var(--info-soft);    border: 1px solid hsl(200 70% 50% / 0.15); }
+  .conc-danger  { background: var(--danger-soft);  border: 1px solid hsl(0 70% 50% / 0.12); }
+  .conc-warning { background: var(--warning-soft); border: 1px solid hsl(38 90% 48% / 0.12); }
+  .conc-success { background: var(--success-soft); border: 1px solid hsl(142 55% 42% / 0.12); }
+  .conc-info    { background: var(--info-soft);    border: 1px solid hsl(200 65% 50% / 0.12); }
 
   /* ============================================================
      Avoid List & Suggestions
@@ -947,20 +914,22 @@
     list-style: none;
     display: flex;
     flex-direction: column;
-    gap: var(--sp-2);
+    gap: var(--sp-1);
   }
   .advice-list li {
     display: flex;
     align-items: center;
     gap: var(--sp-2);
-    font-size: 0.78rem;
-    padding: var(--sp-2) var(--sp-3);
-    background: hsl(220 20% 97%);
+    font-size: 0.76rem;
+    padding: var(--sp-1) var(--sp-2);
+    background: hsl(240 8% 96%);
     border-radius: var(--r-sm);
+    transition: transform 0.2s var(--ease-out-expo), background 0.2s var(--ease-out-expo);
   }
+  .advice-list li:hover { transform: translateX(3px); background: hsl(240 8% 92%); }
   .advice-list .bullet {
-    width: 18px; height: 18px;
-    font-size: 0.65rem;
+    width: 16px; height: 16px;
+    font-size: 0.6rem;
     font-weight: 700;
     display: flex;
     align-items: center;
@@ -975,101 +944,51 @@
     list-style: none;
     display: flex;
     flex-direction: column;
-    gap: var(--sp-2);
+    gap: var(--sp-1);
   }
   .suggestion-list li {
-    font-size: 0.78rem;
-    padding: var(--sp-2) 0;
+    font-size: 0.76rem;
+    padding: var(--sp-1) 0;
     display: flex;
     align-items: center;
     gap: var(--sp-2);
+    transition: transform 0.2s var(--ease-out-expo);
   }
-  .suggestion-list .icon {
-    color: var(--accent);
-    font-weight: 700;
-    flex-shrink: 0;
-  }
+  .suggestion-list li:hover { transform: translateX(3px); }
+  .suggestion-list .icon { color: var(--accent); font-weight: 700; flex-shrink: 0; }
 
   /* ============================================================
      Disclaimer
      ============================================================ */
   .disclaimer {
     text-align: center;
-    padding: var(--sp-5);
+    padding: var(--sp-4);
     color: var(--text-muted);
-    font-size: 0.68rem;
-    border-top: 1px solid hsl(220 15% 88%);
+    font-size: 0.66rem;
+    border-top: 1px solid hsl(240 8% 88%);
     margin-top: var(--sp-8);
     line-height: 1.8;
   }
 
-
   /* ============================================================
-     Animations — Liquid Glass Premium Motion
+     Animations
      ============================================================ */
-
-  /* Spring curve for bar fill — single overshoot, no bounce */
-  :root {
-    --ease-spring: cubic-bezier(0.34, 1.3, 0.64, 1);
-  }
-
   @keyframes pulse-dot {
     0%, 100% { opacity: 1; }
-    50% { opacity: 0.35; }
+    50% { opacity: 0.3; }
   }
 
   @keyframes fade-up {
-    from { opacity: 0; transform: translateY(24px) scale(0.96); }
-    to   { opacity: 1; transform: translateY(0) scale(1); }
+    from { opacity: 0; transform: translateY(16px); }
+    to   { opacity: 1; transform: translateY(0); }
   }
 
-  @keyframes fade-in {
-    from { opacity: 0; }
-    to   { opacity: 1; }
-  }
-
-  /* Bar fill spring grow — uses scaleX to avoid fighting inline width */
   @keyframes bar-spring {
     from { transform: scaleX(0); }
     to   { transform: scaleX(1); }
   }
 
-  /* Bar value number-tick entrance — subtle pop with micro-overshoot */
-  @keyframes number-tick {
-    0%   { opacity: 0; transform: translateY(6px); }
-    55%  { opacity: 1; transform: translateY(-1.5px); }
-    100% { opacity: 1; transform: translateY(0); }
-  }
-
-  /* Glass light-sweep on hover */
-  @keyframes glass-sweep {
-    from { left: -150%; }
-    to   { left: 150%; }
-  }
-
-  /* Ambient floating blobs — very slow, subtle drift */
-  @keyframes float-blob-1 {
-    0%   { transform: translate(0, 0) scale(1); }
-    25%  { transform: translate(6vw, 4vh) scale(1.06); }
-    50%  { transform: translate(3vw, -5vh) scale(0.94); }
-    75%  { transform: translate(-5vw, 2vh) scale(1.03); }
-    100% { transform: translate(1vw, -1vh) scale(1); }
-  }
-
-  @keyframes float-blob-2 {
-    0%   { transform: translate(0, 0) scale(1); }
-    33%  { transform: translate(-4vw, -6vh) scale(1.07); }
-    66%  { transform: translate(6vw, 3vh) scale(0.93); }
-    100% { transform: translate(0, 0) scale(1); }
-  }
-
-  /* ============================================================
-     Reveal system — staggered card entrance
-     Wider stagger (60ms increments) for a polished cascade feel
-     ============================================================ */
-  .reveal {
-    animation: fade-up 0.6s var(--ease-out-expo) both;
-  }
+  .reveal { animation: fade-up 0.5s var(--ease-out-expo) both; }
 
   .reveal-stagger > *:nth-child(1) { animation-delay: 0.04s; }
   .reveal-stagger > *:nth-child(2) { animation-delay: 0.10s; }
@@ -1081,190 +1000,37 @@
   .reveal-stagger > *:nth-child(8) { animation-delay: 0.46s; }
 
   /* ============================================================
-     Bar fill spring animation + number tick
+     Responsive
      ============================================================ */
-  .bar-fill {
-    transform-origin: left center;
-    animation: bar-spring 1.05s var(--ease-spring) both;
+  @media (max-width: 1100px) {
+    .grid-2, .grid-3, .grid-4, .grid-7-3, .grid-3-7 { grid-template-columns: 1fr; }
+    .conc-grid { grid-template-columns: 1fr 1fr; }
+    .signal-grid { grid-template-columns: 1fr; }
+    .header { flex-direction: column; align-items: flex-start; }
+    .bar-row { grid-template-columns: 80px 1fr 50px; }
+    .carousel-card { flex: 0 0 calc(33.333% - 14px); min-width: 220px; }
   }
 
-  /* Stagger each bar row within a group */
-  .bar-group .bar-row:nth-child(1) .bar-fill { animation-delay: 0.06s; }
-  .bar-group .bar-row:nth-child(2) .bar-fill { animation-delay: 0.13s; }
-  .bar-group .bar-row:nth-child(3) .bar-fill { animation-delay: 0.20s; }
-  .bar-group .bar-row:nth-child(4) .bar-fill { animation-delay: 0.27s; }
-  .bar-group .bar-row:nth-child(5) .bar-fill { animation-delay: 0.34s; }
-  .bar-group .bar-row:nth-child(6) .bar-fill { animation-delay: 0.41s; }
-
-  /* Percentage values tick up with subtle pop */
-  .bar-val {
-    animation: number-tick 0.55s var(--ease-out-expo) both;
-  }
-  .bar-group .bar-row:nth-child(1) .bar-val { animation-delay: 0.18s; }
-  .bar-group .bar-row:nth-child(2) .bar-val { animation-delay: 0.25s; }
-  .bar-group .bar-row:nth-child(3) .bar-val { animation-delay: 0.32s; }
-  .bar-group .bar-row:nth-child(4) .bar-val { animation-delay: 0.39s; }
-  .bar-group .bar-row:nth-child(5) .bar-val { animation-delay: 0.46s; }
-  .bar-group .bar-row:nth-child(6) .bar-val { animation-delay: 0.53s; }
-
-  /* ============================================================
-     Glass hover sweep — light catches the glass
-     A soft white gleam glides diagonally across the card on hover.
-     The sweep fades in via opacity, plays once, and fades out on exit
-     so there is no jarring reverse animation.
-     ============================================================ */
-  .glass,
-  .glass-medium,
-  .glass-light {
-    position: relative;
-    overflow: hidden;
-  }
-
-  .glass::before,
-  .glass-medium::before,
-  .glass-light::before {
-    content: '';
-    position: absolute;
-    top: 0;
-    left: -150%;
-    width: 55%;
-    height: 100%;
-    background: linear-gradient(
-      105deg,
-      transparent 0%,
-      transparent 40%,
-      hsl(0 0% 100% / 0.22) 50%,
-      transparent 60%,
-      transparent 100%
-    );
-    transform: skewX(-22deg);
-    pointer-events: none;
-    z-index: 0;
-    opacity: 0;
-    transition: opacity 0.25s var(--ease-out-quint);
-  }
-
-  .glass:hover::before,
-  .glass-medium:hover::before,
-  .glass-light:hover::before {
-    opacity: 1;
-    animation: glass-sweep 0.7s var(--ease-out-quint) both;
-  }
-
-  /* Ensure card content renders above the sweep */
-  .glass > *,
-  .glass-medium > *,
-  .glass-light > * {
-    position: relative;
-    z-index: 1;
-  }
-
-  /* ============================================================
-     Ambient floating background blobs
-     Large, heavily-blurred orbs attached to the root element.
-     They drift in slow 28-32s cycles for a living background feel.
-     ============================================================ */
-  html::before,
-  html::after {
-    content: '';
-    position: fixed;
-    border-radius: 50%;
-    pointer-events: none;
-    z-index: 0;
-  }
-
-  html::before {
-    width: 70vmax;
-    height: 70vmax;
-    background: radial-gradient(circle, hsl(243 75% 59% / 0.045) 0%, transparent 70%);
-    top: -25%;
-    left: -12%;
-    filter: blur(100px);
-    animation: float-blob-1 28s ease-in-out infinite alternate;
-  }
-
-  html::after {
-    width: 58vmax;
-    height: 58vmax;
-    background: radial-gradient(circle, hsl(220 40% 65% / 0.045) 0%, transparent 70%);
-    bottom: -18%;
-    right: -8%;
-    filter: blur(100px);
-    animation: float-blob-2 32s ease-in-out infinite alternate;
-  }
-
-  /* ============================================================
-     Smooth state transitions — interactive elements
-     Covers all hoverable surfaces with 150-300ms ease-out curves
-     ============================================================ */
-
-  /* Table row hover highlight */
-  .macro-table tr {
-    transition: background 0.2s var(--ease-out-quint);
-  }
-  .macro-table tr:hover {
-    background: hsl(220 20% 96%);
-  }
-
-  .fund-table tbody tr {
-    transition: background 0.2s var(--ease-out-quint);
-  }
-  .fund-table tbody tr:hover {
-    background: hsl(220 20% 96%);
-  }
-
-  /* Advice / suggestion list items — subtle slide on hover */
-  .advice-list li {
-    transition: transform 0.2s var(--ease-out-quint), background 0.2s var(--ease-out-quint);
-  }
-  .advice-list li:hover {
-    transform: translateX(3px);
-    background: hsl(220 20% 94%);
-  }
-
-  .suggestion-list li {
-    transition: transform 0.2s var(--ease-out-quint);
-  }
-  .suggestion-list li:hover {
-    transform: translateX(3px);
-  }
-
-  /* Discipline boxes — gentle lift on hover */
-  .discipline-box {
-    transition: transform 0.2s var(--ease-out-quint), box-shadow 0.2s var(--ease-out-quint);
-  }
-  .discipline-box:hover {
-    transform: translateY(-1px);
-    box-shadow: var(--shadow-sm);
-  }
-
-  /* Header badges */
-  .date-badge,
-  .status-pill {
-    transition: transform 0.2s var(--ease-out-quint), box-shadow 0.2s var(--ease-out-quint);
-  }
-  .date-badge:hover,
-  .status-pill:hover {
-    transform: translateY(-1px);
-    box-shadow: var(--shadow-sm);
-  }
-
-  /* Sector tags — enhance with shadow on hover */
-  .sector-tag {
-    transition: transform 0.2s var(--ease-out-quint), box-shadow 0.2s var(--ease-out-quint);
-  }
-  .sector-tag:hover {
-    transform: translateY(-1px);
-    box-shadow: 0 2px 8px hsl(0 0% 0% / 0.06);
-  }
-
-  /* Conclusion items — enhance with shadow on hover */
-  .conc-item {
-    transition: transform 0.25s var(--ease-out-quint), box-shadow 0.25s var(--ease-out-quint);
-  }
-  .conc-item:hover {
-    transform: translateY(-2px);
-    box-shadow: var(--shadow-md);
+  @media (max-width: 640px) {
+    .container { padding: var(--sp-3) var(--sp-2); }
+    .conc-grid { grid-template-columns: 1fr; }
+    .donut-wrap { flex-direction: column; }
+    .carousel-card { flex: 0 0 calc(50% - 10px); min-width: 240px; }
+    .carousel-btn { display: none; }
+    .tab-nav { flex-direction: column; gap: 2px; }
+    .fund-table thead { display: none; }
+    .fund-table tbody td {
+      display: block;
+      text-align: left;
+      padding: var(--sp-1) var(--sp-2);
+    }
+    .fund-table tbody td::before {
+      content: attr(data-label);
+      font-weight: 700;
+      display: inline-block;
+      width: 80px;
+      color: var(--text-secondary);
+    }
   }
 
   /* ============================================================
@@ -1277,59 +1043,35 @@
   }
 
   @media (prefers-reduced-motion: reduce) {
-    *,
-    *::before,
-    *::after {
+    *, *::before, *::after {
       animation-duration: 0.01ms !important;
       animation-iteration-count: 1 !important;
       transition-duration: 0.01ms !important;
     }
-
-    /* Hide ambient blobs for users who prefer reduced motion */
-    html::before,
-    html::after {
-      display: none;
-    }
-
-    /* Reset bar fills to full width immediately */
-    .bar-fill {
-      animation: none !important;
-      transform: scaleX(1) !important;
-    }
-  }
-
-  /* ============================================================
-     Responsive
-     ============================================================ */
-  @media (max-width: 1100px) {
-    .grid-2, .grid-3, .grid-4, .grid-7-3, .grid-3-7 { grid-template-columns: 1fr; }
-    .conc-grid { grid-template-columns: 1fr 1fr; }
-    .signal-grid { grid-template-columns: 1fr; }
-    .header { flex-direction: column; align-items: flex-start; }
-    .bar-row { grid-template-columns: 80px 1fr 50px; }
-  }
-
-  @media (max-width: 640px) {
-    .container { padding: var(--sp-4) var(--sp-3); }
-    .conc-grid { grid-template-columns: 1fr; }
-    .donut-wrap { flex-direction: column; }
-    .fund-table thead { display: none; }
-    .fund-table tbody td {
-      display: block;
-      text-align: left;
-      padding: var(--sp-1) var(--sp-3);
-    }
-    .fund-table tbody td::before {
-      content: attr(data-label);
-      font-weight: 700;
-      display: inline-block;
-      width: 80px;
-      color: var(--text-secondary);
-    }
+    body::before { display: none; }
+    .bar-fill { animation: none !important; transform: scaleX(1) !important; }
   }
 </style>
 </head>
 <body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <!-- Liquid Glass Refraction Filter (Chrome-only) -->
+    <filter id="liquidGlass" x="-20%" y="-20%" width="140%" height="140%"
+            color-interpolation-filters="sRGB">
+      <feTurbulence type="fractalNoise" baseFrequency="0.015 0.025"
+                    numOctaves="2" seed="3" result="noise" />
+      <feColorMatrix type="matrix" in="noise" result="displace"
+        values="0 0 0 0 0.5
+                0 0 0 0 0.5
+                0 0 0 0 0
+                0 0 0 0.12 0" />
+      <feDisplacementMap in="SourceGraphic" in2="displace"
+        scale="8" xChannelSelector="R" yChannelSelector="G" />
+    </filter>
+  </defs>
+</svg>
 
 <div class="container">
 
@@ -1345,19 +1087,18 @@
     </div>
   </header>
 
-  <!-- ===== ALERT BANNER ===== -->
+  <!-- ===== ALERT ===== -->
   <div class="alert reveal">
     <div class="alert-icon">!</div>
     <div class="alert-content">
       <h3>市场处于高估值区间，建议谨慎操作</h3>
-      <p>中证全指PE处于近5年 <strong>99.91%</strong> 分位，融资余额 2.7万亿 历史高位，新开户环比 +82%。当前不宜一次性重仓入场，建议分批次定投或等待回调。</p>
+      <p>中证全指PE处于近5年 <strong>99.91%</strong> 分位，融资余额 2.7万亿 历史高位。当前不宜一次性重仓入场，建议分批次定投或等待回调。</p>
     </div>
   </div>
 
   <!-- ===== ROW 1: VALUATION + SIGNALS ===== -->
-  <div class="grid grid-2" style="margin-bottom:var(--sp-4);">
-    <!-- Valuation -->
-    <div class="glass" style="padding:var(--sp-5);">
+  <div class="grid grid-2" style="margin-bottom:var(--sp-3);">
+    <div class="glass" style="padding:var(--sp-4);">
       <div class="card-header">
         <span class="dot"></span><h3>指数估值分位 [近5年PE]</h3>
         <span class="tag warn">整体偏贵</span>
@@ -1396,45 +1137,20 @@
       </div>
     </div>
 
-    <!-- Signals -->
-    <div class="glass" style="padding:var(--sp-5);">
+    <div class="glass" style="padding:var(--sp-4);">
       <div class="card-header">
         <span class="dot"></span><h3>进场时机信号灯</h3>
         <span class="tag warn">5红 · 3黄 · 2绿</span>
       </div>
       <div class="signal-grid">
-        <div class="signal-item">
-          <span class="signal-left"><span class="signal-dot r"></span><span class="signal-label">指数估值分位</span></span>
-          <span class="signal-status bad">高位不追</span>
-        </div>
-        <div class="signal-item">
-          <span class="signal-left"><span class="signal-dot r"></span><span class="signal-label">融资融券余额</span></span>
-          <span class="signal-status bad">2.7万亿</span>
-        </div>
-        <div class="signal-item">
-          <span class="signal-left"><span class="signal-dot r"></span><span class="signal-label">新开户数 (3月)</span></span>
-          <span class="signal-status bad">460万 +82%</span>
-        </div>
-        <div class="signal-item">
-          <span class="signal-left"><span class="signal-dot y"></span><span class="signal-label">股债性价比</span></span>
-          <span class="signal-status warn">2.43% 中性</span>
-        </div>
-        <div class="signal-item">
-          <span class="signal-left"><span class="signal-dot y"></span><span class="signal-label">日均成交额</span></span>
-          <span class="signal-status warn">2.63万亿</span>
-        </div>
-        <div class="signal-item">
-          <span class="signal-left"><span class="signal-dot y"></span><span class="signal-label">波斯湾地缘风险</span></span>
-          <span class="signal-status warn">短期扰动</span>
-        </div>
-        <div class="signal-item">
-          <span class="signal-left"><span class="signal-dot g"></span><span class="signal-label">CPI温和通胀</span></span>
-          <span class="signal-status good">101 利好</span>
-        </div>
-        <div class="signal-item">
-          <span class="signal-left"><span class="signal-dot g"></span><span class="signal-label">PMI 荣枯线上</span></span>
-          <span class="signal-status good">50+ 扩张</span>
-        </div>
+        <div class="signal-item"><span class="signal-left"><span class="signal-dot r"></span><span class="signal-label">指数估值分位</span></span><span class="signal-status bad">高位不追</span></div>
+        <div class="signal-item"><span class="signal-left"><span class="signal-dot r"></span><span class="signal-label">融资融券余额</span></span><span class="signal-status bad">2.7万亿</span></div>
+        <div class="signal-item"><span class="signal-left"><span class="signal-dot r"></span><span class="signal-label">新开户数 (3月)</span></span><span class="signal-status bad">460万 +82%</span></div>
+        <div class="signal-item"><span class="signal-left"><span class="signal-dot y"></span><span class="signal-label">股债性价比</span></span><span class="signal-status warn">2.43% 中性</span></div>
+        <div class="signal-item"><span class="signal-left"><span class="signal-dot y"></span><span class="signal-label">日均成交额</span></span><span class="signal-status warn">2.63万亿</span></div>
+        <div class="signal-item"><span class="signal-left"><span class="signal-dot y"></span><span class="signal-label">波斯湾地缘风险</span></span><span class="signal-status warn">短期扰动</span></div>
+        <div class="signal-item"><span class="signal-left"><span class="signal-dot g"></span><span class="signal-label">CPI温和通胀</span></span><span class="signal-status good">101 利好</span></div>
+        <div class="signal-item"><span class="signal-left"><span class="signal-dot g"></span><span class="signal-label">PMI 荣枯线上</span></span><span class="signal-status good">50+ 扩张</span></div>
       </div>
       <div class="verdict-box">
         <span style="flex-shrink:0;font-size:1rem;">&#9654;</span>
@@ -1443,52 +1159,56 @@
     </div>
   </div>
 
-  <!-- ===== SECTION: THEMES ===== -->
+  <!-- ===== SECTION: THEMES (carousel) ===== -->
   <div class="section-head">
-    <span class="accent-dot"></span><div class="line"></div>
-    <h2>2026 四大投资主线</h2>
+    <span class="accent-dot"></span><h2>2026 四大投资主线</h2>
     <div class="line"></div><span class="accent-dot"></span>
   </div>
 
-  <div class="grid grid-4 reveal-stagger" style="margin-bottom:var(--sp-4);">
-    <div class="theme-card glass reveal">
-      <div class="theme-icon">&#8227;</div>
-      <h4>AI 全产业链</h4>
-      <p>算力到硬件到应用落地，业绩兑现期，机构持仓最重</p>
-      <div class="theme-tags">
-        <span class="theme-tag">AI服务器</span><span class="theme-tag">光通信</span><span class="theme-tag">AI+应用</span>
+  <div class="carousel-wrap" style="margin-bottom:var(--sp-3);">
+    <div class="carousel" id="themeCarousel">
+      <div class="carousel-card glass reveal">
+        <div class="theme-icon">&#8227;</div>
+        <h4>AI 全产业链</h4>
+        <p>算力到硬件到应用落地，业绩兑现期，机构持仓最重</p>
+        <div class="theme-tags">
+          <span class="theme-tag">AI服务器</span><span class="theme-tag">光通信</span><span class="theme-tag">AI+应用</span>
+        </div>
+      </div>
+      <div class="carousel-card glass reveal">
+        <div class="theme-icon">&#9672;</div>
+        <h4>半导体 & 集成电路</h4>
+        <p>大基金三期 + 全球周期共振，国产替代10年级别空间</p>
+        <div class="theme-tags">
+          <span class="theme-tag">设备</span><span class="theme-tag">材料</span><span class="theme-tag">先进封装</span>
+        </div>
+      </div>
+      <div class="carousel-card glass reveal">
+        <div class="theme-icon">&#9680;</div>
+        <h4>储能 + 电网电力</h4>
+        <p>AI高耗电 + 风光配套 + 海外需求，行业增速超50%</p>
+        <div class="theme-tags">
+          <span class="theme-tag">储能</span><span class="theme-tag">电网</span><span class="theme-tag">风电光伏</span>
+        </div>
+      </div>
+      <div class="carousel-card glass reveal">
+        <div class="theme-icon">&#9794;</div>
+        <h4>消费复苏 + 创新药</h4>
+        <p>调整充分 + 业绩边际改善，防守进攻兼备的底仓之选</p>
+        <div class="theme-tags">
+          <span class="theme-tag">银发经济</span><span class="theme-tag">创新药</span><span class="theme-tag">服务消费</span>
+        </div>
       </div>
     </div>
-    <div class="theme-card glass reveal">
-      <div class="theme-icon">&#9672;</div>
-      <h4>半导体 & 集成电路</h4>
-      <p>大基金三期 + 全球周期共振，国产替代10年级别空间</p>
-      <div class="theme-tags">
-        <span class="theme-tag">设备</span><span class="theme-tag">材料</span><span class="theme-tag">先进封装</span>
-      </div>
-    </div>
-    <div class="theme-card glass reveal">
-      <div class="theme-icon">&#9680;</div>
-      <h4>储能 + 电网电力</h4>
-      <p>AI高耗电 + 风光配套 + 海外需求，行业增速超50%</p>
-      <div class="theme-tags">
-        <span class="theme-tag">储能</span><span class="theme-tag">电网</span><span class="theme-tag">风电光伏</span>
-      </div>
-    </div>
-    <div class="theme-card glass reveal">
-      <div class="theme-icon">&#9794;</div>
-      <h4>消费复苏 + 创新药</h4>
-      <p>调整充分 + 业绩边际改善，防守进攻兼备的底仓之选</p>
-      <div class="theme-tags">
-        <span class="theme-tag">银发经济</span><span class="theme-tag">创新药</span><span class="theme-tag">服务消费</span>
-      </div>
-    </div>
+    <div class="carousel-fade-l"></div>
+    <div class="carousel-fade-r"></div>
+    <button class="carousel-btn prev" onclick="scrollCarousel(-1)" aria-label="Previous">&#8249;</button>
+    <button class="carousel-btn next" onclick="scrollCarousel(1)" aria-label="Next">&#8250;</button>
   </div>
 
   <!-- ===== ROW: SECTOR HEATMAP + MACRO ===== -->
-  <div class="grid grid-2" style="margin-bottom:var(--sp-4);">
-    <!-- Sector Heatmap -->
-    <div class="glass" style="padding:var(--sp-5);">
+  <div class="grid grid-2" style="margin-bottom:var(--sp-3);">
+    <div class="glass" style="padding:var(--sp-4);">
       <div class="card-header">
         <span class="dot"></span><h3>4月行业涨跌幅热力图</h3>
         <span class="tag info">分化剧烈</span>
@@ -1528,8 +1248,7 @@
       </div>
     </div>
 
-    <!-- Macro -->
-    <div class="glass" style="padding:var(--sp-5);">
+    <div class="glass" style="padding:var(--sp-4);">
       <div class="card-header">
         <span class="dot"></span><h3>宏观核心指标</h3>
         <span class="tag good">基本面稳健</span>
@@ -1553,14 +1272,12 @@
 
   <!-- ===== SECTION: FUND ALLOCATION ===== -->
   <div class="section-head">
-    <span class="accent-dot"></span><div class="line"></div>
-    <h2>具体基金配置方案</h2>
+    <span class="accent-dot"></span><h2>具体基金配置方案</h2>
     <div class="line"></div><span class="accent-dot"></span>
   </div>
 
-  <div class="grid grid-7-3" style="margin-bottom:var(--sp-4);">
-    <!-- Fund Table -->
-    <div class="glass" style="padding:var(--sp-5);">
+  <div class="grid grid-7-3" style="margin-bottom:var(--sp-3);">
+    <div class="glass" style="padding:var(--sp-4);">
       <div class="card-header">
         <span class="dot"></span><h3>场外基金组合推荐</h3>
         <span class="tag">6-8只 · 攻守兼备</span>
@@ -1571,77 +1288,20 @@
             <tr><th>板块</th><th>基金名称</th><th>代码</th><th>类型</th><th>仓位</th><th>操作</th></tr>
           </thead>
           <tbody>
-            <tr>
-              <td class="fund-note">AI/科技</td>
-              <td class="fund-name">易方达中证人工智能主题ETF联接A</td>
-              <td class="fund-code">012733</td>
-              <td class="fund-note">指数联接</td>
-              <td class="fund-weight">15%</td>
-              <td class="fund-note">定投 · 回调加仓</td>
-            </tr>
-            <tr>
-              <td class="fund-note">半导体</td>
-              <td class="fund-name">华夏国证半导体芯片ETF联接A</td>
-              <td class="fund-code">008887</td>
-              <td class="fund-note">指数联接</td>
-              <td class="fund-weight">15%</td>
-              <td class="fund-note">定投 · 回调加仓</td>
-            </tr>
-            <tr>
-              <td class="fund-note">AI+半导体</td>
-              <td class="fund-name">科创创业人工智能ETF联接(景顺)</td>
-              <td class="fund-code">159142</td>
-              <td class="fund-note">ETF联接</td>
-              <td class="fund-weight">10%</td>
-              <td class="fund-note">高弹性 · 分批</td>
-            </tr>
-            <tr>
-              <td class="fund-note">储能/电网</td>
-              <td class="fund-name">广发中证光伏产业ETF联接A</td>
-              <td class="fund-code">012364</td>
-              <td class="fund-note">指数联接</td>
-              <td class="fund-weight">10%</td>
-              <td class="fund-note">定投 · 低位布局</td>
-            </tr>
-            <tr>
-              <td class="fund-note">红利防守</td>
-              <td class="fund-name">工银红利优享混合C</td>
-              <td class="fund-code">005834</td>
-              <td class="fund-note">主动混合</td>
-              <td class="fund-weight">15%</td>
-              <td class="fund-note">底仓 · 长期持有</td>
-            </tr>
-            <tr>
-              <td class="fund-note">红利防守</td>
-              <td class="fund-name">华泰柏瑞红利低波ETF联接A</td>
-              <td class="fund-code">007466</td>
-              <td class="fund-note">指数联接</td>
-              <td class="fund-weight">10%</td>
-              <td class="fund-note">底仓 · 长期持有</td>
-            </tr>
-            <tr>
-              <td class="fund-note">消费/医药</td>
-              <td class="fund-name">华夏磐泰混合C</td>
-              <td class="fund-code">013360</td>
-              <td class="fund-note">偏债混合</td>
-              <td class="fund-weight">10%</td>
-              <td class="fund-note">稳健 · 长期</td>
-            </tr>
-            <tr>
-              <td class="fund-note">现金/短债</td>
-              <td class="fund-name">国泰利享安益短债债券A</td>
-              <td class="fund-code">017314</td>
-              <td class="fund-note">短债</td>
-              <td class="fund-weight">15%</td>
-              <td class="fund-note">流动性储备</td>
-            </tr>
+            <tr><td class="fund-note">AI/科技</td><td class="fund-name">易方达中证人工智能主题ETF联接A</td><td class="fund-code">012733</td><td class="fund-note">指数联接</td><td class="fund-weight">15%</td><td class="fund-note">定投 · 回调加仓</td></tr>
+            <tr><td class="fund-note">半导体</td><td class="fund-name">华夏国证半导体芯片ETF联接A</td><td class="fund-code">008887</td><td class="fund-note">指数联接</td><td class="fund-weight">15%</td><td class="fund-note">定投 · 回调加仓</td></tr>
+            <tr><td class="fund-note">AI+半导体</td><td class="fund-name">科创创业人工智能ETF联接(景顺)</td><td class="fund-code">159142</td><td class="fund-note">ETF联接</td><td class="fund-weight">10%</td><td class="fund-note">高弹性 · 分批</td></tr>
+            <tr><td class="fund-note">储能/电网</td><td class="fund-name">广发中证光伏产业ETF联接A</td><td class="fund-code">012364</td><td class="fund-note">指数联接</td><td class="fund-weight">10%</td><td class="fund-note">定投 · 低位布局</td></tr>
+            <tr><td class="fund-note">红利防守</td><td class="fund-name">工银红利优享混合C</td><td class="fund-code">005834</td><td class="fund-note">主动混合</td><td class="fund-weight">15%</td><td class="fund-note">底仓 · 长期持有</td></tr>
+            <tr><td class="fund-note">红利防守</td><td class="fund-name">华泰柏瑞红利低波ETF联接A</td><td class="fund-code">007466</td><td class="fund-note">指数联接</td><td class="fund-weight">10%</td><td class="fund-note">底仓 · 长期持有</td></tr>
+            <tr><td class="fund-note">消费/医药</td><td class="fund-name">华夏磐泰混合C</td><td class="fund-code">013360</td><td class="fund-note">偏债混合</td><td class="fund-weight">10%</td><td class="fund-note">稳健 · 长期</td></tr>
+            <tr><td class="fund-note">现金/短债</td><td class="fund-name">国泰利享安益短债债券A</td><td class="fund-code">017314</td><td class="fund-note">短债</td><td class="fund-weight">15%</td><td class="fund-note">流动性储备</td></tr>
           </tbody>
         </table>
       </div>
     </div>
 
-    <!-- Donut + Allocation -->
-    <div class="glass" style="padding:var(--sp-5); display:flex; flex-direction:column;">
+    <div class="glass" style="padding:var(--sp-4); display:flex; flex-direction:column;">
       <div class="card-header">
         <span class="dot"></span><h3>仓位分配</h3>
         <span class="tag">攻6防4</span>
@@ -1650,70 +1310,80 @@
         <div class="donut-chart"></div>
         <div class="donut-legend">
           <div class="donut-legend-item"><span class="donut-legend-swatch" style="background:var(--accent)"></span> AI+半导体 进攻 40%</div>
-          <div class="donut-legend-item"><span class="donut-legend-swatch" style="background:hsl(243 50% 68%)"></span> 储能/新能源 10%</div>
+          <div class="donut-legend-item"><span class="donut-legend-swatch" style="background:hsl(246 45% 65%)"></span> 储能/新能源 10%</div>
           <div class="donut-legend-item"><span class="donut-legend-swatch" style="background:var(--warning)"></span> 红利防守 25%</div>
           <div class="donut-legend-item"><span class="donut-legend-swatch" style="background:var(--success)"></span> 消费/医药 10%</div>
-          <div class="donut-legend-item"><span class="donut-legend-swatch" style="background:hsl(220 12% 80%)"></span> 短债/现金 15%</div>
+          <div class="donut-legend-item"><span class="donut-legend-swatch" style="background:hsl(240 5% 78%)"></span> 短债/现金 15%</div>
         </div>
       </div>
-      <div style="padding:var(--sp-3);background:hsl(220 20% 97%);border-radius:var(--r-sm);font-size:0.7rem;color:var(--text-secondary);font-family:var(--ff-mono);margin-top:var(--sp-2);">
+      <div style="padding:var(--sp-2);background:hsl(240 8% 96%);border-radius:var(--r-sm);font-size:0.68rem;color:var(--text-secondary);font-family:var(--ff-mono);margin-top:var(--sp-1);">
         <strong style="color:var(--accent);">总仓位建议 6-7成</strong> · 保留3成现金应对回调 · 进攻端定投入场 · 防守端锁定底仓
       </div>
     </div>
   </div>
 
-  <!-- ===== SECTION: EXIT STRATEGIES ===== -->
+  <!-- ===== SECTION: EXIT STRATEGIES (tabs) ===== -->
   <div class="section-head">
-    <span class="accent-dot"></span><div class="line"></div>
-    <h2>止盈策略指南</h2>
+    <span class="accent-dot"></span><h2>止盈策略指南</h2>
     <div class="line"></div><span class="accent-dot"></span>
   </div>
 
-  <div class="grid grid-3 reveal-stagger" style="margin-bottom:var(--sp-4);">
-    <div class="strategy-card glass reveal">
-      <div class="strategy-num">01</div>
-      <h4>回撤止盈法 · 高波动赛道</h4>
-      <p>
-        适用：<strong>AI / 半导体 / 航天</strong> 主题基金<br>
-        净值创高后，回撤 <strong>5%-15%</strong> 分批离场<br>
-        辅以均线：跌破 <strong>20日线</strong> 中线止盈<br>
-        历史参考：泛科技平均调整 <strong>19%</strong> / 21天<br>
-        核心：不猜顶，让趋势告诉你何时走
-      </p>
+  <div style="margin-bottom:var(--sp-3);">
+    <div class="tab-nav" id="strategyTabs">
+      <button class="tab-btn active" onclick="switchTab('strategy', 0)">回撤止盈法</button>
+      <button class="tab-btn" onclick="switchTab('strategy', 1)">目标收益法</button>
+      <button class="tab-btn" onclick="switchTab('strategy', 2)">量化筛选法</button>
     </div>
-    <div class="strategy-card glass reveal">
-      <div class="strategy-num">02</div>
-      <h4>目标收益法 · 宽基指数</h4>
-      <p>
-        适用：<strong>沪深300 / 创业板指</strong> 等指数基金<br>
-        年化达 <strong>8%</strong> 卖出 1/3<br>
-        年化达 <strong>12%</strong> 再卖 1/3<br>
-        剩余仓位靠利润垫从容持有<br>
-        核心：A股宽基长期年化 8%-13%，钟摆回归
-      </p>
+
+    <div class="tab-panel active" id="strategy-panel-0">
+      <div class="strategy-card glass">
+        <div class="strategy-num">01</div>
+        <h4>回撤止盈法 · 高波动赛道</h4>
+        <p>
+          适用：<strong>AI / 半导体 / 航天</strong> 主题基金<br>
+          净值创高后，回撤 <strong>5%-15%</strong> 分批离场<br>
+          辅以均线：跌破 <strong>20日线</strong> 中线止盈<br>
+          历史参考：泛科技平均调整 <strong>19%</strong> / 21天<br>
+          核心：不猜顶，让趋势告诉你何时走
+        </p>
+      </div>
     </div>
-    <div class="strategy-card glass reveal">
-      <div class="strategy-num">03</div>
-      <h4>量化筛选法 · 主动基金</h4>
-      <p>
-        适用：<strong>主动管理型</strong> 混合/股票基金<br>
-        每月复盘：基金是否仍在同类 <strong>业绩前列</strong><br>
-        建仓理由消失调仓换基<br>
-        连续多月跌出第一梯队果断卖出<br>
-        核心：当初建仓的理由不再成立时，就是卖点
-      </p>
+    <div class="tab-panel" id="strategy-panel-1">
+      <div class="strategy-card glass">
+        <div class="strategy-num">02</div>
+        <h4>目标收益法 · 宽基指数</h4>
+        <p>
+          适用：<strong>沪深300 / 创业板指</strong> 等指数基金<br>
+          年化达 <strong>8%</strong> 卖出 1/3<br>
+          年化达 <strong>12%</strong> 再卖 1/3<br>
+          剩余仓位靠利润垫从容持有<br>
+          核心：A股宽基长期年化 8%-13%，钟摆回归
+        </p>
+      </div>
+    </div>
+    <div class="tab-panel" id="strategy-panel-2">
+      <div class="strategy-card glass">
+        <div class="strategy-num">03</div>
+        <h4>量化筛选法 · 主动基金</h4>
+        <p>
+          适用：<strong>主动管理型</strong> 混合/股票基金<br>
+          每月复盘：基金是否仍在同类 <strong>业绩前列</strong><br>
+          建仓理由消失调仓换基<br>
+          连续多月跌出第一梯队果断卖出<br>
+          核心：当初建仓的理由不再成立时，就是卖点
+        </p>
+      </div>
     </div>
   </div>
 
   <!-- ===== SECTION: DCA PLAN ===== -->
   <div class="section-head">
-    <span class="accent-dot"></span><div class="line"></div>
-    <h2>定投执行计划</h2>
+    <span class="accent-dot"></span><h2>定投执行计划</h2>
     <div class="line"></div><span class="accent-dot"></span>
   </div>
 
-  <div class="grid grid-2" style="margin-bottom:var(--sp-4);">
-    <div class="glass" style="padding:var(--sp-5);">
+  <div class="grid grid-2" style="margin-bottom:var(--sp-3);">
+    <div class="glass" style="padding:var(--sp-4);">
       <div class="card-header">
         <span class="dot"></span><h3>分批建仓时间表</h3>
         <span class="tag">6个月完成</span>
@@ -1728,7 +1398,7 @@
       </table>
     </div>
 
-    <div class="glass" style="padding:var(--sp-5);">
+    <div class="glass" style="padding:var(--sp-4);">
       <div class="card-header">
         <span class="dot"></span><h3>定投纪律 & 风控</h3>
         <span class="tag">执行是关键</span>
@@ -1755,8 +1425,8 @@
   </div>
 
   <!-- ===== RISK + ADVICE ===== -->
-  <div class="grid grid-2" style="margin-bottom:var(--sp-4);">
-    <div class="glass" style="padding:var(--sp-5);">
+  <div class="grid grid-2" style="margin-bottom:var(--sp-3);">
+    <div class="glass" style="padding:var(--sp-4);">
       <div class="card-header">
         <span class="dot"></span><h3>避坑清单</h3>
         <span class="tag warn">三类不碰</span>
@@ -1770,7 +1440,7 @@
       </ul>
     </div>
 
-    <div class="glass" style="padding:var(--sp-5);">
+    <div class="glass" style="padding:var(--sp-4);">
       <div class="card-header">
         <span class="dot"></span><h3>当前操作建议</h3>
         <span class="tag good">攻守兼备</span>
@@ -1786,26 +1456,25 @@
 
   <!-- ===== CONCLUSION ===== -->
   <div class="section-head">
-    <span class="accent-dot"></span><div class="line"></div>
-    <h2>总结 · 行动计划</h2>
+    <span class="accent-dot"></span><h2>总结 · 行动计划</h2>
     <div class="line"></div><span class="accent-dot"></span>
   </div>
 
-  <div class="conc-grid reveal-stagger" style="margin-bottom:var(--sp-4);">
+  <div class="conc-grid reveal-stagger" style="margin-bottom:var(--sp-3);">
     <div class="conc-item conc-danger reveal">
-      <h4 style="color:hsl(0 65% 42%)">不宜做</h4>
+      <h4 style="color:hsl(0 60% 40%)">不宜做</h4>
       <p>一次性重仓追涨<br>碰纯题材/过剩/抱团<br>估值99%分位all-in<br>FOMO情绪追高</p>
     </div>
     <div class="conc-item conc-warning reveal">
-      <h4 style="color:hsl(38 60% 35%)">谨慎做</h4>
+      <h4 style="color:hsl(38 50% 35%)">谨慎做</h4>
       <p>仓位控制在5-7成<br>周定投方式入场<br>关注波斯湾局势<br>关注美联储政策</p>
     </div>
     <div class="conc-item conc-success reveal">
-      <h4 style="color:hsl(142 50% 32%)">应该做</h4>
+      <h4 style="color:hsl(142 45% 32%)">应该做</h4>
       <p>设好止盈线(回撤5-15%)<br>AI/半导体/储能核心<br>红利低波防守底仓<br>每月复盘持仓排名</p>
     </div>
     <div class="conc-item conc-info reveal">
-      <h4 style="color:hsl(200 60% 35%)">等待信号</h4>
+      <h4 style="color:hsl(200 55% 35%)">等待信号</h4>
       <p>指数回调10-15%<br>PE回落至60%分位下<br>波斯湾局势明朗<br>这些信号出现可加仓</p>
     </div>
   </div>
@@ -1816,6 +1485,72 @@
   </div>
 
 </div>
+
+<script>
+  // ============================================================
+  // Theme Card Carousel
+  // ============================================================
+  const carousel = document.getElementById('themeCarousel');
+
+  function scrollCarousel(dir) {
+    const card = carousel.querySelector('.carousel-card');
+    if (!card) return;
+    const gap = parseInt(getComputedStyle(carousel).gap) || 18;
+    const cardWidth = card.offsetWidth + gap;
+    carousel.scrollBy({ left: dir * cardWidth, behavior: 'smooth' });
+  }
+
+  // Update fade mask visibility based on scroll position
+  function updateFadeMasks() {
+    const fadeL = carousel.parentElement.querySelector('.carousel-fade-l');
+    const fadeR = carousel.parentElement.querySelector('.carousel-fade-r');
+    const btnPrev = carousel.parentElement.querySelector('.carousel-btn.prev');
+    const btnNext = carousel.parentElement.querySelector('.carousel-btn.next');
+
+    const atStart = carousel.scrollLeft <= 4;
+    const atEnd = carousel.scrollLeft + carousel.clientWidth >= carousel.scrollWidth - 4;
+
+    if (fadeL) fadeL.style.opacity = atStart ? '0' : '1';
+    if (fadeR) fadeR.style.opacity = atEnd ? '0' : '1';
+    if (btnPrev) btnPrev.style.opacity = atStart ? '0' : '1';
+    if (btnNext) btnNext.style.opacity = atEnd ? '0' : '1';
+  }
+
+  carousel.addEventListener('scroll', updateFadeMasks, { passive: true });
+  // Touch/swipe detection for mobile
+  carousel.addEventListener('touchstart', () => {
+    carousel.style.scrollBehavior = 'auto';
+  });
+  carousel.addEventListener('touchend', () => {
+    carousel.style.scrollBehavior = 'smooth';
+  });
+  window.addEventListener('resize', updateFadeMasks);
+  // Initial check
+  setTimeout(updateFadeMasks, 100);
+
+  // ============================================================
+  // Strategy Card Tab Switcher
+  // ============================================================
+  function switchTab(group, index) {
+    const tabNav = document.getElementById('strategyTabs');
+    const buttons = tabNav.querySelectorAll('.tab-btn');
+    buttons.forEach((btn, i) => {
+      btn.classList.toggle('active', i === index);
+    });
+
+    for (let i = 0; i < buttons.length; i++) {
+      const panel = document.getElementById('strategy-panel-' + i);
+      if (panel) panel.classList.toggle('active', i === index);
+    }
+  }
+
+  // Keyboard support for carousel
+  carousel.setAttribute('tabindex', '0');
+  carousel.addEventListener('keydown', (e) => {
+    if (e.key === 'ArrowLeft') { e.preventDefault(); scrollCarousel(-1); }
+    if (e.key === 'ArrowRight') { e.preventDefault(); scrollCarousel(1); }
+  });
+</script>
 
 </body>
 </html>
