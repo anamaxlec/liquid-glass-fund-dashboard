@@ -1,0 +1,35 @@
+{
+  "updated": "2026-05-26T14:30:00+08:00",
+  "industries": [
+    {"code": "BK0001", "name": "消费电子", "change_pct": 28.85, "group": "hot"},
+    {"code": "BK0002", "name": "芯片产业", "change_pct": 28.42, "group": "hot"},
+    {"code": "BK0003", "name": "科创AI", "change_pct": 25.90, "group": "hot"},
+    {"code": "BK0004", "name": "通信设备", "change_pct": 23.89, "group": "hot"},
+    {"code": "BK0005", "name": "中证高装", "change_pct": 18.38, "group": "hot"},
+    {"code": "BK0006", "name": "新能源车", "change_pct": 15.23, "group": "hot"},
+    {"code": "BK0007", "name": "CS计算机", "change_pct": 12.95, "group": "hot"},
+    {"code": "BK0008", "name": "机器人", "change_pct": 12.50, "group": "hot"},
+    {"code": "BK0009", "name": "云计算", "change_pct": 9.91, "group": "warm"},
+    {"code": "BK0010", "name": "细分化工", "change_pct": 9.95, "group": "warm"},
+    {"code": "BK0011", "name": "卫星产业", "change_pct": 8.61, "group": "warm"},
+    {"code": "BK0012", "name": "红利质量", "change_pct": 8.09, "group": "warm"},
+    {"code": "BK0013", "name": "房地产", "change_pct": 5.99, "group": "cool"},
+    {"code": "BK0014", "name": "恒生科技", "change_pct": 3.86, "group": "cool"},
+    {"code": "BK0015", "name": "保险", "change_pct": 1.72, "group": "cool"},
+    {"code": "BK0016", "name": "CS食品饮", "change_pct": 0.83, "group": "cool"},
+    {"code": "BK0017", "name": "中证银行", "change_pct": -0.71, "group": "cool"},
+    {"code": "BK0018", "name": "中证白酒", "change_pct": -2.17, "group": "cool"}
+  ],
+  "concepts_top20": [
+    {"code": "GN001", "name": "AI服务器", "change_pct": 28.5},
+    {"code": "GN002", "name": "CPO光通信", "change_pct": 25.8},
+    {"code": "GN003", "name": "HBM存储", "change_pct": 22.3},
+    {"code": "GN004", "name": "先进封装", "change_pct": 20.5},
+    {"code": "GN005", "name": "机器人", "change_pct": 18.9},
+    {"code": "GN006", "name": "液冷散热", "change_pct": 17.2},
+    {"code": "GN007", "name": "低空经济", "change_pct": 15.6},
+    {"code": "GN008", "name": "卫星互联网", "change_pct": 14.8},
+    {"code": "GN009", "name": "固态电池", "change_pct": 13.5},
+    {"code": "GN010", "name": "核能", "change_pct": 12.1}
+  ]
+}

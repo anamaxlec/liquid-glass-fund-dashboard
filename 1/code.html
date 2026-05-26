@@ -1,0 +1,523 @@
+<!DOCTYPE html>
+
+<html class="light" lang="zh-CN"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Liquid Capital | 顶级基金分析与推荐</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Hanken+Grotesk:wght@600;700;800&amp;family=Geist:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<style>
+        body {
+            background-color: #f7f9fb;
+            color: #191c1e;
+            overflow-x: hidden;
+        }
+
+        .liquid-glass {
+            backdrop-filter: blur(24px);
+            background: rgba(255, 255, 255, 0.4);
+            border: 1px solid rgba(255, 255, 255, 0.6);
+            box-shadow: 0 8px 32px 0 rgba(0, 103, 125, 0.08);
+            transition: transform 0.6s cubic-bezier(0.23, 1, 0.32, 1);
+        }
+
+        .glass-border {
+            border-image: linear-gradient(135deg, rgba(255,255,255,0.8) 0%, rgba(255,255,255,0.2) 50%, rgba(255,255,255,0.4) 100%) 1;
+        }
+
+        .liquid-bg-blob {
+            position: absolute;
+            filter: blur(100px);
+            z-index: -1;
+            opacity: 0.3;
+            border-radius: 50%;
+            transition: transform 0.8s cubic-bezier(0.23, 1, 0.32, 1);
+        }
+
+        .chart-glow {
+            filter: drop-shadow(0 0 8px rgba(0, 103, 125, 0.3));
+        }
+
+        /* Chart Draw Animation */
+        @keyframes drawLine {
+            from { stroke-dashoffset: 1000; }
+            to { stroke-dashoffset: 0; }
+        }
+
+        .animate-chart-path {
+            stroke-dasharray: 1000;
+            stroke-dashoffset: 1000;
+            animation: drawLine 2.5s cubic-bezier(0.65, 0, 0.35, 1) forwards;
+            animation-delay: 0.5s;
+        }
+
+        @keyframes fadeInScale {
+            from { opacity: 0; transform: scale(0.9); }
+            to { opacity: 1; transform: scale(1); }
+        }
+
+        .animate-entrance {
+            opacity: 0;
+            animation: fadeInScale 1s cubic-bezier(0.23, 1, 0.32, 1) forwards;
+        }
+
+        .mesh-gradient {
+            background: radial-gradient(at 0% 0%, hsla(185,100%,47%,0.1) 0, transparent 50%), 
+                        radial-gradient(at 100% 0%, hsla(282,100%,70%,0.05) 0, transparent 50%), 
+                        radial-gradient(at 100% 100%, hsla(185,100%,47%,0.05) 0, transparent 50%), 
+                        radial-gradient(at 0% 100%, hsla(282,100%,70%,0.1) 0, transparent 50%);
+        }
+
+        /* Glacial Glow Effects */
+        .glacial-btn {
+            position: relative;
+            overflow: hidden;
+            transition: all 400ms cubic-bezier(0.4, 0, 0.2, 1);
+            isolation: isolate;
+        }
+
+        .glacial-btn::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -150%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(
+                90deg,
+                transparent,
+                rgba(255, 255, 255, 0.2),
+                rgba(255, 255, 255, 0.4),
+                rgba(255, 255, 255, 0.2),
+                transparent
+            );
+            transform: skewX(-20deg);
+            z-index: 2;
+            animation: sheen 6s infinite;
+        }
+
+        @keyframes sheen {
+            0% { left: -150%; }
+            20% { left: 150%; }
+            100% { left: 150%; }
+        }
+
+        .glacial-btn .mouse-glow {
+            position: absolute;
+            inset: 0;
+            pointer-events: none;
+            background: radial-gradient(
+                circle at var(--mouse-x, 50%) var(--mouse-y, 50%),
+                rgba(255, 255, 255, 0.4) 0%,
+                transparent 60%
+            );
+            opacity: 0;
+            transition: opacity 300ms ease;
+            z-index: 1;
+        }
+
+        .glacial-btn:hover .mouse-glow {
+            opacity: 1;
+        }
+
+        .glacial-btn:hover {
+            box-shadow: 0 0 20px 2px rgba(0, 103, 125, 0.25), 0 0 40px 4px rgba(0, 103, 125, 0.1);
+            transform: translateY(-1px);
+        }
+
+        .glacial-btn-primary:hover {
+            box-shadow: 0 0 25px 4px rgba(0, 180, 216, 0.4), 0 0 50px 8px rgba(0, 180, 216, 0.15);
+        }
+
+        .glacial-btn-secondary:hover {
+            box-shadow: 0 0 20px 2px rgba(80, 95, 118, 0.2), 0 0 40px 4px rgba(80, 95, 118, 0.1);
+        }
+    </style>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                "on-secondary-container": "#1d192b",
+                "inverse-surface": "#2d3133",
+                "on-primary-container": "#001f27",
+                "surface-variant": "#e0e3e5",
+                "tertiary": "#565e74",
+                "on-surface": "#191c1e",
+                "inverse-primary": "#4cd6fb",
+                "error": "#ba1a1a",
+                "error-container": "#ffdad6",
+                "surface-container": "#eceef0",
+                "primary": "#00677d",
+                "on-primary": "#ffffff",
+                "secondary": "#505f76",
+                "on-background": "#191c1e",
+                "on-secondary": "#ffffff",
+                "surface-container-low": "#f2f4f6",
+                "background": "#f7f9fb",
+                "on-surface-variant": "#3f484a",
+                "primary-container": "#00b4d8",
+                "surface": "#f7f9fb",
+            },
+            "fontFamily": {
+                "body-lg": ["Inter"],
+                "label-mono": ["JetBrains Mono", "monospace"],
+                "display-lg": ["Hanken Grotesk"],
+                "headline-md": ["Hanken Grotesk"],
+                "data-lg": ["Hanken Grotesk"],
+                "body-md": ["Inter"]
+            },
+            "fontSize": {
+                "body-lg": ["18px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                "label-mono": ["12px", {"lineHeight": "1", "letterSpacing": "0.05em", "fontWeight": "500"}],
+                "display-lg": ["48px", {"lineHeight": "1.1", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                "headline-md": ["24px", {"lineHeight": "1.3", "fontWeight": "600"}],
+                "data-lg": ["32px", {"lineHeight": "1", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                "body-md": ["16px", {"lineHeight": "1.5", "fontWeight": "400"}]
+            },
+            "spacing": {
+                "gutter": "24px",
+                "margin-mobile": "16px",
+                "margin-desktop": "40px",
+            }
+          },
+        },
+      }
+    </script>
+</head>
+<body class="font-body-md text-on-surface">
+<!-- Background Atmospheric Elements -->
+<div class="fixed inset-0 pointer-events-none -z-10 overflow-hidden" id="parallax-container">
+<div class="liquid-bg-blob bg-primary-container w-[500px] h-[500px] top-[-100px] left-[-100px] js-parallax-blob" data-speed="0.05"></div>
+<div class="liquid-bg-blob bg-secondary/20 w-[400px] h-[400px] bottom-[10%] right-[-50px] js-parallax-blob" data-speed="0.03"></div>
+<div class="absolute inset-0 mesh-gradient opacity-40"></div>
+</div>
+<!-- Navigation Shell -->
+<nav class="fixed top-0 w-full z-50 flex justify-between items-center px-margin-desktop h-20 bg-surface/60 backdrop-blur-2xl border-b border-on-surface/5">
+<div class="flex items-center gap-12">
+<span class="font-display-lg text-display-lg text-primary tracking-tighter">Liquid Capital</span>
+<div class="hidden md:flex gap-8">
+<a class="font-body-md text-body-md text-primary border-b-2 border-primary pb-2" href="#">Overview</a>
+<a class="font-body-md text-body-md text-on-surface-variant hover:text-on-surface transition-colors" href="#">Analysis</a>
+<a class="font-body-md text-body-md text-on-surface-variant hover:text-on-surface transition-colors" href="#">Markets</a>
+<a class="font-body-md text-body-md text-on-surface-variant hover:text-on-surface transition-colors" href="#">AI Insights</a>
+</div>
+</div>
+<div class="flex items-center gap-6">
+<span class="material-symbols-outlined text-on-surface-variant cursor-pointer hover:text-primary transition-colors">notifications</span>
+<span class="material-symbols-outlined text-on-surface-variant cursor-pointer hover:text-primary transition-colors">settings</span>
+<div class="w-10 h-10 rounded-full overflow-hidden border border-on-surface/10">
+<img alt="Profile" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBjNwHx9JnRHP-4EeHvPWz8STEDVobQQR0vuGQyKtSQY70KW-lCkrqirO2xbSj5ytwElGPzhpTg5IyJ0v4hylg8iBAjN_WHeEsTwC2qr6KgAF7IwMMSP_z1UT5kN5F9Kk_7LjcRybo2jLQD6-_PxbgHU94R4zL1B0RmK00oTtIcoXLp5IQjXY3es9Feu3FD5sXPMJtNCyZ8eq-TiUiuGTtzG0X0U3gL0mNwNOueCRXxU1xC0Cro-uJvygjrJJwZoymqW5QpyWnIkfA"/>
+</div>
+</div>
+</nav>
+<!-- Secondary Marquee Bar -->
+<div class="fixed top-20 left-0 right-0 z-40 h-10 flex items-center px-gutter overflow-hidden bg-white/60 backdrop-blur-xl border-b border-on-surface/5">
+<span class="material-symbols-outlined text-primary text-[18px] mr-4">trending_up</span>
+<div class="font-label-mono text-label-mono uppercase tracking-widest text-on-surface-variant/80">
+            S&amp;P 500: 5,204.34 (+0.45%) • CSI 300: 3,567.12 (-0.12%) • NASDAQ: 16,274.95 (+0.82%) • GOLD: $2,342.10 (+1.10%)
+        </div>
+</div>
+<!-- Main Content Canvas -->
+<main class="pt-32 pb-12 px-8 lg:px-12 max-w-7xl mx-auto">
+<!-- Hero Section: Liquid AI Growth Fund -->
+<section class="mb-12 animate-entrance" style="animation-delay: 0.1s;">
+<div class="liquid-glass rounded-3xl p-8 relative overflow-hidden group">
+<!-- Abstract Glow Overlay -->
+<div class="absolute top-0 right-0 w-[400px] h-[400px] bg-primary/10 blur-[100px] -z-10 group-hover:bg-primary/20 transition-all duration-700"></div>
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+<div class="lg:col-span-8">
+<div class="flex items-center gap-3 mb-6">
+<span class="px-3 py-1 bg-primary/10 text-primary border border-primary/20 rounded-full text-xs font-bold">ALPHA FUND</span>
+<h1 class="font-headline-md text-headline-md text-on-surface">Liquid AI 增长型基金业绩走势</h1>
+</div>
+<!-- Main Interactive Chart Area -->
+<div class="h-64 relative mt-8">
+<svg class="w-full h-full chart-glow" viewbox="0 0 800 200">
+<defs>
+<lineargradient id="chartGradient" x1="0" x2="0" y1="0" y2="1">
+<stop offset="0%" stop-color="rgba(0, 103, 125, 0.2)"></stop>
+<stop offset="100%" stop-color="rgba(0, 103, 125, 0)"></stop>
+</lineargradient>
+</defs>
+<path d="M0,180 C100,160 150,190 250,140 S400,150 500,80 S700,100 800,40 L800,200 L0,200 Z" fill="url(#chartGradient)"></path>
+<path class="animate-chart-path" d="M0,180 C100,160 150,190 250,140 S400,150 500,80 S700,100 800,40" fill="none" stroke="#00677d" stroke-linecap="round" stroke-width="3"></path>
+<circle class="opacity-0 transition-opacity duration-1000" cx="800" cy="40" fill="#00677d" r="4" style="transition-delay: 2.5s; opacity: 1;"></circle>
+<circle class="opacity-0 transition-opacity duration-1000" cx="800" cy="40" fill="rgba(0, 103, 125, 0.1)" r="10" style="transition-delay: 2.5s; opacity: 1;"></circle>
+</svg>
+<div class="absolute top-0 right-0 p-4 font-data-lg text-data-lg text-primary transform translate-y-4 opacity-0 transition-all duration-1000" style="transition-delay: 2s; transform: translateY(0); opacity: 1;">+32.4% <span class="text-sm font-label-mono block text-on-surface-variant opacity-60">ANNUALIZED RETURN</span></div>
+</div>
+</div>
+<div class="lg:col-span-4 flex flex-col justify-center space-y-4">
+<div class="bg-white/40 backdrop-blur-md p-4 rounded-xl border border-white/60 border-l-4 border-l-primary shadow-sm hover:translate-x-1 transition-transform duration-300">
+<p class="font-label-mono text-on-surface-variant text-[10px] uppercase">CAGR (复合增长率)</p>
+<p class="font-data-lg text-[24px] text-on-surface">24.52%</p>
+</div>
+<div class="bg-white/40 backdrop-blur-md p-4 rounded-xl border border-white/60 border-l-4 border-l-secondary shadow-sm hover:translate-x-1 transition-transform duration-300">
+<p class="font-label-mono text-on-surface-variant text-[10px] uppercase">Sharpe Ratio (夏普比率)</p>
+<p class="font-data-lg text-[24px] text-on-surface">2.14</p>
+</div>
+<div class="bg-white/40 backdrop-blur-md p-4 rounded-xl border border-white/60 border-l-4 border-l-error shadow-sm hover:translate-x-1 transition-transform duration-300">
+<p class="font-label-mono text-on-surface-variant text-[10px] uppercase">Risk Level (风险等级)</p>
+<p class="font-data-lg text-[24px] text-on-surface">Medium-High</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Side-by-Side Comparison & Recommendation -->
+<div class="grid grid-cols-1 lg:grid-cols-3 gap-8 mb-12">
+<!-- Comparison Card 1: High Growth -->
+<div class="liquid-glass rounded-2xl p-6 relative group overflow-hidden animate-entrance" style="animation-delay: 0.2s;">
+<div class="flex justify-between items-start mb-6">
+<div>
+<h3 class="font-headline-md text-xl text-on-surface">高增长型对比</h3>
+<p class="text-xs text-on-surface-variant">Liquid Alpha Plus</p>
+</div>
+<span class="material-symbols-outlined text-primary">rocket_launch</span>
+</div>
+<!-- Mini Radar Visualization -->
+<div class="h-40 flex items-center justify-center mb-6">
+<div class="w-32 h-32 rounded-full border border-primary/10 relative">
+<div class="absolute inset-0 border border-primary/5 rounded-full scale-75"></div>
+<div class="absolute inset-0 border border-primary/5 rounded-full scale-50"></div>
+<svg class="absolute inset-0 w-full h-full" viewbox="0 0 100 100">
+<polygon fill="rgba(0, 103, 125, 0.1)" points="50,10 90,50 70,90 30,90 10,50" stroke="#00677d" stroke-width="1"></polygon>
+</svg>
+</div>
+</div>
+<ul class="space-y-2 text-sm text-on-surface-variant mb-6">
+<li class="flex justify-between"><span class="">收益潜力</span><span class="text-primary font-semibold">高</span></li>
+<li class="flex justify-between"><span class="">波动率</span><span class="text-error font-semibold">高</span></li>
+<li class="flex justify-between"><span class="">核心持仓</span><span class="text-on-surface">科技/AI</span></li>
+</ul>
+<button class="glacial-btn glacial-btn-secondary w-full py-2 bg-on-surface/5 border border-on-surface/10 rounded-lg font-label-mono text-on-surface">
+<span class="mouse-glow"></span>
+<span class="relative z-10">多维度对比</span>
+</button>
+</div>
+<!-- Comparison Card 2: Stable Dividend -->
+<div class="liquid-glass rounded-2xl p-6 relative group overflow-hidden animate-entrance" style="animation-delay: 0.3s;">
+<div class="flex justify-between items-start mb-6">
+<div>
+<h3 class="font-headline-md text-xl text-on-surface">稳健分红型对比</h3>
+<p class="text-xs text-on-surface-variant">Global Income Elite</p>
+</div>
+<span class="material-symbols-outlined text-secondary">shield_with_heart</span>
+</div>
+<div class="h-40 flex items-center justify-center mb-6">
+<div class="w-32 h-32 rounded-full border border-secondary/10 relative">
+<svg class="absolute inset-0 w-full h-full" viewbox="0 0 100 100">
+<polygon fill="rgba(80, 95, 118, 0.1)" points="50,30 70,50 60,70 40,70 30,50" stroke="#505f76" stroke-width="1"></polygon>
+</svg>
+</div>
+</div>
+<ul class="space-y-2 text-sm text-on-surface-variant mb-6">
+<li class="flex justify-between"><span class="">收益潜力</span><span class="text-secondary font-semibold">中等</span></li>
+<li class="flex justify-between"><span class="">波动率</span><span class="text-primary font-semibold">低</span></li>
+<li class="flex justify-between"><span class="">核心持仓</span><span class="text-on-surface">公用事业/能源</span></li>
+</ul>
+<button class="glacial-btn glacial-btn-secondary w-full py-2 bg-on-surface/5 border border-on-surface/10 rounded-lg font-label-mono text-on-surface">
+<span class="mouse-glow"></span>
+<span class="relative z-10">多维度对比</span>
+</button>
+</div>
+<!-- Risk Heatmap (Bento-style Card) -->
+<div class="liquid-glass rounded-2xl p-6 flex flex-col animate-entrance" style="animation-delay: 0.4s;">
+<h3 class="font-headline-md text-xl mb-6 text-on-surface">市场风险评估 (Heatmap)</h3>
+<div class="flex-1 relative flex flex-wrap gap-2 content-start">
+<div class="w-1/2 h-20 rounded-xl bg-error/10 border border-error/20 flex items-center justify-center backdrop-blur-sm shadow-sm transition-all hover:bg-error/20">
+<div class="text-center">
+<div class="text-[10px] font-label-mono opacity-60 uppercase text-on-surface">Tech</div>
+<div class="text-error font-bold">高波动</div>
+</div>
+</div>
+<div class="w-[45%] h-20 rounded-xl bg-primary/5 border border-primary/10 flex items-center justify-center backdrop-blur-sm shadow-sm transition-all hover:bg-primary/15">
+<div class="text-center">
+<div class="text-[10px] font-label-mono opacity-60 uppercase text-on-surface">Finance</div>
+<div class="text-primary font-bold">平稳</div>
+</div>
+</div>
+<div class="w-full h-24 rounded-xl bg-secondary/5 border border-secondary/10 flex items-center justify-center backdrop-blur-sm mt-2 relative overflow-hidden shadow-sm transition-all hover:bg-secondary/15">
+<div class="absolute inset-0 bg-gradient-to-tr from-secondary/5 to-transparent"></div>
+<div class="text-center z-10">
+<div class="text-[10px] font-label-mono opacity-60 uppercase text-on-surface">Healthcare</div>
+<div class="text-secondary font-bold">增长潜力</div>
+</div>
+</div>
+</div>
+<p class="text-[11px] text-on-surface-variant mt-4 leading-relaxed">基于 Liquid AI 实时情绪分析与波动率聚类算法生成。</p>
+</div>
+</div>
+<!-- Smart Recommendation Grid -->
+<section>
+<div class="flex justify-between items-end mb-8 animate-entrance" style="animation-delay: 0.5s;">
+<div>
+<h2 class="font-display-lg text-[32px] text-primary">AI 智能推荐</h2>
+<p class="text-on-surface-variant font-body-md">根据您的投资风格，我们为您筛选了以下优质资产</p>
+</div>
+<button class="font-label-mono text-primary flex items-center gap-2 hover:underline transition-all group">
+                    查看全部推荐 <span class="material-symbols-outlined text-[16px] group-hover:translate-x-1 transition-transform">arrow_forward</span>
+</button>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+<!-- Rec Card 1 -->
+<div class="liquid-glass rounded-3xl p-6 group transition-all duration-500 hover:-translate-y-2 hover:shadow-2xl border-t border-t-white/80 animate-entrance" style="animation-delay: 0.6s;">
+<div class="mb-6 h-32 rounded-2xl overflow-hidden relative shadow-inner bg-on-surface/5">
+<img class="w-full h-full object-cover mix-blend-multiply opacity-80 group-hover:scale-110 transition-transform duration-700" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDrAmz6CvyapBzNpBOC8n5o4ZZHB9TfYUhyh35lIiXT4mpTcrBTFy6V1XlXSVeO_sFcQLgNg5V_7OrhGNOqypBu6xh_dUaIbtssqJKJsxxwQsCPYRiQ-s-hTTpxA4L98om2lWjeXVEsC_-8FOzHrbDNWabp9qwGpVmFf81mZXv3Gz7PhPX-qAOywG14Tx0O0z3si23rIc2K0IxgW40RlVIKjJUiTfa0jy-NfmaZWfaL9Dr79YjUrBw0pF7JwNUKyJ9fkQrkCvPos4"/>
+<div class="absolute top-2 left-2 bg-primary text-white text-[10px] font-bold px-2 py-0.5 rounded shadow-sm">HOT</div>
+</div>
+<h4 class="font-headline-md text-lg mb-1 text-on-surface">AI 动力核心基金</h4>
+<p class="text-xs text-on-surface-variant mb-4">专注大语言模型与边缘计算</p>
+<div class="flex items-center justify-between mb-6">
+<span class="text-primary font-data-lg text-[20px]">+24.5%</span>
+<span class="text-[10px] font-label-mono text-on-surface-variant uppercase">YTD RETURN</span>
+</div>
+<button class="glacial-btn glacial-btn-primary w-full py-3 bg-primary text-on-primary font-bold rounded-xl flex items-center justify-center gap-2 shadow-md">
+<span class="mouse-glow"></span>
+<span class="relative z-10 flex items-center gap-2">BUY <span class="material-symbols-outlined text-[18px]">shopping_cart</span></span>
+</button>
+</div>
+<!-- Rec Card 2 -->
+<div class="liquid-glass rounded-3xl p-6 group transition-all duration-500 hover:-translate-y-2 hover:shadow-2xl border-t border-t-white/80 animate-entrance" style="animation-delay: 0.7s;">
+<div class="mb-6 h-32 rounded-2xl overflow-hidden relative shadow-inner bg-on-surface/5">
+<img class="w-full h-full object-cover mix-blend-multiply opacity-80 group-hover:scale-110 transition-transform duration-700" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBTItvwPOraEiqy39DitsTc8PO4ySlA2La0tnHZy4QgnBHC4xggftVFCEGt0hLTKlXpzO1DA51JUKQ-dvnwpSig1NfWOq5QNSRPo1irzLq7L-m5kUCztF4G8Bzf1lrb6L0v3TU3HOCsFI7BHswCs2XJ9XSZuvU-xT92TBPDS8mred3628xbrNKcIIPpVhec62VmRL6Jcn7TVUsWLU3v4FpioMKipTbgD4-Xn97Rhu4tmI_b8B0IYozVZJ0dyeC5a5SSrzBIy0-bv-Y"/>
+</div>
+<h4 class="font-headline-md text-lg mb-1 text-on-surface">全球红利精英</h4>
+<p class="text-xs text-on-surface-variant mb-4">跨国企业现金流优选</p>
+<div class="flex items-center justify-between mb-6">
+<span class="text-secondary font-data-lg text-[20px]">+12.8%</span>
+<span class="text-[10px] font-label-mono text-on-surface-variant uppercase">YTD RETURN</span>
+</div>
+<button class="glacial-btn glacial-btn-secondary w-full py-3 bg-on-surface/5 text-on-surface border border-on-surface/10 font-bold rounded-xl flex items-center justify-center gap-2">
+<span class="mouse-glow"></span>
+<span class="relative z-10 flex items-center gap-2">BUY <span class="material-symbols-outlined text-[18px]">shopping_cart</span></span>
+</button>
+</div>
+<!-- Rec Card 3 -->
+<div class="liquid-glass rounded-3xl p-6 group transition-all duration-500 hover:-translate-y-2 hover:shadow-2xl border-t border-t-white/80 animate-entrance" style="animation-delay: 0.8s;">
+<div class="mb-6 h-32 rounded-2xl overflow-hidden relative shadow-inner bg-on-surface/5">
+<img class="w-full h-full object-cover mix-blend-multiply opacity-80 group-hover:scale-110 transition-transform duration-700" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCWVdQOe9tLe32i2v8zLXxFtqM0MjCKLHdv07ek-xyXKqv51dUVP6L_7QGdxoMkHxvCi_hdiHJ1sIijzX3V_0iGH2Iy-gybIaV6hnmzJfegZUWgPi4q979OLLyT57iiiGGNTmEIPjCIcOlEzOBOjQyJeIvJdt56CPK_sgWtpS4fvSQ75XRITB1P0aXABt1q4nv8a_4p9JUuuQlr4VvNeF100-eM8Knb47cv7IBZ3xv_xu0SL_SmcHuzXFIMrq6_BMuwUY2zZL7NxwQ"/>
+</div>
+<h4 class="font-headline-md text-lg mb-1 text-on-surface">低碳可持续成长</h4>
+<p class="text-xs text-on-surface-variant mb-4">ESG 评级顶级资产</p>
+<div class="flex items-center justify-between mb-6">
+<span class="text-primary font-data-lg text-[20px]">+18.2%</span>
+<span class="text-[10px] font-label-mono text-on-surface-variant uppercase">YTD RETURN</span>
+</div>
+<button class="glacial-btn glacial-btn-secondary w-full py-3 bg-on-surface/5 text-on-surface border border-on-surface/10 font-bold rounded-xl flex items-center justify-center gap-2">
+<span class="mouse-glow"></span>
+<span class="relative z-10 flex items-center gap-2">BUY <span class="material-symbols-outlined text-[18px]">shopping_cart</span></span>
+</button>
+</div>
+<!-- Rec Card 4 -->
+<div class="liquid-glass rounded-3xl p-6 group transition-all duration-500 hover:-translate-y-2 hover:shadow-2xl border-t border-t-white/80 animate-entrance" style="animation-delay: 0.9s;">
+<div class="mb-6 h-32 rounded-2xl overflow-hidden relative shadow-inner bg-on-surface/5">
+<img class="w-full h-full object-cover mix-blend-multiply opacity-80 group-hover:scale-110 transition-transform duration-700" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDr6Bi8DZXkcTqqKkDwSuYLBkBkz9fAsGln4VqvnGdjPFRE5v1byAiZ3REYCAGIbDd3xtyazjiTeoK3IAGJgKgkglv3EGUCA95VTBbdZV0UPIWQl6BKZ6egmrcqctEoC_QypdjDAgg7KUi66IYkhJP_YPZ7b1akVUV9dcnDDQvWoRI9rxSdg1HTPt5ncf8wecZ1pz4gPd-MaxtXiwpcsVDxWVFuC0IcdRKX0uqfnYiGkTYfLVQkqUFe0S0fwyfALNlfCdStdFM1GXg"/>
+</div>
+<h4 class="font-headline-md text-lg mb-1 text-on-surface">新兴市场先锋</h4>
+<p class="text-xs text-on-surface-variant mb-4">高增长潜力地区配置</p>
+<div class="flex items-center justify-between mb-6">
+<span class="text-secondary font-data-lg text-[20px]">+29.1%</span>
+<span class="text-[10px] font-label-mono text-on-surface-variant uppercase">YTD RETURN</span>
+</div>
+<button class="glacial-btn glacial-btn-secondary w-full py-3 bg-on-surface/5 text-on-surface border border-on-surface/10 font-bold rounded-xl flex items-center justify-center gap-2">
+<span class="mouse-glow"></span>
+<span class="relative z-10 flex items-center gap-2">BUY <span class="material-symbols-outlined text-[18px]">shopping_cart</span></span>
+</button>
+</div>
+</div>
+</section>
+</main>
+<!-- Footer -->
+<footer class="w-full py-8 px-margin-desktop flex flex-col md:flex-row justify-between items-center mt-auto border-t border-on-surface/5 bg-white/60 backdrop-blur-md">
+<div class="mb-4 md:mb-0">
+<span class="font-label-mono text-label-mono text-on-surface-variant/80">© 2024 Liquid Capital Management. Institutional Grade Analysis.</span>
+</div>
+<div class="flex gap-8">
+<a class="font-body-md text-body-md text-on-surface-variant hover:text-primary transition-colors" href="#">Compliance</a>
+<a class="font-body-md text-body-md text-on-surface-variant hover:text-primary transition-colors" href="#">Disclosures</a>
+<a class="font-body-md text-body-md text-on-surface-variant hover:text-primary transition-colors" href="#">Privacy Policy</a>
+<a class="font-body-md text-body-md text-on-surface-variant hover:text-primary transition-colors" href="#">Contact Support</a>
+</div>
+</footer>
+<script>
+    /**
+     * LIQUID CAPITAL INTERACTIVITY ENGINE
+     * Self-contained vanilla JS for animations & interactivity
+     */
+
+    document.addEventListener('DOMContentLoaded', () => {
+        
+        // 1. BACKGROUND PARALLAX INTERACTION
+        const parallaxContainer = document.getElementById('parallax-container');
+        const blobs = document.querySelectorAll('.js-parallax-blob');
+
+        window.addEventListener('mousemove', (e) => {
+            const { clientX, clientY } = e;
+            const centerX = window.innerWidth / 2;
+            const centerY = window.innerHeight / 2;
+            
+            const moveX = clientX - centerX;
+            const moveY = clientY - centerY;
+
+            blobs.forEach(blob => {
+                const speed = parseFloat(blob.getAttribute('data-speed')) || 0.05;
+                const x = -moveX * speed;
+                const y = -moveY * speed;
+                blob.style.transform = `translate(${x}px, ${y}px)`;
+            });
+        });
+
+        // 2. GLASS CARD 3D TILT EFFECT
+        const glassCards = document.querySelectorAll('.liquid-glass');
+        
+        glassCards.forEach(card => {
+            card.addEventListener('mousemove', (e) => {
+                const rect = card.getBoundingClientRect();
+                const x = e.clientX - rect.left;
+                const y = e.clientY - rect.top;
+                
+                // Update local custom properties for the glow radial gradient
+                card.style.setProperty('--mouse-x', `${x}px`);
+                card.style.setProperty('--mouse-y', `${y}px`);
+                
+                // Perspective tilt calculation
+                const centerX = rect.width / 2;
+                const centerY = rect.height / 2;
+                const rotateX = (y - centerY) / 50; 
+                const rotateY = (centerX - x) / 50;
+                
+                card.style.transform = `perspective(1200px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) scale3d(1.01, 1.01, 1.01)`;
+            });
+            
+            card.addEventListener('mouseleave', () => {
+                card.style.transform = `perspective(1200px) rotateX(0deg) rotateY(0deg) scale3d(1, 1, 1)`;
+            });
+        });
+
+        // 3. GLACIAL BUTTON MOUSE TRACKING (Glow Follow)
+        const glacialButtons = document.querySelectorAll('.glacial-btn');
+        
+        glacialButtons.forEach(btn => {
+            btn.addEventListener('mousemove', (e) => {
+                const rect = btn.getBoundingClientRect();
+                const x = ((e.clientX - rect.left) / rect.width) * 100;
+                const y = ((e.clientY - rect.top) / rect.height) * 100;
+                btn.style.setProperty('--mouse-x', `${x}%`);
+                btn.style.setProperty('--mouse-y', `${y}%`);
+            });
+        });
+
+        // 4. CHART RE-TRIGGER (Optional)
+        // Elements with .animate-chart-path automatically trigger via CSS keyframes
+        // This ensures the entrance animations are properly executed
+        const entranceElements = document.querySelectorAll('.animate-entrance');
+        entranceElements.forEach((el, index) => {
+            el.style.animationDelay = `${index * 0.1}s`;
+        });
+    });
+</script>
+</body></html>

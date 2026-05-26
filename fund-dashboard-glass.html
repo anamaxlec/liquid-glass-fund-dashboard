@@ -1,1556 +1,570 @@
 <!DOCTYPE html>
-<html lang="zh-CN">
+<html class="light" lang="zh-CN">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>2026Q2 · 场外基金投资看板</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Liquid Capital · 2026Q2 跨市场基金投资看板</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Hanken+Grotesk:wght@600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+tailwind.config = {
+  darkMode: "class",
+  theme: {
+    extend: {
+      colors: {
+        "on-secondary-container":"#1d192b","inverse-surface":"#2d3133",
+        "on-primary-container":"#001f27","surface-variant":"#e0e3e5",
+        "tertiary":"#565e74","on-surface":"#191c1e",
+        "inverse-primary":"#4cd6fb","error":"#ba1a1a",
+        "error-container":"#ffdad6","surface-container":"#eceef0",
+        "primary":"#00677d","on-primary":"#ffffff",
+        "secondary":"#505f76","on-background":"#191c1e",
+        "on-secondary":"#ffffff","surface-container-low":"#f2f4f6",
+        "background":"#f7f9fb","on-surface-variant":"#3f484a",
+        "primary-container":"#00b4d8","surface":"#f7f9fb",
+        "up":"#ba1a1a","down":"#0d9488",
+        "gold-soft":"#fef3c7","gold-deep":"#92400e",
+      },
+      fontFamily: {
+        "display":["Hanken Grotesk","sans-serif"],
+        "body":["Inter","sans-serif"],
+        "mono":["JetBrains Mono","monospace"],
+      }
+    }
+  }
+}
+</script>
 <style>
-  /* ============================================================
-     Liquid Glass Design System v4 — Apple/Stripe Aesthetic
-     Principles: generous whitespace, typographic clarity,
-     physical tactility, restrained decoration
-     ============================================================ */
+  body { background-color: #f7f9fb; color: #191c1e; overflow-x: hidden; }
 
-  :root {
-    /* --- Surface --- */
-    --bg-base:        hsl(240 5% 96%);
-
-    /* --- Glass (2 tiers) --- */
-    --glass-strong:   hsl(0 0% 100% / 0.62);
-    --glass-medium:   hsl(0 0% 100% / 0.45);
-    --glass-blur:     22px;
-    --glass-blur-sm:  14px;
-
-    /* --- Accent --- */
-    --accent:         hsl(246 70% 58%);
-    --accent-soft:    hsl(246 70% 94%);
-    --accent-deep:    hsl(246 60% 42%);
-
-    /* --- Semantic --- */
-    --danger:         hsl(0 70% 50%);
-    --danger-soft:    hsl(0 70% 94%);
-    --warning:        hsl(38 90% 48%);
-    --warning-soft:   hsl(38 90% 93%);
-    --success:        hsl(142 55% 42%);
-    --success-soft:   hsl(142 55% 93%);
-    --info:           hsl(200 65% 50%);
-    --info-soft:      hsl(200 65% 93%);
-
-    /* --- A-share: red=up, green=down --- */
-    --up:             hsl(0 70% 50%);
-    --down:           hsl(142 55% 42%);
-
-    /* --- Text --- */
-    --text-primary:   hsl(240 8% 12%);
-    --text-secondary: hsl(240 5% 42%);
-    --text-muted:     hsl(240 4% 56%);
-
-    /* --- Typography --- */
-    --ff-display:     'Inter', 'PingFang SC', 'Microsoft YaHei', -apple-system, sans-serif;
-    --ff-body:        'Inter', 'PingFang SC', 'Microsoft YaHei', -apple-system, sans-serif;
-    --ff-mono:        'JetBrains Mono', 'SF Mono', 'Consolas', monospace;
-
-    /* --- Spacing (6dp scale) --- */
-    --sp-1:  6px;   --sp-2:  12px;  --sp-3:  18px;  --sp-4:  24px;
-    --sp-5:  30px;  --sp-6:  36px;  --sp-8:  48px;  --sp-10: 60px;
-    --sp-12: 72px;
-
-    /* --- Radius --- */
-    --r-sm:  12px;  --r-md:  18px;  --r-lg:  24px;  --r-xl:  32px;
-
-    /* --- Shadows --- */
-    --shadow-xs:  0 1px 2px hsl(240 8% 0% / 0.04);
-    --shadow-sm:  0 1px 4px hsl(240 8% 0% / 0.05), 0 4px 8px hsl(240 8% 0% / 0.04);
-    --shadow-md:  0 2px 8px hsl(240 8% 0% / 0.06), 0 8px 24px hsl(240 8% 0% / 0.07);
-    --shadow-lg:  0 4px 12px hsl(240 8% 0% / 0.08), 0 16px 48px hsl(240 8% 0% / 0.10);
-
-    /* --- Transitions --- */
-    --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
-    --ease-spring:   cubic-bezier(0.34, 1.56, 0.64, 1);
+  /* ═══════════ LIQUID GLASS ═══════════ */
+  .liquid-glass {
+    backdrop-filter: blur(32px) saturate(1.4);
+    -webkit-backdrop-filter: blur(32px) saturate(1.4);
+    background: linear-gradient(135deg, rgba(255,255,255,0.25) 0%, rgba(255,255,255,0.15) 50%, rgba(255,255,255,0.30) 100%);
+    border: 1px solid rgba(255,255,255,0.65);
+    box-shadow: 0 8px 32px 0 rgba(0,103,125,0.08), inset 0 1px 0 0 rgba(255,255,255,0.50);
+    transition: box-shadow 0.6s ease;
+    position: relative; overflow: hidden;
+    animation: cardFloat 8s ease-in-out infinite;
   }
-
-  /* ============================================================
-     Reset & Base
-     ============================================================ */
-  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-
-  html {
-    font-size: 16px;
-    -webkit-font-smoothing: antialiased;
-    -moz-osx-font-smoothing: grayscale;
-  }
-
-  body {
-    font-family: var(--ff-body);
-    font-size: 0.9rem;
-    line-height: 1.6;
-    color: var(--text-primary);
-    background: var(--bg-base);
-    min-height: 100vh;
-    position: relative;
-    overflow-x: hidden;
-    /* 3 subtle floating light orbs — Apple-style ambient depth */
-    background-image:
-      radial-gradient(ellipse 60% 50% at 15% 20%, hsl(250 65% 70% / 0.22), transparent 65%),
-      radial-gradient(ellipse 50% 45% at 82% 75%, hsl(190 50% 60% / 0.20), transparent 65%),
-      radial-gradient(ellipse 40% 35% at 50% 50%, hsl(40 70% 65% / 0.16), transparent 65%);
-  }
-
-  /* Single animated blob — gentle drift for living background */
-  body::before {
-    content: '';
-    position: fixed;
-    width: 50vw; height: 50vw;
-    max-width: 600px; max-height: 600px;
-    border-radius: 50%;
-    background: hsl(250 65% 70% / 0.18);
-    filter: blur(100px);
-    top: -8%;
-    left: -6%;
-    z-index: -1;
-    pointer-events: none;
-    animation: drift 25s ease-in-out infinite alternate;
-  }
-
-  @keyframes drift {
-    0%   { transform: translate(0, 0) scale(1); }
-    33%  { transform: translate(4vw, 3vh) scale(1.05); }
-    66%  { transform: translate(-2vw, -3vh) scale(0.96); }
-    100% { transform: translate(2vw, 2vh) scale(1.02); }
-  }
-
-  /* ============================================================
-     Container — generous max-width, airy padding
-     ============================================================ */
-  .container {
-    max-width: 1280px;
-    margin: 0 auto;
-    padding: var(--sp-5) var(--sp-4);
-  }
-
-  /* ============================================================
-     LIQUID GLASS CARDS v4 — refined, minimal, physical
-     ============================================================ */
-
-  .glass,
-  .glass-medium {
-    position: relative;
-    transition: transform 0.35s var(--ease-out-expo),
-                box-shadow 0.35s var(--ease-out-expo);
-  }
-
-  /* Primary glass */
-  .glass {
-    background:
-      radial-gradient(ellipse 100% 100% at 0% 0%, hsl(250 65% 70% / 0.06) 0%, transparent 45%),
-      radial-gradient(ellipse 100% 100% at 100% 100%, hsl(190 50% 60% / 0.04) 0%, transparent 45%),
-      linear-gradient(145deg, hsl(250 65% 70% / 0.02) 0%, transparent 40%, transparent 60%, hsl(190 50% 60% / 0.02) 100%),
-      var(--glass-strong);
-    backdrop-filter: url(#liquidGlass) blur(var(--glass-blur));
-    -webkit-backdrop-filter: url(#liquidGlass) blur(var(--glass-blur));
-    border: 1px solid hsl(0 0% 100% / 0.28);
-    border-radius: var(--r-lg);
-    box-shadow:
-      inset 0 1px 1px  hsl(0 0% 100% / 0.6),
-      inset 0 -1px 1px hsl(240 8% 0% / 0.06),
-      0 1px 3px         hsl(240 8% 10% / 0.04),
-      0 4px 16px        hsl(240 8% 10% / 0.06),
-      0 12px 40px       hsl(240 8% 10% / 0.08);
-  }
-
-  /* Specular reflection on top edge */
-  .glass::after,
-  .glass-medium::after {
-    content: '';
-    position: absolute;
-    inset: 0;
+  .liquid-glass::before {
+    content: ''; position: absolute; inset: 0; pointer-events: none; z-index: 0;
     border-radius: inherit;
-    pointer-events: none;
-    z-index: 0;
+    background: linear-gradient(135deg, rgba(0,180,216,0.06) 0%, transparent 50%, rgba(0,180,216,0.04) 100%);
+    opacity: 0; transition: opacity 0.6s ease;
+  }
+  .liquid-glass:hover::before { opacity: 1; }
+  .liquid-glass:hover {
+    box-shadow: 0 12px 48px 0 rgba(0,103,125,0.14), 0 0 0 1px rgba(0,180,216,0.20), inset 0 1px 0 0 rgba(255,255,255,0.60);
+  }
+  @keyframes cardFloat {
+    0%, 100% { transform: translateY(0px); }
+    50% { transform: translateY(-3px); }
+  }
+  /* Cards have staggered float delays */
+  .float-1 { animation-delay: 0s; }
+  .float-2 { animation-delay: 1.2s; }
+  .float-3 { animation-delay: 2.4s; }
+  .float-4 { animation-delay: 3.6s; }
+  .float-5 { animation-delay: 4.8s; }
+  .float-6 { animation-delay: 6.0s; }
+  .float-7 { animation-delay: 7.2s; }
+
+  /* ═══════════ BACKGROUND ═══════════ */
+  .liquid-bg-blob {
+    position: absolute; filter: blur(100px); z-index: -1;
+    opacity: 0.35; border-radius: 50%;
+    transition: transform 0.8s cubic-bezier(0.23,1,0.32,1);
+  }
+  .mesh-gradient {
+    background: radial-gradient(at 0% 0%, hsla(185,100%,47%,0.10) 0, transparent 50%),
+                radial-gradient(at 100% 0%, hsla(200,60%,60%,0.07) 0, transparent 50%),
+                radial-gradient(at 100% 100%, hsla(185,100%,47%,0.06) 0, transparent 50%),
+                radial-gradient(at 0% 100%, hsla(200,60%,60%,0.09) 0, transparent 50%);
   }
 
-  .glass::after {
-    background: linear-gradient(170deg, hsl(0 0% 100% / 0.28) 0%, hsl(0 0% 100% / 0.06) 12%, transparent 32%);
+  /* ═══════════ BUTTONS ═══════════ */
+  .glacial-btn {
+    position: relative; overflow: hidden;
+    transition: all 400ms cubic-bezier(0.4,0,0.2,1); isolation: isolate;
   }
-
-  /* Secondary glass */
-  .glass-medium {
-    background:
-      radial-gradient(ellipse 100% 100% at 0% 0%, hsl(250 65% 70% / 0.04) 0%, transparent 40%),
-      var(--glass-medium);
-    backdrop-filter: url(#liquidGlass) blur(var(--glass-blur));
-    -webkit-backdrop-filter: url(#liquidGlass) blur(var(--glass-blur));
-    border: 1px solid hsl(0 0% 100% / 0.22);
-    border-radius: var(--r-md);
-    box-shadow:
-      inset 0 1px 1px  hsl(0 0% 100% / 0.45),
-      inset 0 -1px 1px hsl(240 8% 0% / 0.04),
-      0 1px 2px         hsl(240 8% 10% / 0.03),
-      0 3px 10px        hsl(240 8% 10% / 0.05),
-      0 8px 24px        hsl(240 8% 10% / 0.06);
+  .glacial-btn::after {
+    content: ''; position: absolute; top: 0; left: -150%;
+    width: 100%; height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), rgba(255,255,255,0.4), rgba(255,255,255,0.2), transparent);
+    transform: skewX(-20deg); z-index: 2;
+    animation: sheen 6s infinite;
   }
-
-  .glass-medium::after {
-    background: linear-gradient(170deg, hsl(0 0% 100% / 0.19) 0%, hsl(0 0% 100% / 0.04) 10%, transparent 28%);
+  @keyframes sheen { 0%{left:-150%} 20%{left:150%} 100%{left:150%} }
+  .glacial-btn .mouse-glow {
+    position: absolute; inset: 0; pointer-events: none;
+    background: radial-gradient(circle at var(--mouse-x,50%) var(--mouse-y,50%), rgba(255,255,255,0.4) 0%, transparent 60%);
+    opacity: 0; transition: opacity 300ms ease; z-index: 1;
   }
-
-  /* Hover: subtle lift */
-  .glass:hover {
-    box-shadow:
-      inset 0 1px 1px  hsl(0 0% 100% / 0.7),
-      inset 0 -1px 1px hsl(240 8% 0% / 0.07),
-      0 2px 6px         hsl(240 8% 10% / 0.05),
-      0 6px 20px        hsl(240 8% 10% / 0.08),
-      0 16px 48px       hsl(240 8% 10% / 0.10);
-    transform: translateY(-2px);
-  }
-
-  .glass-medium:hover {
-    box-shadow:
-      inset 0 1px 1px  hsl(0 0% 100% / 0.55),
-      0 2px 4px         hsl(240 8% 10% / 0.04),
-      0 5px 14px        hsl(240 8% 10% / 0.06),
-      0 10px 32px       hsl(240 8% 10% / 0.08);
+  .glacial-btn:hover .mouse-glow { opacity: 1; }
+  .glacial-btn:hover {
+    box-shadow: 0 0 20px 2px rgba(0,103,125,0.25), 0 0 40px 4px rgba(0,103,125,0.1);
     transform: translateY(-1px);
   }
 
-  /* Content sits above reflection */
-  .glass > *,
-  .glass-medium > * { position: relative; z-index: 2; }
-
-  /* ============================================================
-     Grid
-     ============================================================ */
-  .grid { display: grid; gap: var(--sp-3); }
-  .grid-2  { grid-template-columns: 1fr 1fr; }
-  .grid-3  { grid-template-columns: repeat(3, 1fr); }
-  .grid-4  { grid-template-columns: repeat(4, 1fr); }
-  .grid-7-3 { grid-template-columns: 7fr 3fr; }
-  .grid-3-7 { grid-template-columns: 3fr 7fr; }
-
-  /* ============================================================
-     Header
-     ============================================================ */
-  .header {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: flex-end;
-    justify-content: space-between;
-    padding-bottom: var(--sp-4);
-    margin-bottom: var(--sp-4);
-    border-bottom: 1px solid hsl(240 8% 88%);
-    gap: var(--sp-2);
-  }
-
-  .header-left h1 {
-    font-family: var(--ff-display);
-    font-size: clamp(1.5rem, 3vw, 2.1rem);
-    font-weight: 700;
-    letter-spacing: -0.025em;
-    color: var(--text-primary);
-    line-height: 1.15;
-  }
-  .header-left h1 em {
-    font-style: normal;
-    color: var(--accent);
-  }
-
-  .header-left .subtitle {
-    font-family: var(--ff-mono);
-    font-size: 0.68rem;
-    color: var(--text-muted);
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-    margin-top: var(--sp-1);
-  }
-
-  .header-right {
-    display: flex;
-    align-items: center;
-    gap: var(--sp-2);
-  }
-
-  .date-badge {
-    font-family: var(--ff-mono);
-    font-size: 0.78rem;
-    font-weight: 600;
-    color: var(--text-primary);
-    padding: var(--sp-1) var(--sp-3);
-    background: var(--glass-medium);
-    backdrop-filter: url(#liquidGlass) blur(var(--glass-blur-sm));
-    -webkit-backdrop-filter: url(#liquidGlass) blur(var(--glass-blur-sm));
-    border: 1px solid hsl(0 0% 100% / 0.4);
-    border-radius: var(--r-sm);
-    transition: transform 0.2s var(--ease-out-expo), box-shadow 0.2s var(--ease-out-expo);
-  }
-  .date-badge:hover { transform: translateY(-1px); box-shadow: var(--shadow-sm); }
-
-  .status-pill {
-    display: inline-flex;
-    align-items: center;
-    gap: var(--sp-1);
-    font-family: var(--ff-mono);
-    font-size: 0.66rem;
-    font-weight: 600;
-    letter-spacing: 0.04em;
-    color: var(--warning);
-    padding: 3px 12px;
-    background: var(--warning-soft);
-    border-radius: 999px;
-  }
-  .status-pill::before {
-    content: '';
-    width: 7px; height: 7px;
-    background: var(--warning);
-    border-radius: 50%;
-    animation: pulse-dot 2s ease-in-out infinite;
-  }
-
-  /* ============================================================
-     Alert — minimal glass banner
-     ============================================================ */
-  .alert {
-    display: flex;
-    align-items: flex-start;
-    gap: var(--sp-3);
-    padding: var(--sp-3) var(--sp-4);
-    margin-bottom: var(--sp-5);
-    background: hsl(38 90% 48% / 0.08);
-    border: 1px solid hsl(38 90% 48% / 0.20);
-    border-radius: var(--r-md);
-  }
-
-  .alert-icon {
-    width: 32px; height: 32px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    background: var(--warning);
-    color: white;
-    border-radius: 50%;
-    font-family: var(--ff-display);
-    font-size: 0.95rem;
-    font-weight: 700;
-    flex-shrink: 0;
-  }
-
-  .alert-content h3 {
-    font-family: var(--ff-display);
-    font-size: 0.82rem;
-    font-weight: 600;
-    color: hsl(38 50% 30%);
-    margin-bottom: 2px;
-    letter-spacing: -0.01em;
-  }
-  .alert-content p {
-    font-size: 0.76rem;
-    color: hsl(38 25% 38%);
-    line-height: 1.55;
-  }
-  .alert-content strong { font-weight: 600; }
-
-  /* ============================================================
-     Section Headers — clean, minimal
-     ============================================================ */
-  .section-head {
-    display: flex;
-    align-items: center;
-    gap: var(--sp-2);
-    margin: var(--sp-8) 0 var(--sp-3);
-  }
-  .section-head h2 {
-    font-family: var(--ff-display);
-    font-size: 0.95rem;
-    font-weight: 700;
-    letter-spacing: -0.01em;
-    color: var(--text-primary);
-  }
-  .section-head .accent-dot {
-    width: 7px; height: 7px;
-    background: var(--accent);
-    border-radius: 50%;
-    flex-shrink: 0;
-  }
-  .section-head .line {
-    flex: 1;
-    height: 1px;
-    background: hsl(240 8% 86%);
-  }
-
-  /* ============================================================
-     Card Headers
-     ============================================================ */
-  .card-header {
-    display: flex;
-    align-items: center;
-    gap: var(--sp-2);
-    margin-bottom: var(--sp-3);
-    padding-bottom: var(--sp-2);
-    border-bottom: 1px solid hsl(240 8% 88%);
-  }
-  .card-header .dot {
-    width: 7px; height: 7px;
-    background: var(--accent);
-    border-radius: 2px;
-    flex-shrink: 0;
-  }
-  .card-header h3 {
-    font-family: var(--ff-display);
-    font-size: 0.78rem;
-    font-weight: 600;
-    letter-spacing: -0.01em;
-    color: var(--text-primary);
-  }
-  .card-header .tag {
-    margin-left: auto;
-    font-family: var(--ff-mono);
-    font-size: 0.62rem;
-    font-weight: 600;
-    color: var(--accent);
-    padding: 2px 10px;
-    background: var(--accent-soft);
-    border-radius: 999px;
-    letter-spacing: 0.04em;
-  }
-  .card-header .tag.warn  { color: hsl(38 50% 35%); background: var(--warning-soft); }
-  .card-header .tag.good  { color: hsl(142 45% 32%); background: var(--success-soft); }
-  .card-header .tag.info  { color: hsl(200 55% 35%); background: var(--info-soft); }
-
-  /* ============================================================
-     Valuation Bars
-     ============================================================ */
-  .bar-group { display: flex; flex-direction: column; gap: var(--sp-2); }
-
-  .bar-row {
-    display: grid;
-    grid-template-columns: 100px 1fr 60px;
-    align-items: center;
-    gap: var(--sp-2);
-  }
-
-  .bar-label {
-    font-family: var(--ff-body);
-    font-size: 0.76rem;
-    font-weight: 600;
-    text-align: right;
-    color: var(--text-primary);
-  }
-
-  .bar-track {
-    height: 20px;
-    background: hsl(240 8% 90%);
-    border-radius: 999px;
-    overflow: hidden;
-  }
-
-  .bar-fill {
-    height: 100%;
-    border-radius: 999px;
-    transform-origin: left center;
-    animation: bar-spring 1s var(--ease-spring) both;
-  }
-  .bar-fill::after {
-    content: '';
-    position: absolute; inset: 0;
-    background: linear-gradient(180deg, hsl(0 0% 100% / 0.25) 0%, transparent 50%);
-    border-radius: 999px;
-  }
-
-  .bar-fill.hot  { background: linear-gradient(90deg, hsl(0 60% 50%), var(--danger)); }
-  .bar-fill.warm { background: linear-gradient(90deg, var(--warning), hsl(28 75% 48%)); }
-  .bar-fill.mild { background: linear-gradient(90deg, hsl(200 50% 52%), var(--info)); }
-  .bar-fill.cool { background: hsl(150 25% 50%); }
-
-  .bar-val {
-    font-family: var(--ff-mono);
-    font-size: 0.72rem;
-    font-weight: 600;
-    text-align: left;
-  }
-
-  .bar-group .bar-row:nth-child(1) .bar-fill { animation-delay: 0.05s; }
-  .bar-group .bar-row:nth-child(2) .bar-fill { animation-delay: 0.12s; }
-  .bar-group .bar-row:nth-child(3) .bar-fill { animation-delay: 0.19s; }
-  .bar-group .bar-row:nth-child(4) .bar-fill { animation-delay: 0.26s; }
-  .bar-group .bar-row:nth-child(5) .bar-fill { animation-delay: 0.33s; }
-  .bar-group .bar-row:nth-child(6) .bar-fill { animation-delay: 0.40s; }
-
-  /* ============================================================
-     Signal Grid
-     ============================================================ */
-  .signal-grid {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: var(--sp-1);
-  }
-
-  .signal-item {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    padding: var(--sp-1) var(--sp-2);
-    background: hsl(240 8% 96%);
-    border-radius: var(--r-sm);
-    transition: background 0.2s var(--ease-out-expo);
-  }
-  .signal-item:hover { background: hsl(240 8% 92%); }
-
-  .signal-left { display: flex; align-items: center; gap: var(--sp-2); }
-
-  .signal-dot {
-    width: 9px; height: 9px;
-    border-radius: 50%;
-    flex-shrink: 0;
-  }
-  .signal-dot.r { background: var(--danger); box-shadow: 0 0 7px hsl(0 70% 50% / 0.3); }
-  .signal-dot.y { background: var(--warning); box-shadow: 0 0 7px hsl(38 90% 48% / 0.3); }
-  .signal-dot.g { background: var(--success); box-shadow: 0 0 7px hsl(142 55% 42% / 0.3); }
-
-  .signal-label { font-size: 0.74rem; font-weight: 500; }
-  .signal-status {
-    font-family: var(--ff-mono);
-    font-size: 0.66rem;
-    font-weight: 600;
-  }
-  .signal-status.bad  { color: var(--danger); }
-  .signal-status.warn { color: hsl(38 50% 38%); }
-  .signal-status.good { color: hsl(142 45% 35%); }
-
-  .verdict-box {
-    margin-top: var(--sp-3);
-    padding: var(--sp-2) var(--sp-3);
-    background: var(--warning-soft);
-    border: 1px solid hsl(38 90% 48% / 0.20);
-    border-radius: var(--r-sm);
-    display: flex;
-    align-items: flex-start;
-    gap: var(--sp-2);
-    font-size: 0.72rem;
-    color: hsl(38 30% 32%);
-    line-height: 1.6;
-  }
-  .verdict-box strong { color: hsl(38 50% 28%); }
-
-  /* ============================================================
-     THEME CARD CAROUSEL — horizontal scroll with snap
-     ============================================================ */
-  .carousel-wrap {
-    position: relative;
-    margin: 0 calc(-1 * var(--sp-2));
-  }
-
-  .carousel {
-    display: flex;
-    gap: var(--sp-3);
-    overflow-x: auto;
-    scroll-snap-type: x mandatory;
-    scroll-behavior: smooth;
-    padding: var(--sp-1) var(--sp-2) var(--sp-3);
-    -webkit-overflow-scrolling: touch;
-    scrollbar-width: none;
-  }
-  .carousel::-webkit-scrollbar { display: none; }
-
-  .carousel-card {
-    flex: 0 0 calc(25% - 14px);
-    min-width: 240px;
-    scroll-snap-align: start;
-    padding: var(--sp-4) var(--sp-3);
-    text-align: center;
-    cursor: pointer;
-    user-select: none;
-  }
-
-  .carousel-fade-l,
-  .carousel-fade-r {
-    position: absolute;
-    top: 0; bottom: 0;
-    width: 48px;
-    pointer-events: none;
-    z-index: 3;
-  }
-  .carousel-fade-l {
-    left: 0;
-    background: linear-gradient(90deg, var(--bg-base) 0%, transparent 100%);
-  }
-  .carousel-fade-r {
-    right: 0;
-    background: linear-gradient(270deg, var(--bg-base) 0%, transparent 100%);
-  }
-
-  .carousel-btn {
-    position: absolute;
-    top: 50%;
-    transform: translateY(-50%);
-    width: 36px; height: 36px;
-    border-radius: 50%;
-    border: 1px solid hsl(240 8% 86%);
-    background: hsl(0 0% 100% / 0.85);
-    backdrop-filter: blur(12px);
-    -webkit-backdrop-filter: blur(12px);
-    cursor: pointer;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 1rem;
-    color: var(--text-primary);
-    z-index: 4;
-    transition: all 0.2s var(--ease-out-expo);
-    box-shadow: var(--shadow-sm);
-  }
-  .carousel-btn:hover { background: white; box-shadow: var(--shadow-md); transform: translateY(-50%) scale(1.05); }
-  .carousel-btn.prev { left: -14px; }
-  .carousel-btn.next { right: -14px; }
-
-  /* Theme icon */
-  .theme-icon {
-    width: 48px; height: 48px;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 1.3rem;
-    background: var(--accent-soft);
-    border-radius: var(--r-md);
-    margin-bottom: var(--sp-2);
-  }
-
-  .carousel-card h4 {
-    font-family: var(--ff-display);
-    font-size: 0.82rem;
-    font-weight: 700;
-    margin-bottom: var(--sp-1);
-    letter-spacing: -0.01em;
-  }
-  .carousel-card p {
-    font-size: 0.7rem;
-    color: var(--text-secondary);
-    line-height: 1.55;
-  }
-
-  .theme-tags {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 4px;
-    justify-content: center;
-    margin-top: var(--sp-2);
-  }
-  .theme-tag {
-    font-family: var(--ff-mono);
-    font-size: 0.6rem;
-    font-weight: 600;
-    padding: 2px 8px;
-    color: var(--accent);
-    background: var(--accent-soft);
-    border-radius: 999px;
-  }
-
-  /* ============================================================
-     TAB SWITCHER — for strategy / exit-plan cards
-     ============================================================ */
-  .tab-nav {
-    display: flex;
-    gap: 2px;
-    margin-bottom: var(--sp-3);
-    background: hsl(240 8% 90%);
-    border-radius: var(--r-sm);
-    padding: 3px;
-  }
-
-  .tab-btn {
-    flex: 1;
-    padding: var(--sp-1) var(--sp-2);
-    border: none;
-    background: transparent;
-    font-family: var(--ff-display);
-    font-size: 0.74rem;
-    font-weight: 600;
-    color: var(--text-secondary);
-    cursor: pointer;
-    border-radius: calc(var(--r-sm) - 3px);
-    transition: all 0.25s var(--ease-out-expo);
-    white-space: nowrap;
-  }
-  .tab-btn.active {
-    background: white;
-    color: var(--text-primary);
-    box-shadow: var(--shadow-xs);
-  }
-  .tab-btn:hover:not(.active) { color: var(--text-primary); }
-
-  .tab-panel {
-    display: none;
-    animation: fade-up 0.4s var(--ease-out-expo);
-  }
-  .tab-panel.active { display: block; }
-
-  /* Strategy card inside tab */
-  .strategy-card {
-    padding: var(--sp-4);
-  }
-
-  .strategy-num {
-    width: 34px; height: 34px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-family: var(--ff-display);
-    font-size: 0.9rem;
-    font-weight: 700;
-    color: var(--accent);
-    background: var(--accent-soft);
-    border-radius: var(--r-md);
-    margin-bottom: var(--sp-2);
-  }
-
-  .strategy-card h4 {
-    font-family: var(--ff-display);
-    font-size: 0.82rem;
-    font-weight: 700;
-    margin-bottom: var(--sp-2);
-    letter-spacing: -0.01em;
-  }
-  .strategy-card p {
-    font-size: 0.72rem;
-    color: var(--text-secondary);
-    line-height: 1.75;
-  }
-  .strategy-card p strong { color: var(--text-primary); }
-
-  /* ============================================================
-     Sector Heatmap Tags
-     ============================================================ */
-  .sector-group { margin-bottom: var(--sp-2); }
-  .sector-group-label {
-    font-family: var(--ff-mono);
-    font-size: 0.62rem;
-    font-weight: 600;
-    color: var(--text-muted);
-    margin-bottom: var(--sp-1);
-    letter-spacing: 0.06em;
-    text-transform: uppercase;
-  }
-  .sector-tags { display: flex; flex-wrap: wrap; gap: 4px; }
-
-  .sector-tag {
-    font-family: var(--ff-mono);
-    font-size: 0.66rem;
-    font-weight: 600;
-    padding: 2px 10px;
-    border-radius: 999px;
-    transition: transform 0.15s var(--ease-out-expo), box-shadow 0.15s var(--ease-out-expo);
-  }
-  .sector-tag:hover { transform: translateY(-1px); box-shadow: 0 2px 8px hsl(0 0% 0% / 0.06); }
-
-  .sector-tag.heat { background: hsl(0 70% 50% / 0.1); color: hsl(0 60% 42%); }
-  .sector-tag.warm { background: hsl(38 90% 48% / 0.1); color: hsl(38 50% 38%); }
-  .sector-tag.mild { background: hsl(200 65% 50% / 0.1); color: hsl(200 50% 38%); }
-  .sector-tag.cool { background: hsl(240 8% 90%); color: var(--text-secondary); }
-
-  /* ============================================================
-     Macro Table
-     ============================================================ */
-  .macro-table { width: 100%; border-collapse: collapse; }
-  .macro-table td {
-    font-family: var(--ff-mono);
-    font-size: 0.7rem;
-    padding: var(--sp-1) var(--sp-2);
-    border-bottom: 1px solid hsl(240 8% 90%);
-  }
-  .macro-table tr:last-child td { border-bottom: none; }
-  .macro-table td:first-child { color: var(--text-secondary); }
-  .macro-table td:last-child { text-align: right; font-weight: 600; }
-  .macro-table .up { color: var(--up); }
-  .macro-table .dn  { color: var(--down); }
-
-  .macro-table tr { transition: background 0.2s var(--ease-out-expo); }
-  .macro-table tr:hover { background: hsl(240 8% 95%); }
-
-  /* ============================================================
-     Fund Table
-     ============================================================ */
-  .fund-table-wrap { overflow-x: auto; }
-
-  .fund-table { width: 100%; border-collapse: collapse; }
-  .fund-table thead th {
-    font-family: var(--ff-mono);
-    font-size: 0.62rem;
-    font-weight: 600;
-    color: var(--text-muted);
-    text-align: left;
-    padding: var(--sp-1) var(--sp-2);
-    border-bottom: 2px solid hsl(240 8% 84%);
-    letter-spacing: 0.05em;
-    text-transform: uppercase;
-  }
-  .fund-table tbody td {
-    font-family: var(--ff-mono);
-    font-size: 0.68rem;
-    padding: var(--sp-1) var(--sp-2);
-    border-bottom: 1px solid hsl(240 8% 92%);
-    vertical-align: middle;
-  }
-  .fund-table .fund-name {
-    font-family: var(--ff-body);
-    font-weight: 600;
-    color: var(--text-primary);
-  }
-  .fund-table .fund-code { color: var(--accent); }
-  .fund-table .fund-weight { color: var(--accent-deep); font-weight: 700; }
-  .fund-table .fund-note { color: var(--text-muted); font-size: 0.64rem; }
-
-  .fund-table tbody tr { transition: background 0.2s var(--ease-out-expo); }
-  .fund-table tbody tr:hover { background: hsl(240 8% 95%); }
-
-  /* ============================================================
-     Donut Chart
-     ============================================================ */
-  .donut-wrap {
-    display: flex;
-    align-items: center;
-    gap: var(--sp-4);
-    justify-content: center;
-    padding: var(--sp-2) 0;
-  }
-
-  .donut-chart {
-    width: 140px; height: 140px;
-    border-radius: 50%;
-    background: conic-gradient(
-      var(--accent) 0% 40%,
-      hsl(246 45% 65%) 40% 50%,
-      var(--warning) 50% 75%,
-      var(--success) 75% 85%,
-      hsl(240 5% 78%) 85% 100%
-    );
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    flex-shrink: 0;
-    box-shadow: var(--shadow-md);
-  }
-  .donut-chart::after {
-    content: '';
-    width: 50px; height: 50px;
-    background: white;
-    border-radius: 50%;
-    box-shadow: inset 0 1px 3px hsl(240 8% 0% / 0.05);
-  }
-
-  .donut-legend { font-size: 0.68rem; }
-  .donut-legend-item {
-    display: flex;
-    align-items: center;
-    gap: var(--sp-1);
-    margin-bottom: 2px;
-    font-family: var(--ff-mono);
-    color: var(--text-secondary);
-  }
-  .donut-legend-swatch {
-    width: 10px; height: 10px;
-    border-radius: 2px;
-    flex-shrink: 0;
-  }
-
-  /* ============================================================
-     DCA / Discipline Boxes
-     ============================================================ */
-  .discipline-box {
-    padding: var(--sp-2);
-    border-radius: var(--r-sm);
-    font-size: 0.74rem;
-    transition: transform 0.2s var(--ease-out-expo), box-shadow 0.2s var(--ease-out-expo);
-  }
-  .discipline-box:hover { transform: translateY(-1px); box-shadow: var(--shadow-sm); }
-  .discipline-box strong { display: block; margin-bottom: 2px; }
-
-  .discipline-box.danger  { background: var(--danger-soft); border: 1px solid hsl(0 70% 50% / 0.18); }
-  .discipline-box.danger strong { color: hsl(0 60% 40%); }
-  .discipline-box.warning { background: var(--warning-soft); border: 1px solid hsl(38 90% 48% / 0.18); }
-  .discipline-box.warning strong { color: hsl(38 50% 35%); }
-  .discipline-box.success { background: var(--success-soft); border: 1px solid hsl(142 55% 42% / 0.18); }
-  .discipline-box.success strong { color: hsl(142 45% 32%); }
-  .discipline-box.neutral { background: hsl(240 8% 95%); border: 1px solid hsl(240 8% 86%); }
-
-  /* ============================================================
-     Conclusion Grid
-     ============================================================ */
-  .conc-grid {
-    display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    gap: var(--sp-2);
-  }
-  .conc-item {
-    padding: var(--sp-3);
-    border-radius: var(--r-md);
-    transition: transform 0.25s var(--ease-out-expo), box-shadow 0.25s var(--ease-out-expo);
-  }
-  .conc-item:hover { transform: translateY(-2px); box-shadow: var(--shadow-md); }
-
-  .conc-item h4 {
-    font-family: var(--ff-display);
-    font-size: 0.74rem;
-    font-weight: 700;
-    margin-bottom: var(--sp-1);
-    letter-spacing: -0.01em;
-  }
-  .conc-item p {
-    font-size: 0.68rem;
-    color: var(--text-secondary);
-    line-height: 1.8;
-  }
-
-  .conc-danger  { background: var(--danger-soft);  border: 1px solid hsl(0 70% 50% / 0.12); }
-  .conc-warning { background: var(--warning-soft); border: 1px solid hsl(38 90% 48% / 0.12); }
-  .conc-success { background: var(--success-soft); border: 1px solid hsl(142 55% 42% / 0.12); }
-  .conc-info    { background: var(--info-soft);    border: 1px solid hsl(200 65% 50% / 0.12); }
-
-  /* ============================================================
-     Avoid List & Suggestions
-     ============================================================ */
-  .advice-list {
-    list-style: none;
-    display: flex;
-    flex-direction: column;
-    gap: var(--sp-1);
-  }
-  .advice-list li {
-    display: flex;
-    align-items: center;
-    gap: var(--sp-2);
-    font-size: 0.76rem;
-    padding: var(--sp-1) var(--sp-2);
-    background: hsl(240 8% 96%);
-    border-radius: var(--r-sm);
-    transition: transform 0.2s var(--ease-out-expo), background 0.2s var(--ease-out-expo);
-  }
-  .advice-list li:hover { transform: translateX(3px); background: hsl(240 8% 92%); }
-  .advice-list .bullet {
-    width: 16px; height: 16px;
-    font-size: 0.6rem;
-    font-weight: 700;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    border-radius: 50%;
-    flex-shrink: 0;
-  }
-  .bullet.danger  { background: var(--danger);  color: white; }
-  .bullet.warning { background: var(--warning); color: white; }
-
-  .suggestion-list {
-    list-style: none;
-    display: flex;
-    flex-direction: column;
-    gap: var(--sp-1);
-  }
-  .suggestion-list li {
-    font-size: 0.76rem;
-    padding: var(--sp-1) 0;
-    display: flex;
-    align-items: center;
-    gap: var(--sp-2);
-    transition: transform 0.2s var(--ease-out-expo);
-  }
-  .suggestion-list li:hover { transform: translateX(3px); }
-  .suggestion-list .icon { color: var(--accent); font-weight: 700; flex-shrink: 0; }
-
-  /* ============================================================
-     Disclaimer
-     ============================================================ */
-  .disclaimer {
-    text-align: center;
-    padding: var(--sp-4);
-    color: var(--text-muted);
-    font-size: 0.66rem;
-    border-top: 1px solid hsl(240 8% 88%);
-    margin-top: var(--sp-8);
-    line-height: 1.8;
-  }
-
-  /* ============================================================
-     Animations
-     ============================================================ */
-  @keyframes pulse-dot {
-    0%, 100% { opacity: 1; }
-    50% { opacity: 0.3; }
-  }
-
-  @keyframes fade-up {
-    from { opacity: 0; transform: translateY(16px); }
-    to   { opacity: 1; transform: translateY(0); }
-  }
-
-  @keyframes bar-spring {
-    from { transform: scaleX(0); }
-    to   { transform: scaleX(1); }
-  }
-
-  .reveal { animation: fade-up 0.5s var(--ease-out-expo) both; }
-
-  .reveal-stagger > *:nth-child(1) { animation-delay: 0.04s; }
-  .reveal-stagger > *:nth-child(2) { animation-delay: 0.10s; }
-  .reveal-stagger > *:nth-child(3) { animation-delay: 0.16s; }
-  .reveal-stagger > *:nth-child(4) { animation-delay: 0.22s; }
-  .reveal-stagger > *:nth-child(5) { animation-delay: 0.28s; }
-  .reveal-stagger > *:nth-child(6) { animation-delay: 0.34s; }
-  .reveal-stagger > *:nth-child(7) { animation-delay: 0.40s; }
-  .reveal-stagger > *:nth-child(8) { animation-delay: 0.46s; }
-
-  /* ============================================================
-     Responsive
-     ============================================================ */
-  @media (max-width: 1100px) {
-    .grid-2, .grid-3, .grid-4, .grid-7-3, .grid-3-7 { grid-template-columns: 1fr; }
-    .conc-grid { grid-template-columns: 1fr 1fr; }
-    .signal-grid { grid-template-columns: 1fr; }
-    .header { flex-direction: column; align-items: flex-start; }
-    .bar-row { grid-template-columns: 80px 1fr 50px; }
-    .carousel-card { flex: 0 0 calc(33.333% - 14px); min-width: 220px; }
-  }
-
-  @media (max-width: 640px) {
-    .container { padding: var(--sp-3) var(--sp-2); }
-    .conc-grid { grid-template-columns: 1fr; }
-    .donut-wrap { flex-direction: column; }
-    .carousel-card { flex: 0 0 calc(50% - 10px); min-width: 240px; }
-    .carousel-btn { display: none; }
-    .tab-nav { flex-direction: column; gap: 2px; }
-    .fund-table thead { display: none; }
-    .fund-table tbody td {
-      display: block;
-      text-align: left;
-      padding: var(--sp-1) var(--sp-2);
-    }
-    .fund-table tbody td::before {
-      content: attr(data-label);
-      font-weight: 700;
-      display: inline-block;
-      width: 80px;
-      color: var(--text-secondary);
-    }
-  }
-
-  /* ============================================================
-     Focus & Accessibility
-     ============================================================ */
-  :focus-visible {
-    outline: 2px solid var(--accent);
-    outline-offset: 2px;
-    border-radius: 4px;
-  }
-
-  @media (prefers-reduced-motion: reduce) {
-    *, *::before, *::after {
-      animation-duration: 0.01ms !important;
-      animation-iteration-count: 1 !important;
-      transition-duration: 0.01ms !important;
-    }
-    body::before { display: none; }
-    .bar-fill { animation: none !important; transform: scaleX(1) !important; }
+  /* ═══════════ ANIMATIONS ═══════════ */
+  @keyframes fadeInScale { from{opacity:0;transform:scale(0.9)} to{opacity:1;transform:scale(1)} }
+  .animate-entrance { opacity: 0; animation: fadeInScale 1s cubic-bezier(0.23,1,0.32,1) forwards; }
+
+  @keyframes pulseGlow {
+    0%, 100% { box-shadow: 0 0 8px 0 rgba(0,180,216,0.15); }
+    50% { box-shadow: 0 0 20px 4px rgba(0,180,216,0.30); }
+  }
+  .pulse-glow { animation: pulseGlow 3s ease-in-out infinite; }
+
+  @keyframes drawLine { from { stroke-dashoffset: 1000; } to { stroke-dashoffset: 0; } }
+  .animate-chart { stroke-dasharray: 1000; stroke-dashoffset: 1000; animation: drawLine 2.5s cubic-bezier(0.65,0,0.35,1) forwards; animation-delay: 0.3s; }
+
+  @keyframes tickerScroll { 0% { transform: translateX(0); } 100% { transform: translateX(-50%); } }
+  .ticker-track { animation: tickerScroll 40s linear infinite; }
+  .ticker-track:hover { animation-play-state: paused; }
+
+  @keyframes shimmerBg {
+    0% { background-position: -200% center; }
+    100% { background-position: 200% center; }
+  }
+  .shimmer-text {
+    background: linear-gradient(90deg, #00677d 0%, #00b4d8 50%, #00677d 100%);
+    background-size: 200% auto; -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent; background-clip: text;
+    animation: shimmerBg 4s linear infinite;
+  }
+
+  @keyframes dotPulse {
+    0%, 100% { transform: scale(1); opacity: 0.7; }
+    50% { transform: scale(1.5); opacity: 1; }
+  }
+
+  /* ═══════════ BARS & TABLE ═══════════ */
+  .bar-fill { height: 100%; border-radius: 4px; transition: width 1.5s cubic-bezier(0.16,1,0.3,1); }
+  .bar-fill-hot { background: linear-gradient(90deg, #ef4444, #f87171); }
+  .bar-fill-warm { background: linear-gradient(90deg, #f59e0b, #fbbf24); }
+  .bar-fill-cool { background: linear-gradient(90deg, #0d9488, #14b8a6); }
+  .table-row-hover:hover { background: rgba(0,103,125,0.04); }
+  .tag-badge { font-size: 10px; padding: 2px 8px; border-radius: 9999px; font-weight: 600; letter-spacing: 0.02em; }
+
+  /* ═══════════ SCROLLBAR ═══════════ */
+  ::-webkit-scrollbar { width: 6px; height: 6px; }
+  ::-webkit-scrollbar-track { background: transparent; }
+  ::-webkit-scrollbar-thumb { background: rgba(0,103,125,0.15); border-radius: 3px; }
+
+  /* ═══════════ CHART ═══════════ */
+  .chart-glow { filter: drop-shadow(0 0 6px rgba(0,103,125,0.25)); }
+  .chart-dot {
+    animation: dotPulse 2s ease-in-out infinite;
   }
 </style>
 </head>
-<body>
+<body class="font-body text-sm text-on-surface">
 
-<svg width="0" height="0" style="position:absolute" aria-hidden="true">
-  <defs>
-    <!-- Liquid Glass Refraction Filter (Chrome-only) -->
-    <filter id="liquidGlass" x="-20%" y="-20%" width="140%" height="140%"
-            color-interpolation-filters="sRGB">
-      <feTurbulence type="fractalNoise" baseFrequency="0.015 0.025"
-                    numOctaves="2" seed="3" result="noise" />
-      <feColorMatrix type="matrix" in="noise" result="displace"
-        values="0 0 0 0 0.5
-                0 0 0 0 0.5
-                0 0 0 0 0
-                0 0 0 0.12 0" />
-      <feDisplacementMap in="SourceGraphic" in2="displace"
-        scale="8" xChannelSelector="R" yChannelSelector="G" />
-    </filter>
-  </defs>
-</svg>
+<!-- ═══════════ BACKGROUND ═══════════ -->
+<div class="fixed inset-0 pointer-events-none -z-10 overflow-hidden" id="parallax-container">
+  <div class="liquid-bg-blob bg-primary-container w-[500px] h-[500px] top-[-80px] left-[-80px] js-parallax-blob" data-speed="0.06"></div>
+  <div class="liquid-bg-blob bg-secondary/15 w-[400px] h-[400px] bottom-[5%] right-[-60px] js-parallax-blob" data-speed="0.04"></div>
+  <div class="absolute inset-0 mesh-gradient opacity-50"></div>
+</div>
 
-<div class="container">
-
-  <!-- ===== HEADER ===== -->
-  <header class="header">
-    <div class="header-left">
-      <h1>场外基金<em>投资决策看板</em></h1>
-      <div class="subtitle">OTC Fund Investment Dashboard · 2026 Q2</div>
-    </div>
-    <div class="header-right">
-      <span class="date-badge">2026.05.26</span>
-      <span class="status-pill">市场偏热 · 谨慎</span>
-    </div>
-  </header>
-
-  <!-- ===== ALERT ===== -->
-  <div class="alert reveal">
-    <div class="alert-icon">!</div>
-    <div class="alert-content">
-      <h3>市场处于高估值区间，建议谨慎操作</h3>
-      <p>中证全指PE处于近5年 <strong>99.91%</strong> 分位，融资余额 2.7万亿 历史高位。当前不宜一次性重仓入场，建议分批次定投或等待回调。</p>
-    </div>
+<!-- ═══════════ NAV ═══════════ -->
+<nav class="fixed top-0 w-full z-50 flex justify-between items-center px-6 lg:px-10 h-14 bg-surface/60 backdrop-blur-2xl border-b border-on-surface/5">
+  <div class="flex items-center gap-3">
+    <span class="font-display text-lg font-bold shimmer-text">Liquid Capital</span>
+    <span class="hidden sm:inline font-mono text-[10px] text-on-surface-variant/50 tracking-widest">2026 Q2</span>
   </div>
+  <div class="flex items-center gap-3">
+    <span class="w-1.5 h-1.5 rounded-full bg-error animate-pulse"></span>
+    <span class="font-mono text-[10px] text-on-surface-variant/60">2026.05.26</span>
+  </div>
+</nav>
 
-  <!-- ===== ROW 1: VALUATION + SIGNALS ===== -->
-  <div class="grid grid-2" style="margin-bottom:var(--sp-3);">
-    <div class="glass" style="padding:var(--sp-4);">
-      <div class="card-header">
-        <span class="dot"></span><h3>指数估值分位 [近5年PE]</h3>
-        <span class="tag warn">整体偏贵</span>
+<!-- ═══════════ TICKER ═══════════ -->
+<div class="fixed top-14 left-0 right-0 z-40 h-7 flex items-center overflow-hidden bg-white/40 backdrop-blur-xl border-b border-on-surface/[0.04]">
+  <div class="ticker-track flex gap-12 whitespace-nowrap">
+    <span class="font-mono text-[10px] tracking-wider text-on-surface-variant/60">沪深300 4,580 <span class="text-up">+0.28%</span></span>
+    <span class="font-mono text-[10px] tracking-wider text-on-surface-variant/60">上证 4,200 <span class="text-up">+0.35%</span></span>
+    <span class="font-mono text-[10px] tracking-wider text-on-surface-variant/60">创业板 2,480 <span class="text-up">+0.52%</span></span>
+    <span class="font-mono text-[10px] tracking-wider text-on-surface-variant/60">科创50 1,120 <span class="text-up">+0.85%</span></span>
+    <span class="font-mono text-[10px] tracking-wider text-on-surface-variant/60">恒生 22,100 <span class="text-down">-0.45%</span></span>
+    <span class="font-mono text-[10px] tracking-wider text-on-surface-variant/60">标普500 5,920 <span class="text-up">+0.42%</span></span>
+    <span class="font-mono text-[10px] tracking-wider text-on-surface-variant/60">纳斯达克 21,300 <span class="text-up">+0.68%</span></span>
+    <span class="font-mono text-[10px] tracking-wider text-on-surface-variant/60">黄金 $2,350 <span class="text-down">-0.15%</span></span>
+    <!-- Duplicate for seamless loop -->
+    <span class="font-mono text-[10px] tracking-wider text-on-surface-variant/60">沪深300 4,580 <span class="text-up">+0.28%</span></span>
+    <span class="font-mono text-[10px] tracking-wider text-on-surface-variant/60">上证 4,200 <span class="text-up">+0.35%</span></span>
+    <span class="font-mono text-[10px] tracking-wider text-on-surface-variant/60">创业板 2,480 <span class="text-up">+0.52%</span></span>
+    <span class="font-mono text-[10px] tracking-wider text-on-surface-variant/60">科创50 1,120 <span class="text-up">+0.85%</span></span>
+    <span class="font-mono text-[10px] tracking-wider text-on-surface-variant/60">恒生 22,100 <span class="text-down">-0.45%</span></span>
+    <span class="font-mono text-[10px] tracking-wider text-on-surface-variant/60">标普500 5,920 <span class="text-up">+0.42%</span></span>
+    <span class="font-mono text-[10px] tracking-wider text-on-surface-variant/60">纳斯达克 21,300 <span class="text-up">+0.68%</span></span>
+    <span class="font-mono text-[10px] tracking-wider text-on-surface-variant/60">黄金 $2,350 <span class="text-down">-0.15%</span></span>
+  </div>
+</div>
+
+<!-- ═══════════ MAIN ═══════════ -->
+<main class="pt-24 pb-16 px-4 lg:px-10 max-w-7xl mx-auto">
+
+  <!-- ── HERO CHART ── -->
+  <section class="mb-6 animate-entrance" style="animation-delay:0.05s">
+    <div class="liquid-glass rounded-2xl p-6 pulse-glow">
+      <div class="flex items-center justify-between mb-4">
+        <div>
+          <h3 class="font-display font-semibold text-base text-on-surface">组合净值走势</h3>
+          <p class="text-[11px] text-on-surface-variant/60 mt-0.5">近6月累计收益 · 基准：沪深300</p>
+        </div>
+        <div class="flex items-center gap-4 text-xs">
+          <div class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-primary"></span><span class="text-on-surface-variant">组合</span><span class="font-mono font-bold text-primary">+28.5%</span></div>
+          <div class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-on-surface/20"></span><span class="text-on-surface-variant">基准</span><span class="font-mono text-on-surface-variant">+12.3%</span></div>
+        </div>
       </div>
-      <div class="bar-group">
-        <div class="bar-row">
-          <span class="bar-label" style="color:var(--danger)">中证全指</span>
-          <div class="bar-track"><div class="bar-fill hot" style="width:99.91%"></div></div>
-          <span class="bar-val" style="color:var(--danger)">99.9%</span>
-        </div>
-        <div class="bar-row">
-          <span class="bar-label" style="color:var(--danger)">恒生指数</span>
-          <div class="bar-track"><div class="bar-fill hot" style="width:92.75%"></div></div>
-          <span class="bar-val" style="color:var(--danger)">92.8%</span>
-        </div>
-        <div class="bar-row">
-          <span class="bar-label">沪深300</span>
-          <div class="bar-track"><div class="bar-fill hot" style="width:85%"></div></div>
-          <span class="bar-val" style="color:var(--danger)">~85%</span>
-        </div>
-        <div class="bar-row">
-          <span class="bar-label" style="color:var(--warning)">创业板指</span>
-          <div class="bar-track"><div class="bar-fill warm" style="width:70.93%"></div></div>
-          <span class="bar-val" style="color:var(--warning)">70.9%</span>
-        </div>
-        <div class="bar-row">
-          <span class="bar-label">中证500</span>
-          <div class="bar-track"><div class="bar-fill warm" style="width:72%"></div></div>
-          <span class="bar-val" style="color:var(--warning)">~72%</span>
-        </div>
-        <div class="bar-row">
-          <span class="bar-label" style="color:var(--danger)">科创50</span>
-          <div class="bar-track"><div class="bar-fill hot" style="width:95%"></div></div>
-          <span class="bar-val" style="color:var(--danger)">~95%</span>
+      <div class="h-48 relative">
+        <svg class="w-full h-full chart-glow" viewBox="0 0 800 200" preserveAspectRatio="none">
+          <defs>
+            <linearGradient id="chartGrad" x1="0" x2="0" y1="0" y2="1">
+              <stop offset="0%" stop-color="rgba(0,103,125,0.15)"/>
+              <stop offset="100%" stop-color="rgba(0,103,125,0)"/>
+            </linearGradient>
+          </defs>
+          <!-- Grid lines -->
+          <line x1="0" y1="50" x2="800" y2="50" stroke="rgba(0,0,0,0.04)" stroke-width="0.5"/>
+          <line x1="0" y1="100" x2="800" y2="100" stroke="rgba(0,0,0,0.04)" stroke-width="0.5"/>
+          <line x1="0" y1="150" x2="800" y2="150" stroke="rgba(0,0,0,0.04)" stroke-width="0.5"/>
+          <!-- Benchmark line -->
+          <path d="M0,170 C100,168 200,165 300,158 C400,150 500,148 600,140 C700,132 800,130 800,130" fill="none" stroke="rgba(0,0,0,0.12)" stroke-width="1.5" stroke-dasharray="6,4"/>
+          <!-- Portfolio area fill -->
+          <path d="M0,180 C100,170 200,155 300,130 C400,105 500,80 600,55 C700,35 800,25 800,25 L800,200 L0,200 Z" fill="url(#chartGrad)"/>
+          <!-- Portfolio line -->
+          <path class="animate-chart" d="M0,180 C100,170 200,155 300,130 C400,105 500,80 600,55 C700,35 800,25 800,25" fill="none" stroke="#00677d" stroke-width="2.5" stroke-linecap="round"/>
+          <!-- End dot -->
+          <circle cx="800" cy="25" r="4" fill="#00677d" class="chart-dot" style="animation-delay:2.5s"/>
+          <circle cx="800" cy="25" r="8" fill="rgba(0,103,125,0.1)" class="chart-dot" style="animation-delay:2.5s"/>
+        </svg>
+        <!-- Month labels -->
+        <div class="flex justify-between text-[9px] font-mono text-on-surface-variant/40 mt-1 px-1">
+          <span>12月</span><span>1月</span><span>2月</span><span>3月</span><span>4月</span><span>5月</span>
         </div>
       </div>
     </div>
+  </section>
 
-    <div class="glass" style="padding:var(--sp-4);">
-      <div class="card-header">
-        <span class="dot"></span><h3>进场时机信号灯</h3>
-        <span class="tag warn">5红 · 3黄 · 2绿</span>
-      </div>
-      <div class="signal-grid">
-        <div class="signal-item"><span class="signal-left"><span class="signal-dot r"></span><span class="signal-label">指数估值分位</span></span><span class="signal-status bad">高位不追</span></div>
-        <div class="signal-item"><span class="signal-left"><span class="signal-dot r"></span><span class="signal-label">融资融券余额</span></span><span class="signal-status bad">2.7万亿</span></div>
-        <div class="signal-item"><span class="signal-left"><span class="signal-dot r"></span><span class="signal-label">新开户数 (3月)</span></span><span class="signal-status bad">460万 +82%</span></div>
-        <div class="signal-item"><span class="signal-left"><span class="signal-dot y"></span><span class="signal-label">股债性价比</span></span><span class="signal-status warn">2.43% 中性</span></div>
-        <div class="signal-item"><span class="signal-left"><span class="signal-dot y"></span><span class="signal-label">日均成交额</span></span><span class="signal-status warn">2.63万亿</span></div>
-        <div class="signal-item"><span class="signal-left"><span class="signal-dot y"></span><span class="signal-label">波斯湾地缘风险</span></span><span class="signal-status warn">短期扰动</span></div>
-        <div class="signal-item"><span class="signal-left"><span class="signal-dot g"></span><span class="signal-label">CPI温和通胀</span></span><span class="signal-status good">101 利好</span></div>
-        <div class="signal-item"><span class="signal-left"><span class="signal-dot g"></span><span class="signal-label">PMI 荣枯线上</span></span><span class="signal-status good">50+ 扩张</span></div>
-      </div>
-      <div class="verdict-box">
-        <span style="flex-shrink:0;font-size:1rem;">&#9654;</span>
-        <p><strong>综合研判</strong> 市场偏热但未极端。不建议一次性重仓。可考虑定投入场，等待指数回调 10-15% 或 PE 回落至 60% 分位以下再加仓。</p>
+  <!-- ── ALERT BANNER ── -->
+  <div class="liquid-glass rounded-2xl p-4 mb-6 border-l-4 border-l-error animate-entrance float-1" style="animation-delay:0.1s">
+    <div class="flex items-start gap-3">
+      <span class="text-xl mt-0.5">⚠️</span>
+      <div class="space-y-1">
+        <h3 class="font-display font-bold text-sm text-error">全球市场处于高估值区间，建议谨慎操作</h3>
+        <p class="text-[11px] text-on-surface/80 leading-relaxed">A股中证全指PE处于近5年 <strong class="text-error">99.91%</strong> 极高分位，美股标普500 PE分位 <strong class="text-error">88%</strong>。当前策略：<strong>定投为主 + 回调10-15%加仓 + 保留5-10%现金</strong>。切勿FOMO追高。</p>
       </div>
     </div>
   </div>
 
-  <!-- ===== SECTION: THEMES (carousel) ===== -->
-  <div class="section-head">
-    <span class="accent-dot"></span><h2>2026 四大投资主线</h2>
-    <div class="line"></div><span class="accent-dot"></span>
-  </div>
-
-  <div class="carousel-wrap" style="margin-bottom:var(--sp-3);">
-    <div class="carousel" id="themeCarousel">
-      <div class="carousel-card glass reveal">
-        <div class="theme-icon">&#8227;</div>
-        <h4>AI 全产业链</h4>
-        <p>算力到硬件到应用落地，业绩兑现期，机构持仓最重</p>
-        <div class="theme-tags">
-          <span class="theme-tag">AI服务器</span><span class="theme-tag">光通信</span><span class="theme-tag">AI+应用</span>
-        </div>
+  <!-- ── ROW 1: PE BARS + SIGNALS ── -->
+  <div class="grid grid-cols-1 lg:grid-cols-2 gap-5 mb-5">
+    <!-- PE Bars -->
+    <div class="liquid-glass rounded-2xl p-5 animate-entrance float-2" style="animation-delay:0.12s">
+      <div class="flex items-center gap-2 mb-4">
+        <span class="w-2 h-2 rounded-full bg-primary animate-pulse"></span>
+        <h3 class="font-display font-semibold text-sm text-on-surface">指数估值分位 [近5年PE]</h3>
+        <span class="tag-badge bg-error/10 text-error ml-auto text-[9px]">整体偏贵</span>
       </div>
-      <div class="carousel-card glass reveal">
-        <div class="theme-icon">&#9672;</div>
-        <h4>半导体 & 集成电路</h4>
-        <p>大基金三期 + 全球周期共振，国产替代10年级别空间</p>
-        <div class="theme-tags">
-          <span class="theme-tag">设备</span><span class="theme-tag">材料</span><span class="theme-tag">先进封装</span>
-        </div>
-      </div>
-      <div class="carousel-card glass reveal">
-        <div class="theme-icon">&#9680;</div>
-        <h4>储能 + 电网电力</h4>
-        <p>AI高耗电 + 风光配套 + 海外需求，行业增速超50%</p>
-        <div class="theme-tags">
-          <span class="theme-tag">储能</span><span class="theme-tag">电网</span><span class="theme-tag">风电光伏</span>
-        </div>
-      </div>
-      <div class="carousel-card glass reveal">
-        <div class="theme-icon">&#9794;</div>
-        <h4>消费复苏 + 创新药</h4>
-        <p>调整充分 + 业绩边际改善，防守进攻兼备的底仓之选</p>
-        <div class="theme-tags">
-          <span class="theme-tag">银发经济</span><span class="theme-tag">创新药</span><span class="theme-tag">服务消费</span>
-        </div>
-      </div>
-    </div>
-    <div class="carousel-fade-l"></div>
-    <div class="carousel-fade-r"></div>
-    <button class="carousel-btn prev" onclick="scrollCarousel(-1)" aria-label="Previous">&#8249;</button>
-    <button class="carousel-btn next" onclick="scrollCarousel(1)" aria-label="Next">&#8250;</button>
-  </div>
-
-  <!-- ===== ROW: SECTOR HEATMAP + MACRO ===== -->
-  <div class="grid grid-2" style="margin-bottom:var(--sp-3);">
-    <div class="glass" style="padding:var(--sp-4);">
-      <div class="card-header">
-        <span class="dot"></span><h3>4月行业涨跌幅热力图</h3>
-        <span class="tag info">分化剧烈</span>
-      </div>
-      <div class="sector-group">
-        <div class="sector-group-label">科技成长 (涨幅 10%+)</div>
-        <div class="sector-tags">
-          <span class="sector-tag heat">消费电子 +28.85%</span>
-          <span class="sector-tag heat">芯片产业 +28.42%</span>
-          <span class="sector-tag heat">科创AI +25.90%</span>
-          <span class="sector-tag heat">通信设备 +23.89%</span>
-          <span class="sector-tag heat">中证高装 +18.38%</span>
-          <span class="sector-tag heat">新能源车 +15.23%</span>
-          <span class="sector-tag heat">CS计算机 +12.95%</span>
-          <span class="sector-tag heat">机器人 +12.50%</span>
-        </div>
-      </div>
-      <div class="sector-group">
-        <div class="sector-group-label">中等涨幅</div>
-        <div class="sector-tags">
-          <span class="sector-tag warm">云计算 +9.91%</span>
-          <span class="sector-tag warm">细分化工 +9.95%</span>
-          <span class="sector-tag warm">卫星产业 +8.61%</span>
-          <span class="sector-tag warm">红利质量 +8.09%</span>
-        </div>
-      </div>
-      <div class="sector-group">
-        <div class="sector-group-label">滞涨 / 下跌</div>
-        <div class="sector-tags">
-          <span class="sector-tag cool">房地产 +5.99%</span>
-          <span class="sector-tag cool">恒生科技 +3.86%</span>
-          <span class="sector-tag cool">保险 +1.72%</span>
-          <span class="sector-tag cool">CS食品饮 +0.83%</span>
-          <span class="sector-tag cool">中证银行 -0.71%</span>
-          <span class="sector-tag cool">中证白酒 -2.17%</span>
-        </div>
+      <div class="space-y-2.5">
+        <div><div class="flex justify-between text-[10px] mb-1"><span class="text-on-surface">中证全指</span><span class="font-mono text-error font-semibold">99.9%</span></div><div class="h-1.5 bg-on-surface/[0.06] rounded-full overflow-hidden"><div class="bar-fill bar-fill-hot" style="width:99.91%"></div></div></div>
+        <div><div class="flex justify-between text-[10px] mb-1"><span class="text-on-surface">恒生指数</span><span class="font-mono text-error font-semibold">92.8%</span></div><div class="h-1.5 bg-on-surface/[0.06] rounded-full overflow-hidden"><div class="bar-fill bar-fill-hot" style="width:92.75%"></div></div></div>
+        <div><div class="flex justify-between text-[10px] mb-1"><span class="text-on-surface">标普500</span><span class="font-mono text-error font-semibold">88.0%</span></div><div class="h-1.5 bg-on-surface/[0.06] rounded-full overflow-hidden"><div class="bar-fill bar-fill-hot" style="width:88%"></div></div></div>
+        <div><div class="flex justify-between text-[10px] mb-1"><span class="text-on-surface">沪深300</span><span class="font-mono text-error font-semibold">85.0%</span></div><div class="h-1.5 bg-on-surface/[0.06] rounded-full overflow-hidden"><div class="bar-fill bar-fill-hot" style="width:85%"></div></div></div>
+        <div><div class="flex justify-between text-[10px] mb-1"><span class="text-on-surface">中证500</span><span class="font-mono text-[#f59e0b] font-semibold">72.0%</span></div><div class="h-1.5 bg-on-surface/[0.06] rounded-full overflow-hidden"><div class="bar-fill bar-fill-warm" style="width:72%"></div></div></div>
+        <div><div class="flex justify-between text-[10px] mb-1"><span class="text-on-surface">创业板指</span><span class="font-mono text-[#f59e0b] font-semibold">70.9%</span></div><div class="h-1.5 bg-on-surface/[0.06] rounded-full overflow-hidden"><div class="bar-fill bar-fill-warm" style="width:70.93%"></div></div></div>
+        <div><div class="flex justify-between text-[10px] mb-1"><span class="text-on-surface">上证指数</span><span class="font-mono text-[#f59e0b] font-semibold">62.0%</span></div><div class="h-1.5 bg-on-surface/[0.06] rounded-full overflow-hidden"><div class="bar-fill bar-fill-warm" style="width:62%"></div></div></div>
+        <div><div class="flex justify-between text-[10px] mb-1"><span class="text-on-surface">科创50</span><span class="font-mono text-error font-semibold">95.0%</span></div><div class="h-1.5 bg-on-surface/[0.06] rounded-full overflow-hidden"><div class="bar-fill bar-fill-hot" style="width:95%"></div></div></div>
       </div>
     </div>
 
-    <div class="glass" style="padding:var(--sp-4);">
-      <div class="card-header">
-        <span class="dot"></span><h3>宏观核心指标</h3>
-        <span class="tag good">基本面稳健</span>
+    <!-- Signals -->
+    <div class="liquid-glass rounded-2xl p-5 animate-entrance float-3" style="animation-delay:0.14s">
+      <div class="flex items-center gap-2 mb-4">
+        <span class="w-2 h-2 rounded-full bg-[#f59e0b]"></span>
+        <h3 class="font-display font-semibold text-sm text-on-surface">进场时机信号灯</h3>
+        <span class="tag-badge bg-surface-container-high text-on-surface-variant ml-auto text-[9px]">4红·3黄·3绿</span>
       </div>
-      <table class="macro-table">
-        <tr><td>上证指数 (最新)</td><td class="up">~4130-4242 点</td></tr>
-        <tr><td>4月中证全指涨幅</td><td class="up">+8.56%</td></tr>
-        <tr><td>融资融券余额</td><td class="up">日均 2.7万亿</td></tr>
-        <tr><td>日均成交额</td><td>2.63万亿</td></tr>
-        <tr><td>3月新开户</td><td class="up">460万户 +82%</td></tr>
-        <tr><td>股债利差</td><td>2.43% (均值2.69%)</td></tr>
-        <tr><td>CPI (3月)</td><td class="dn">同比+1.0% 温和</td></tr>
-        <tr><td>PPI (3月)</td><td class="dn">同比+0.5%</td></tr>
-        <tr><td>PPI-CPI剪刀差</td><td class="dn">-0.5 利好中下游</td></tr>
-        <tr><td>社零 (3月)</td><td>同比+1.7%</td></tr>
-        <tr><td>通讯器材 (3月)</td><td class="up">同比+27.3%</td></tr>
-        <tr><td>PMI</td><td class="dn">50%+ 扩张区间</td></tr>
-      </table>
+      <div class="space-y-1.5">
+        <div class="flex justify-between items-center py-1 border-b border-on-surface/[0.06] text-[10px]"><span class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-error"></span>A股估值分位</span><span class="font-mono font-semibold text-error">99.91% 极高</span></div>
+        <div class="flex justify-between items-center py-1 border-b border-on-surface/[0.06] text-[10px]"><span class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-error"></span>标普500 PE分位</span><span class="font-mono font-semibold text-error">88% 偏高</span></div>
+        <div class="flex justify-between items-center py-1 border-b border-on-surface/[0.06] text-[10px]"><span class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-error"></span>融资融券余额</span><span class="font-mono font-semibold text-error">2.7万亿 高位</span></div>
+        <div class="flex justify-between items-center py-1 border-b border-on-surface/[0.06] text-[10px]"><span class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-error"></span>新开户数 (3月)</span><span class="font-mono font-semibold text-error">460万 +82%</span></div>
+        <div class="flex justify-between items-center py-1 border-b border-on-surface/[0.06] text-[10px]"><span class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-[#f59e0b]"></span>股债性价比 (ERP)</span><span class="font-mono font-semibold text-[#f59e0b]">2.43% 中性</span></div>
+        <div class="flex justify-between items-center py-1 border-b border-on-surface/[0.06] text-[10px]"><span class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-[#f59e0b]"></span>美联储利率</span><span class="font-mono font-semibold text-[#f59e0b]">4.25-4.50% 暂停</span></div>
+        <div class="flex justify-between items-center py-1 border-b border-on-surface/[0.06] text-[10px]"><span class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-[#f59e0b]"></span>VIX 恐慌指数</span><span class="font-mono font-semibold text-[#f59e0b]">18.5 偏低</span></div>
+        <div class="flex justify-between items-center py-1 border-b border-on-surface/[0.06] text-[10px]"><span class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-down"></span>中国CPI温和</span><span class="font-mono font-semibold text-down">+1.0% 利好</span></div>
+        <div class="flex justify-between items-center py-1 border-b border-on-surface/[0.06] text-[10px]"><span class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-down"></span>美国ISM PMI</span><span class="font-mono font-semibold text-down">52.1 扩张</span></div>
+        <div class="flex justify-between items-center py-1 text-[10px]"><span class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-down"></span>中国PMI扩张</span><span class="font-mono font-semibold text-down">50.5 荣枯线上</span></div>
+      </div>
+      <div class="mt-3 p-2.5 bg-surface-container-low rounded-xl border border-on-surface/[0.04] text-[10px] text-on-surface-variant leading-relaxed">
+        <strong class="text-on-surface">研判：</strong>全球偏热但未极端。A股由AI产业革命驱动非全面泡沫；美股经济基本面强劲（GDP+2.8%）。<strong>建议定投+回调加仓，忌FOMO追高。</strong>
+      </div>
     </div>
   </div>
 
-  <!-- ===== SECTION: FUND ALLOCATION ===== -->
-  <div class="section-head">
-    <span class="accent-dot"></span><h2>具体基金配置方案</h2>
-    <div class="line"></div><span class="accent-dot"></span>
+  <!-- ── ROW 2: SECTOR + MACRO ── -->
+  <div class="grid grid-cols-1 lg:grid-cols-2 gap-5 mb-5">
+    <!-- Sector Heatmap -->
+    <div class="liquid-glass rounded-2xl p-5 animate-entrance float-4" style="animation-delay:0.16s">
+      <div class="flex items-center gap-2 mb-4">
+        <span class="w-2 h-2 rounded-full bg-primary-container"></span>
+        <h3 class="font-display font-semibold text-sm text-on-surface">4月行业涨跌幅热力图</h3>
+        <span class="tag-badge bg-primary/10 text-primary ml-auto text-[9px]">分化剧烈</span>
+      </div>
+      <div class="mb-2.5">
+        <div class="text-[9px] font-mono text-on-surface-variant/60 mb-1.5 uppercase tracking-wider">科技成长 (涨幅 10%+)</div>
+        <div class="flex flex-wrap gap-1">
+          <span class="tag-badge bg-error/10 text-error">消费电子 +28.85%</span>
+          <span class="tag-badge bg-error/10 text-error">芯片产业 +28.42%</span>
+          <span class="tag-badge bg-error/10 text-error">科创AI +25.90%</span>
+          <span class="tag-badge bg-error/10 text-error">通信设备 +23.89%</span>
+          <span class="tag-badge bg-error/10 text-error">中证高装 +18.38%</span>
+          <span class="tag-badge bg-error/10 text-error">新能源车 +15.23%</span>
+          <span class="tag-badge bg-error/10 text-error">CS计算机 +12.95%</span>
+          <span class="tag-badge bg-error/10 text-error">机器人 +12.50%</span>
+        </div>
+      </div>
+      <div class="mb-2.5">
+        <div class="text-[9px] font-mono text-on-surface-variant/60 mb-1.5 uppercase tracking-wider">中等涨幅</div>
+        <div class="flex flex-wrap gap-1">
+          <span class="tag-badge bg-[#f59e0b]/10 text-[#f59e0b]">云计算 +9.91%</span>
+          <span class="tag-badge bg-[#f59e0b]/10 text-[#f59e0b]">细分化工 +9.95%</span>
+          <span class="tag-badge bg-[#f59e0b]/10 text-[#f59e0b]">卫星产业 +8.61%</span>
+          <span class="tag-badge bg-[#f59e0b]/10 text-[#f59e0b]">红利质量 +8.09%</span>
+        </div>
+      </div>
+      <div>
+        <div class="text-[9px] font-mono text-on-surface-variant/60 mb-1.5 uppercase tracking-wider">滞涨 / 下跌</div>
+        <div class="flex flex-wrap gap-1">
+          <span class="tag-badge bg-down/10 text-down">房地产 +5.99%</span>
+          <span class="tag-badge bg-down/10 text-down">恒生科技 +3.86%</span>
+          <span class="tag-badge bg-down/10 text-down">保险 +1.72%</span>
+          <span class="tag-badge bg-down/10 text-down">CS食品饮 +0.83%</span>
+          <span class="tag-badge bg-down/10 text-down">中证银行 -0.71%</span>
+          <span class="tag-badge bg-down/10 text-down">中证白酒 -2.17%</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Macro CN+US -->
+    <div class="liquid-glass rounded-2xl p-5 animate-entrance float-5" style="animation-delay:0.18s">
+      <div class="flex items-center gap-2 mb-4">
+        <span class="w-2 h-2 rounded-full bg-down"></span>
+        <h3 class="font-display font-semibold text-sm text-on-surface">宏观核心指标 · 中美双视角</h3>
+        <span class="tag-badge bg-down/10 text-down ml-auto text-[9px]">双扩张</span>
+      </div>
+      <div class="grid grid-cols-2 gap-3">
+        <div>
+          <div class="text-[9px] font-mono font-semibold text-on-surface-variant/60 uppercase tracking-wider mb-1.5 border-b border-on-surface/[0.06] pb-1">🇨🇳 中国</div>
+          <table class="w-full text-[10px]">
+            <tr class="border-b border-on-surface/[0.04]"><td class="py-0.5 pr-2 text-on-surface-variant/70 whitespace-nowrap">上证指数</td><td class="py-0.5 font-mono font-semibold">4200 点</td></tr>
+            <tr class="border-b border-on-surface/[0.04]"><td class="py-0.5 pr-2 text-on-surface-variant/70 whitespace-nowrap">融资余额</td><td class="py-0.5 font-mono font-semibold text-up">2.7万亿</td></tr>
+            <tr class="border-b border-on-surface/[0.04]"><td class="py-0.5 pr-2 text-on-surface-variant/70 whitespace-nowrap">日均成交</td><td class="py-0.5 font-mono font-semibold">2.63万亿</td></tr>
+            <tr class="border-b border-on-surface/[0.04]"><td class="py-0.5 pr-2 text-on-surface-variant/70 whitespace-nowrap">3月新开户</td><td class="py-0.5 font-mono font-semibold text-up">460万 +82%</td></tr>
+            <tr class="border-b border-on-surface/[0.04]"><td class="py-0.5 pr-2 text-on-surface-variant/70 whitespace-nowrap">ERP</td><td class="py-0.5 font-mono font-semibold">2.43%</td></tr>
+            <tr class="border-b border-on-surface/[0.04]"><td class="py-0.5 pr-2 text-on-surface-variant/70 whitespace-nowrap">CPI</td><td class="py-0.5 font-mono font-semibold text-down">+1.0%</td></tr>
+            <tr class="border-b border-on-surface/[0.04]"><td class="py-0.5 pr-2 text-on-surface-variant/70 whitespace-nowrap">PPI</td><td class="py-0.5 font-mono font-semibold text-down">+0.5%</td></tr>
+            <tr><td class="py-0.5 pr-2 text-on-surface-variant/70 whitespace-nowrap">PMI</td><td class="py-0.5 font-mono font-semibold text-down">50.5</td></tr>
+          </table>
+        </div>
+        <div>
+          <div class="text-[9px] font-mono font-semibold text-on-surface-variant/60 uppercase tracking-wider mb-1.5 border-b border-on-surface/[0.06] pb-1">🇺🇸 美国</div>
+          <table class="w-full text-[10px]">
+            <tr class="border-b border-on-surface/[0.04]"><td class="py-0.5 pr-2 text-on-surface-variant/70 whitespace-nowrap">标普500 PE</td><td class="py-0.5 font-mono font-semibold text-up">24.8(88%分位)</td></tr>
+            <tr class="border-b border-on-surface/[0.04]"><td class="py-0.5 pr-2 text-on-surface-variant/70 whitespace-nowrap">纳指100 PE</td><td class="py-0.5 font-mono font-semibold text-up">32.5(82%分位)</td></tr>
+            <tr class="border-b border-on-surface/[0.04]"><td class="py-0.5 pr-2 text-on-surface-variant/70 whitespace-nowrap">CPI</td><td class="py-0.5 font-mono font-semibold text-up">+3.2%</td></tr>
+            <tr class="border-b border-on-surface/[0.04]"><td class="py-0.5 pr-2 text-on-surface-variant/70 whitespace-nowrap">ISM PMI</td><td class="py-0.5 font-mono font-semibold text-down">52.1</td></tr>
+            <tr class="border-b border-on-surface/[0.04]"><td class="py-0.5 pr-2 text-on-surface-variant/70 whitespace-nowrap">联邦基金利率</td><td class="py-0.5 font-mono font-semibold">4.25-4.50%</td></tr>
+            <tr class="border-b border-on-surface/[0.04]"><td class="py-0.5 pr-2 text-on-surface-variant/70 whitespace-nowrap">失业率</td><td class="py-0.5 font-mono font-semibold text-down">4.1%</td></tr>
+            <tr class="border-b border-on-surface/[0.04]"><td class="py-0.5 pr-2 text-on-surface-variant/70 whitespace-nowrap">GDP Q1</td><td class="py-0.5 font-mono font-semibold text-down">+2.8%</td></tr>
+            <tr class="border-b border-on-surface/[0.04]"><td class="py-0.5 pr-2 text-on-surface-variant/70 whitespace-nowrap">10Y美债</td><td class="py-0.5 font-mono font-semibold">4.35%</td></tr>
+            <tr class="border-b border-on-surface/[0.04]"><td class="py-0.5 pr-2 text-on-surface-variant/70 whitespace-nowrap">VIX</td><td class="py-0.5 font-mono font-semibold text-down">18.5</td></tr>
+            <tr><td class="py-0.5 pr-2 text-on-surface-variant/70 whitespace-nowrap">DXY</td><td class="py-0.5 font-mono font-semibold">104.5</td></tr>
+          </table>
+        </div>
+      </div>
+    </div>
   </div>
 
-  <div class="grid grid-7-3" style="margin-bottom:var(--sp-3);">
-    <div class="glass" style="padding:var(--sp-4);">
-      <div class="card-header">
-        <span class="dot"></span><h3>场外基金组合推荐</h3>
-        <span class="tag">6-8只 · 攻守兼备</span>
+  <!-- ── ROW 3: FUND TABLE ── -->
+  <section class="mb-5">
+    <div class="liquid-glass rounded-2xl p-5 animate-entrance float-6" style="animation-delay:0.2s">
+      <div class="flex items-center gap-2 mb-4">
+        <span class="w-2 h-2 rounded-full bg-primary"></span>
+        <h3 class="font-display font-semibold text-sm text-on-surface">跨市场跨行业基金组合 · 15只</h3>
+        <span class="tag-badge bg-primary/10 text-primary ml-auto text-[9px]">doko-research 调研精选</span>
       </div>
-      <div class="fund-table-wrap">
-        <table class="fund-table">
+      <div class="overflow-x-auto">
+        <table class="w-full text-[11px] whitespace-nowrap">
           <thead>
-            <tr><th>板块</th><th>基金名称</th><th>代码</th><th>类型</th><th>仓位</th><th>操作</th></tr>
+            <tr class="border-b border-on-surface/[0.08] text-on-surface-variant/60 font-mono text-[9px] uppercase tracking-wider">
+              <th class="text-left py-1.5 px-2">市场</th><th class="text-left py-1.5 px-2">板块</th><th class="text-left py-1.5 px-2">基金名称</th><th class="text-left py-1.5 px-2">代码</th><th class="text-left py-1.5 px-2">类型</th><th class="text-right py-1.5 px-2">仓位</th><th class="text-right py-1.5 px-2">净值</th><th class="text-right py-1.5 px-2">日涨跌</th><th class="text-right py-1.5 px-2">1月收益</th>
+            </tr>
           </thead>
           <tbody>
-            <tr><td class="fund-note">AI/科技</td><td class="fund-name">易方达中证人工智能主题ETF联接A</td><td class="fund-code">012733</td><td class="fund-note">指数联接</td><td class="fund-weight">15%</td><td class="fund-note">定投 · 回调加仓</td></tr>
-            <tr><td class="fund-note">半导体</td><td class="fund-name">华夏国证半导体芯片ETF联接A</td><td class="fund-code">008887</td><td class="fund-note">指数联接</td><td class="fund-weight">15%</td><td class="fund-note">定投 · 回调加仓</td></tr>
-            <tr><td class="fund-note">AI+半导体</td><td class="fund-name">科创创业人工智能ETF联接(景顺)</td><td class="fund-code">159142</td><td class="fund-note">ETF联接</td><td class="fund-weight">10%</td><td class="fund-note">高弹性 · 分批</td></tr>
-            <tr><td class="fund-note">储能/电网</td><td class="fund-name">广发中证光伏产业ETF联接A</td><td class="fund-code">012364</td><td class="fund-note">指数联接</td><td class="fund-weight">10%</td><td class="fund-note">定投 · 低位布局</td></tr>
-            <tr><td class="fund-note">红利防守</td><td class="fund-name">工银红利优享混合C</td><td class="fund-code">005834</td><td class="fund-note">主动混合</td><td class="fund-weight">15%</td><td class="fund-note">底仓 · 长期持有</td></tr>
-            <tr><td class="fund-note">红利防守</td><td class="fund-name">华泰柏瑞红利低波ETF联接A</td><td class="fund-code">007466</td><td class="fund-note">指数联接</td><td class="fund-weight">10%</td><td class="fund-note">底仓 · 长期持有</td></tr>
-            <tr><td class="fund-note">消费/医药</td><td class="fund-name">华夏磐泰混合C</td><td class="fund-code">013360</td><td class="fund-note">偏债混合</td><td class="fund-weight">10%</td><td class="fund-note">稳健 · 长期</td></tr>
-            <tr><td class="fund-note">现金/短债</td><td class="fund-name">国泰利享安益短债债券A</td><td class="fund-code">017314</td><td class="fund-note">短债</td><td class="fund-weight">15%</td><td class="fund-note">流动性储备</td></tr>
+            <tr class="table-row-hover border-b border-on-surface/[0.04]"><td class="py-1.5 px-2"><span class="tag-badge bg-on-surface/5 text-on-surface">A股</span></td><td class="py-1.5 px-2 font-mono text-[9px] text-on-surface-variant/60">半导体设备</td><td class="py-1.5 px-2 font-semibold text-on-surface">易方达半导体设备ETF联接A</td><td class="py-1.5 px-2 font-mono text-[10px] text-primary font-semibold">021893</td><td class="py-1.5 px-2 text-on-surface-variant/60 text-[9px]">指数联接</td><td class="py-1.5 px-2 text-right font-mono font-semibold">9%</td><td class="py-1.5 px-2 text-right font-mono text-[10px]">2.3500</td><td class="py-1.5 px-2 text-right font-mono text-up">+1.52%</td><td class="py-1.5 px-2 text-right font-mono text-up">+12.50%</td></tr>
+            <tr class="table-row-hover border-b border-on-surface/[0.04]"><td class="py-1.5 px-2"><span class="tag-badge bg-on-surface/5 text-on-surface">A股</span></td><td class="py-1.5 px-2 font-mono text-[9px] text-on-surface-variant/60">芯片</td><td class="py-1.5 px-2 font-semibold text-on-surface">华夏国证半导体芯片ETF联接A</td><td class="py-1.5 px-2 font-mono text-[10px] text-primary font-semibold">008887</td><td class="py-1.5 px-2 text-on-surface-variant/60 text-[9px]">指数联接</td><td class="py-1.5 px-2 text-right font-mono font-semibold">7%</td><td class="py-1.5 px-2 text-right font-mono text-[10px]">1.5210</td><td class="py-1.5 px-2 text-right font-mono text-up">+2.10%</td><td class="py-1.5 px-2 text-right font-mono text-up">+9.50%</td></tr>
+            <tr class="table-row-hover border-b border-on-surface/[0.04]"><td class="py-1.5 px-2"><span class="tag-badge bg-on-surface/5 text-on-surface">A股</span></td><td class="py-1.5 px-2 font-mono text-[9px] text-on-surface-variant/60">CPO光通信</td><td class="py-1.5 px-2 font-semibold text-on-surface">通信ETF华夏联接A</td><td class="py-1.5 px-2 font-mono text-[10px] text-primary font-semibold">008086</td><td class="py-1.5 px-2 text-on-surface-variant/60 text-[9px]">指数联接</td><td class="py-1.5 px-2 text-right font-mono font-semibold">8%</td><td class="py-1.5 px-2 text-right font-mono text-[10px]">1.3500</td><td class="py-1.5 px-2 text-right font-mono text-up">+3.20%</td><td class="py-1.5 px-2 text-right font-mono text-up">+18.60%</td></tr>
+            <tr class="table-row-hover border-b border-on-surface/[0.04]"><td class="py-1.5 px-2"><span class="tag-badge bg-on-surface/5 text-on-surface">A股</span></td><td class="py-1.5 px-2 font-mono text-[9px] text-on-surface-variant/60">AI/科技</td><td class="py-1.5 px-2 font-semibold text-on-surface">易方达中证人工智能主题ETF联接A</td><td class="py-1.5 px-2 font-mono text-[10px] text-primary font-semibold">012733</td><td class="py-1.5 px-2 text-on-surface-variant/60 text-[9px]">指数联接</td><td class="py-1.5 px-2 text-right font-mono font-semibold">8%</td><td class="py-1.5 px-2 text-right font-mono text-[10px]">1.4520</td><td class="py-1.5 px-2 text-right font-mono text-up">+1.85%</td><td class="py-1.5 px-2 text-right font-mono text-up">+8.20%</td></tr>
+            <tr class="table-row-hover border-b border-on-surface/[0.04]"><td class="py-1.5 px-2"><span class="tag-badge bg-on-surface/5 text-on-surface">A股</span></td><td class="py-1.5 px-2 font-mono text-[9px] text-on-surface-variant/60">有色矿业</td><td class="py-1.5 px-2 font-semibold text-on-surface">华安中证有色金属矿业ETF联接C</td><td class="py-1.5 px-2 font-mono text-[10px] text-primary font-semibold">022084</td><td class="py-1.5 px-2 text-on-surface-variant/60 text-[9px]">指数联接</td><td class="py-1.5 px-2 text-right font-mono font-semibold">6%</td><td class="py-1.5 px-2 text-right font-mono text-[10px]">1.2200</td><td class="py-1.5 px-2 text-right font-mono text-up">+1.80%</td><td class="py-1.5 px-2 text-right font-mono text-up">+7.50%</td></tr>
+            <tr class="table-row-hover border-b border-on-surface/[0.04]"><td class="py-1.5 px-2"><span class="tag-badge bg-on-surface/5 text-on-surface">A股</span></td><td class="py-1.5 px-2 font-mono text-[9px] text-on-surface-variant/60">光伏储能</td><td class="py-1.5 px-2 font-semibold text-on-surface">广发中证光伏产业ETF联接A</td><td class="py-1.5 px-2 font-mono text-[10px] text-primary font-semibold">012364</td><td class="py-1.5 px-2 text-on-surface-variant/60 text-[9px]">指数联接</td><td class="py-1.5 px-2 text-right font-mono font-semibold">5%</td><td class="py-1.5 px-2 text-right font-mono text-[10px]">0.9520</td><td class="py-1.5 px-2 text-right font-mono text-up">+1.20%</td><td class="py-1.5 px-2 text-right font-mono text-up">+5.80%</td></tr>
+            <tr class="table-row-hover border-b border-on-surface/[0.04]"><td class="py-1.5 px-2"><span class="tag-badge bg-on-surface/5 text-on-surface">A股</span></td><td class="py-1.5 px-2 font-mono text-[9px] text-on-surface-variant/60">红利低波</td><td class="py-1.5 px-2 font-semibold text-on-surface">华泰柏瑞红利低波ETF联接A</td><td class="py-1.5 px-2 font-mono text-[10px] text-primary font-semibold">007466</td><td class="py-1.5 px-2 text-on-surface-variant/60 text-[9px]">指数联接</td><td class="py-1.5 px-2 text-right font-mono font-semibold">8%</td><td class="py-1.5 px-2 text-right font-mono text-[10px]">1.3120</td><td class="py-1.5 px-2 text-right font-mono text-up">+0.28%</td><td class="py-1.5 px-2 text-right font-mono text-up">+2.80%</td></tr>
+            <tr class="table-row-hover border-b border-on-surface/[0.04]"><td class="py-1.5 px-2"><span class="tag-badge bg-on-surface/5 text-on-surface">A股</span></td><td class="py-1.5 px-2 font-mono text-[9px] text-on-surface-variant/60">自由现金流</td><td class="py-1.5 px-2 font-semibold text-on-surface">易方达国证自由现金流ETF联接A</td><td class="py-1.5 px-2 font-mono text-[10px] text-primary font-semibold">024566</td><td class="py-1.5 px-2 text-on-surface-variant/60 text-[9px]">指数联接</td><td class="py-1.5 px-2 text-right font-mono font-semibold">8%</td><td class="py-1.5 px-2 text-right font-mono text-[10px]">1.3200</td><td class="py-1.5 px-2 text-right font-mono text-up">+0.18%</td><td class="py-1.5 px-2 text-right font-mono text-up">+2.10%</td></tr>
+            <tr class="table-row-hover border-b border-on-surface/[0.04]"><td class="py-1.5 px-2"><span class="tag-badge bg-on-surface/5 text-on-surface">A股</span></td><td class="py-1.5 px-2 font-mono text-[9px] text-on-surface-variant/60">现金/短债</td><td class="py-1.5 px-2 font-semibold text-on-surface">国泰利享安益短债债券A</td><td class="py-1.5 px-2 font-mono text-[10px] text-primary font-semibold">017314</td><td class="py-1.5 px-2 text-on-surface-variant/60 text-[9px]">短债</td><td class="py-1.5 px-2 text-right font-mono font-semibold">5%</td><td class="py-1.5 px-2 text-right font-mono text-[10px]">1.0520</td><td class="py-1.5 px-2 text-right font-mono text-up">+0.01%</td><td class="py-1.5 px-2 text-right font-mono text-up">+0.25%</td></tr>
+            <tr class="table-row-hover border-b border-on-surface/[0.04]"><td class="py-1.5 px-2"><span class="tag-badge bg-error/10 text-error">港股</span></td><td class="py-1.5 px-2 font-mono text-[9px] text-on-surface-variant/60">港股科技</td><td class="py-1.5 px-2 font-semibold text-on-surface">摩根恒生科技ETF联接C</td><td class="py-1.5 px-2 font-mono text-[10px] text-primary font-semibold">018578</td><td class="py-1.5 px-2 text-on-surface-variant/60 text-[9px]">QDII-指数</td><td class="py-1.5 px-2 text-right font-mono font-semibold">8%</td><td class="py-1.5 px-2 text-right font-mono text-[10px]">1.0830</td><td class="py-1.5 px-2 text-right font-mono text-up">+0.65%</td><td class="py-1.5 px-2 text-right font-mono text-up">+5.20%</td></tr>
+            <tr class="table-row-hover border-b border-on-surface/[0.04]"><td class="py-1.5 px-2"><span class="tag-badge bg-error/10 text-error">港股</span></td><td class="py-1.5 px-2 font-mono text-[9px] text-on-surface-variant/60">港股红利</td><td class="py-1.5 px-2 font-semibold text-on-surface">汇添富标普港股通低波红利C</td><td class="py-1.5 px-2 font-mono text-[10px] text-primary font-semibold">025662</td><td class="py-1.5 px-2 text-on-surface-variant/60 text-[9px]">QDII-指数</td><td class="py-1.5 px-2 text-right font-mono font-semibold">5%</td><td class="py-1.5 px-2 text-right font-mono text-[10px]">1.0680</td><td class="py-1.5 px-2 text-right font-mono text-up">+0.15%</td><td class="py-1.5 px-2 text-right font-mono text-up">+2.10%</td></tr>
+            <tr class="table-row-hover border-b border-on-surface/[0.04]"><td class="py-1.5 px-2"><span class="tag-badge bg-primary/10 text-primary">美股</span></td><td class="py-1.5 px-2 font-mono text-[9px] text-on-surface-variant/60">标普500</td><td class="py-1.5 px-2 font-semibold text-on-surface">博时标普500ETF联接A</td><td class="py-1.5 px-2 font-mono text-[10px] text-primary font-semibold">050025</td><td class="py-1.5 px-2 text-on-surface-variant/60 text-[9px]">QDII-指数</td><td class="py-1.5 px-2 text-right font-mono font-semibold">8%</td><td class="py-1.5 px-2 text-right font-mono text-[10px]">5.4900</td><td class="py-1.5 px-2 text-right font-mono text-up">+0.42%</td><td class="py-1.5 px-2 text-right font-mono text-up">+2.10%</td></tr>
+            <tr class="table-row-hover border-b border-on-surface/[0.04]"><td class="py-1.5 px-2"><span class="tag-badge bg-primary/10 text-primary">美股</span></td><td class="py-1.5 px-2 font-mono text-[9px] text-on-surface-variant/60">纳斯达克</td><td class="py-1.5 px-2 font-semibold text-on-surface">华夏纳斯达克100ETF联接A</td><td class="py-1.5 px-2 font-mono text-[10px] text-primary font-semibold">015299</td><td class="py-1.5 px-2 text-on-surface-variant/60 text-[9px]">QDII-指数</td><td class="py-1.5 px-2 text-right font-mono font-semibold">5%</td><td class="py-1.5 px-2 text-right font-mono text-[10px]">2.0400</td><td class="py-1.5 px-2 text-right font-mono text-up">+0.85%</td><td class="py-1.5 px-2 text-right font-mono text-up">+3.50%</td></tr>
+            <tr class="table-row-hover border-b border-on-surface/[0.04]"><td class="py-1.5 px-2"><span class="tag-badge bg-gold-soft text-gold-deep">商品</span></td><td class="py-1.5 px-2 font-mono text-[9px] text-on-surface-variant/60">黄金</td><td class="py-1.5 px-2 font-semibold text-on-surface">华安黄金易ETF联接A</td><td class="py-1.5 px-2 font-mono text-[10px] text-primary font-semibold">000216</td><td class="py-1.5 px-2 text-on-surface-variant/60 text-[9px]">商品</td><td class="py-1.5 px-2 text-right font-mono font-semibold">5%</td><td class="py-1.5 px-2 text-right font-mono text-[10px]">1.4560</td><td class="py-1.5 px-2 text-right font-mono text-down">-0.15%</td><td class="py-1.5 px-2 text-right font-mono text-up">+1.20%</td></tr>
+            <tr class="table-row-hover"><td class="py-1.5 px-2"><span class="tag-badge bg-down/10 text-down">海外债</span></td><td class="py-1.5 px-2 font-mono text-[9px] text-on-surface-variant/60">海外债</td><td class="py-1.5 px-2 font-semibold text-on-surface">南方亚洲美元债A</td><td class="py-1.5 px-2 font-mono text-[10px] text-primary font-semibold">002400</td><td class="py-1.5 px-2 text-on-surface-variant/60 text-[9px]">QDII-债券</td><td class="py-1.5 px-2 text-right font-mono font-semibold">5%</td><td class="py-1.5 px-2 text-right font-mono text-[10px]">1.0850</td><td class="py-1.5 px-2 text-right font-mono text-up">+0.02%</td><td class="py-1.5 px-2 text-right font-mono text-up">+0.35%</td></tr>
           </tbody>
         </table>
       </div>
     </div>
+  </section>
 
-    <div class="glass" style="padding:var(--sp-4); display:flex; flex-direction:column;">
-      <div class="card-header">
-        <span class="dot"></span><h3>仓位分配</h3>
-        <span class="tag">攻6防4</span>
+  <!-- ── ROW 4: 配置逻辑 (compact) ── -->
+  <section class="mb-5">
+    <div class="liquid-glass rounded-2xl p-5 animate-entrance float-7" style="animation-delay:0.22s">
+      <div class="flex items-center gap-2 mb-4">
+        <span class="w-2 h-2 rounded-full bg-primary-container"></span>
+        <h3 class="font-display font-semibold text-sm text-on-surface">跨市场配置逻辑</h3>
+        <span class="tag-badge bg-primary/10 text-primary ml-auto text-[9px]">攻·守·衡</span>
       </div>
-      <div class="donut-wrap" style="flex:1;">
-        <div class="donut-chart"></div>
-        <div class="donut-legend">
-          <div class="donut-legend-item"><span class="donut-legend-swatch" style="background:var(--accent)"></span> AI+半导体 进攻 40%</div>
-          <div class="donut-legend-item"><span class="donut-legend-swatch" style="background:hsl(246 45% 65%)"></span> 储能/新能源 10%</div>
-          <div class="donut-legend-item"><span class="donut-legend-swatch" style="background:var(--warning)"></span> 红利防守 25%</div>
-          <div class="donut-legend-item"><span class="donut-legend-swatch" style="background:var(--success)"></span> 消费/医药 10%</div>
-          <div class="donut-legend-item"><span class="donut-legend-swatch" style="background:hsl(240 5% 78%)"></span> 短债/现金 15%</div>
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-3 text-[11px] leading-relaxed">
+        <div class="p-3 rounded-xl bg-error/[0.04] border border-error/[0.08]">
+          <h4 class="font-display font-bold text-xs text-error mb-1">⚔️ 进攻 ~60%</h4>
+          <p class="text-on-surface-variant/80">CPO光模块放量元年（008086 +68.5%），半导体国产替代（021893），AI全产业链（012733）+ 有色/光伏周期捕捉 + 港股科技/纳斯达克跨境弹性。</p>
         </div>
-      </div>
-      <div style="padding:var(--sp-2);background:hsl(240 8% 96%);border-radius:var(--r-sm);font-size:0.68rem;color:var(--text-secondary);font-family:var(--ff-mono);margin-top:var(--sp-1);">
-        <strong style="color:var(--accent);">总仓位建议 6-7成</strong> · 保留3成现金应对回调 · 进攻端定投入场 · 防守端锁定底仓
-      </div>
-    </div>
-  </div>
-
-  <!-- ===== SECTION: EXIT STRATEGIES (tabs) ===== -->
-  <div class="section-head">
-    <span class="accent-dot"></span><h2>止盈策略指南</h2>
-    <div class="line"></div><span class="accent-dot"></span>
-  </div>
-
-  <div style="margin-bottom:var(--sp-3);">
-    <div class="tab-nav" id="strategyTabs">
-      <button class="tab-btn active" onclick="switchTab('strategy', 0)">回撤止盈法</button>
-      <button class="tab-btn" onclick="switchTab('strategy', 1)">目标收益法</button>
-      <button class="tab-btn" onclick="switchTab('strategy', 2)">量化筛选法</button>
-    </div>
-
-    <div class="tab-panel active" id="strategy-panel-0">
-      <div class="strategy-card glass">
-        <div class="strategy-num">01</div>
-        <h4>回撤止盈法 · 高波动赛道</h4>
-        <p>
-          适用：<strong>AI / 半导体 / 航天</strong> 主题基金<br>
-          净值创高后，回撤 <strong>5%-15%</strong> 分批离场<br>
-          辅以均线：跌破 <strong>20日线</strong> 中线止盈<br>
-          历史参考：泛科技平均调整 <strong>19%</strong> / 21天<br>
-          核心：不猜顶，让趋势告诉你何时走
-        </p>
-      </div>
-    </div>
-    <div class="tab-panel" id="strategy-panel-1">
-      <div class="strategy-card glass">
-        <div class="strategy-num">02</div>
-        <h4>目标收益法 · 宽基指数</h4>
-        <p>
-          适用：<strong>沪深300 / 创业板指</strong> 等指数基金<br>
-          年化达 <strong>8%</strong> 卖出 1/3<br>
-          年化达 <strong>12%</strong> 再卖 1/3<br>
-          剩余仓位靠利润垫从容持有<br>
-          核心：A股宽基长期年化 8%-13%，钟摆回归
-        </p>
-      </div>
-    </div>
-    <div class="tab-panel" id="strategy-panel-2">
-      <div class="strategy-card glass">
-        <div class="strategy-num">03</div>
-        <h4>量化筛选法 · 主动基金</h4>
-        <p>
-          适用：<strong>主动管理型</strong> 混合/股票基金<br>
-          每月复盘：基金是否仍在同类 <strong>业绩前列</strong><br>
-          建仓理由消失调仓换基<br>
-          连续多月跌出第一梯队果断卖出<br>
-          核心：当初建仓的理由不再成立时，就是卖点
-        </p>
-      </div>
-    </div>
-  </div>
-
-  <!-- ===== SECTION: DCA PLAN ===== -->
-  <div class="section-head">
-    <span class="accent-dot"></span><h2>定投执行计划</h2>
-    <div class="line"></div><span class="accent-dot"></span>
-  </div>
-
-  <div class="grid grid-2" style="margin-bottom:var(--sp-3);">
-    <div class="glass" style="padding:var(--sp-4);">
-      <div class="card-header">
-        <span class="dot"></span><h3>分批建仓时间表</h3>
-        <span class="tag">6个月完成</span>
-      </div>
-      <table class="macro-table">
-        <tr><td>第1-2月 (5-6月)</td><td class="up">投入总计划 15% · 红利底仓+短债先行</td></tr>
-        <tr><td>第3月 (7月)</td><td>投入总计划 20% · AI/半导体首笔定投</td></tr>
-        <tr><td>第4月 (8月)</td><td>投入总计划 20% · 储能+消费各半</td></tr>
-        <tr><td>第5月 (9月)</td><td>投入总计划 20% · AI/半导体加仓</td></tr>
-        <tr><td>第6月 (10月)</td><td>投入总计划 15% · 补齐仓位 · 动态平衡</td></tr>
-        <tr><td>总投入</td><td class="up">计划资金 90% · 保留 10% 极端加仓</td></tr>
-      </table>
-    </div>
-
-    <div class="glass" style="padding:var(--sp-4);">
-      <div class="card-header">
-        <span class="dot"></span><h3>定投纪律 & 风控</h3>
-        <span class="tag">执行是关键</span>
-      </div>
-      <div style="display:flex;flex-direction:column;gap:var(--sp-2);">
-        <div class="discipline-box danger">
-          <strong>定投频率</strong>
-          每周或每两周定投一次，单次金额均等，避免主观择时
+        <div class="p-3 rounded-xl bg-down/[0.04] border border-down/[0.08]">
+          <h4 class="font-display font-bold text-xs text-down mb-1">🛡️ 防守 ~30%</h4>
+          <p class="text-on-surface-variant/80">核心底仓：024566 自由现金流（费率0.20%，近1年+24.90%）+ 红利低波007466 + 标普500(050025) + 港股红利(025662) + 短债流动性。</p>
         </div>
-        <div class="discipline-box warning">
-          <strong>加仓信号</strong>
-          单日指数跌幅 > 3% 额外投入一次；连续回调 > 10% 翻倍定投
-        </div>
-        <div class="discipline-box success">
-          <strong>减仓 / 停止信号</strong>
-          任一持仓基金从高点回撤超 15% 且跌破 30 日线，开始分批止盈
-        </div>
-        <div class="discipline-box neutral">
-          <strong>每月复盘</strong>
-          每月第一个周末检查持仓排名，连续 2 月不在同类前 30% 则调仓
+        <div class="p-3 rounded-xl bg-gold-soft/30 border border-gold-deep/[0.08]">
+          <h4 class="font-display font-bold text-xs text-gold-deep mb-1">⚖️ 对冲 ~10%</h4>
+          <p class="text-on-surface-variant/80">黄金(000216)避险对冲 + 海外美元债(002400)锁定高利率票息，与A股相关性极低，系统性下跌时提供负相关保护。</p>
         </div>
       </div>
     </div>
-  </div>
+  </section>
 
-  <!-- ===== RISK + ADVICE ===== -->
-  <div class="grid grid-2" style="margin-bottom:var(--sp-3);">
-    <div class="glass" style="padding:var(--sp-4);">
-      <div class="card-header">
-        <span class="dot"></span><h3>避坑清单</h3>
-        <span class="tag warn">三类不碰</span>
+  <!-- ── ROW 5: ALLOCATION + STRATEGY ── -->
+  <div class="grid grid-cols-1 lg:grid-cols-3 gap-5 mb-5">
+    <!-- Allocation -->
+    <div class="liquid-glass rounded-2xl p-5 animate-entrance" style="animation-delay:0.24s">
+      <div class="flex items-center gap-2 mb-3">
+        <span class="w-2 h-2 rounded-full bg-primary-container"></span>
+        <h3 class="font-display font-semibold text-xs text-on-surface">仓位分配</h3>
       </div>
-      <ul class="advice-list">
-        <li><span class="bullet danger">!</span> 纯题材炒作，无业绩支撑</li>
-        <li><span class="bullet danger">!</span> 产能过剩行业，盈利持续承压</li>
-        <li><span class="bullet danger">!</span> 高位抱团老赛道，资金撤离</li>
-        <li><span class="bullet warning">!</span> 过度追涨航天，情绪驱动</li>
-        <li><span class="bullet warning">!</span> 单一板块重仓，分化剧烈</li>
-      </ul>
-    </div>
-
-    <div class="glass" style="padding:var(--sp-4);">
-      <div class="card-header">
-        <span class="dot"></span><h3>当前操作建议</h3>
-        <span class="tag good">攻守兼备</span>
+      <div class="space-y-1.5 mb-3 text-[11px]">
+        <div class="flex items-center gap-2"><span class="w-2.5 h-2.5 rounded-sm bg-primary"></span><span class="text-on-surface">进攻</span><span class="ml-auto font-mono font-semibold">55%</span></div>
+        <div class="flex items-center gap-2"><span class="w-2.5 h-2.5 rounded-sm bg-secondary"></span><span class="text-on-surface">防守</span><span class="ml-auto font-mono font-semibold">30%</span></div>
+        <div class="flex items-center gap-2"><span class="w-2.5 h-2.5 rounded-sm bg-down"></span><span class="text-on-surface">对冲</span><span class="ml-auto font-mono font-semibold">10%</span></div>
+        <div class="flex items-center gap-2"><span class="w-2.5 h-2.5 rounded-sm bg-on-surface/20"></span><span class="text-on-surface">现金</span><span class="ml-auto font-mono font-semibold">5%</span></div>
       </div>
-      <ul class="suggestion-list">
-        <li><span class="icon">&#9670;</span> 仓位 5-7 成，保留现金等回调加仓</li>
-        <li><span class="icon">&#9670;</span> 定投优先于一次性重仓，周定投首选</li>
-        <li><span class="icon">&#9670;</span> AI/半导体(进攻) + 红利低波(防守)</li>
-        <li><span class="icon">&#9670;</span> 设好回撤阈值，严格止盈纪律</li>
-      </ul>
+      <div class="p-2.5 bg-surface-container-low rounded-xl text-[10px] font-mono text-on-surface-variant/70">
+        跨境：<strong class="text-primary">A股60% · 港股13% · 美股13% · 商品5% · 海外债5% · 现金4%</strong>
+      </div>
+    </div>
+
+    <!-- Strategy Tabs (compact) -->
+    <div class="liquid-glass rounded-2xl p-5 lg:col-span-2 animate-entrance" style="animation-delay:0.26s">
+      <div class="flex items-center gap-2 mb-3">
+        <span class="w-2 h-2 rounded-full bg-secondary"></span>
+        <h3 class="font-display font-semibold text-xs text-on-surface">止盈策略指南</h3>
+      </div>
+      <div class="flex gap-1.5 mb-3" id="strategyTabs">
+        <button class="glacial-btn px-3 py-1.5 rounded-lg font-mono text-[10px] font-semibold text-on-primary bg-primary border-primary" onclick="switchTab(0)"><span class="mouse-glow"></span><span class="relative z-10">回撤止盈</span></button>
+        <button class="glacial-btn px-3 py-1.5 rounded-lg font-mono text-[10px] font-semibold text-on-surface bg-on-surface/5 border border-on-surface/10" onclick="switchTab(1)"><span class="mouse-glow"></span><span class="relative z-10">目标收益</span></button>
+        <button class="glacial-btn px-3 py-1.5 rounded-lg font-mono text-[10px] font-semibold text-on-surface bg-on-surface/5 border border-on-surface/10" onclick="switchTab(2)"><span class="mouse-glow"></span><span class="relative z-10">量化筛选</span></button>
+      </div>
+      <div id="strategy-panel-0" class="text-[11px] space-y-1.5">
+        <p class="font-bold">📉 回撤止盈法 · 高波动赛道 <span class="font-normal text-on-surface-variant/60">AI/半导体/CPO/恒生科技</span></p>
+        <p class="text-on-surface-variant/80">不猜顶，让趋势告诉你何时走。回撤5-8%卖1/3，10-15%再卖1/3，破20日线清仓。CPO等弹性品种容忍度15%。2025年CPO回撤18%后创新高 — 过早止盈踏空主升浪。</p>
+      </div>
+      <div id="strategy-panel-1" class="text-[11px] space-y-1.5 hidden">
+        <p class="font-bold">🎯 目标收益法 · 宽基+红利 <span class="font-normal text-on-surface-variant/60">沪深300/标普500/红利</span></p>
+        <p class="text-on-surface-variant/80">长期年化8-13%是合理预期，超涨必回归。年化8%卖1/3，12%再卖1/3，超15%清仓。红利类目标6-10%。</p>
+      </div>
+      <div id="strategy-panel-2" class="text-[11px] space-y-1.5 hidden">
+        <p class="font-bold">🔬 量化筛选法 · 持续优化</p>
+        <p class="text-on-surface-variant/80">每月复盘：基金是否在同类前30%？连续2月掉出→调仓。经理变更→重评。规模&lt;5000万→清盘风险。有更低费率+更好业绩标的→切换。当初建仓理由不再成立=卖点。</p>
+      </div>
     </div>
   </div>
 
-  <!-- ===== CONCLUSION ===== -->
-  <div class="section-head">
-    <span class="accent-dot"></span><h2>总结 · 行动计划</h2>
-    <div class="line"></div><span class="accent-dot"></span>
+  <!-- Footer -->
+  <div class="text-center text-[9px] font-mono text-on-surface-variant/30 mt-8">
+    数据来源：天天基金 · 东方财富 · 新浪财经 · TradingKey ｜ 2026.05.26 ｜ doko-research
   </div>
+</main>
 
-  <div class="conc-grid reveal-stagger" style="margin-bottom:var(--sp-3);">
-    <div class="conc-item conc-danger reveal">
-      <h4 style="color:hsl(0 60% 40%)">不宜做</h4>
-      <p>一次性重仓追涨<br>碰纯题材/过剩/抱团<br>估值99%分位all-in<br>FOMO情绪追高</p>
-    </div>
-    <div class="conc-item conc-warning reveal">
-      <h4 style="color:hsl(38 50% 35%)">谨慎做</h4>
-      <p>仓位控制在5-7成<br>周定投方式入场<br>关注波斯湾局势<br>关注美联储政策</p>
-    </div>
-    <div class="conc-item conc-success reveal">
-      <h4 style="color:hsl(142 45% 32%)">应该做</h4>
-      <p>设好止盈线(回撤5-15%)<br>AI/半导体/储能核心<br>红利低波防守底仓<br>每月复盘持仓排名</p>
-    </div>
-    <div class="conc-item conc-info reveal">
-      <h4 style="color:hsl(200 55% 35%)">等待信号</h4>
-      <p>指数回调10-15%<br>PE回落至60%分位下<br>波斯湾局势明朗<br>这些信号出现可加仓</p>
-    </div>
-  </div>
-
-  <div class="disclaimer">
-    以上内容基于公开市场数据整理，仅供参考，不构成投资建议。投资有风险，入市需谨慎。<br>
-    数据来源：东方财富 · 雪球 · 证券时报 · 天天基金 · 新浪财经 ｜ 生成日期 2026.05.26
-  </div>
-
-</div>
-
+<!-- ═══════════ INTERACTIVITY ═══════════ -->
 <script>
-  // ============================================================
-  // Theme Card Carousel
-  // ============================================================
-  const carousel = document.getElementById('themeCarousel');
-
-  function scrollCarousel(dir) {
-    const card = carousel.querySelector('.carousel-card');
-    if (!card) return;
-    const gap = parseInt(getComputedStyle(carousel).gap) || 18;
-    const cardWidth = card.offsetWidth + gap;
-    carousel.scrollBy({ left: dir * cardWidth, behavior: 'smooth' });
-  }
-
-  // Update fade mask visibility based on scroll position
-  function updateFadeMasks() {
-    const fadeL = carousel.parentElement.querySelector('.carousel-fade-l');
-    const fadeR = carousel.parentElement.querySelector('.carousel-fade-r');
-    const btnPrev = carousel.parentElement.querySelector('.carousel-btn.prev');
-    const btnNext = carousel.parentElement.querySelector('.carousel-btn.next');
-
-    const atStart = carousel.scrollLeft <= 4;
-    const atEnd = carousel.scrollLeft + carousel.clientWidth >= carousel.scrollWidth - 4;
-
-    if (fadeL) fadeL.style.opacity = atStart ? '0' : '1';
-    if (fadeR) fadeR.style.opacity = atEnd ? '0' : '1';
-    if (btnPrev) btnPrev.style.opacity = atStart ? '0' : '1';
-    if (btnNext) btnNext.style.opacity = atEnd ? '0' : '1';
-  }
-
-  carousel.addEventListener('scroll', updateFadeMasks, { passive: true });
-  // Touch/swipe detection for mobile
-  carousel.addEventListener('touchstart', () => {
-    carousel.style.scrollBehavior = 'auto';
-  });
-  carousel.addEventListener('touchend', () => {
-    carousel.style.scrollBehavior = 'smooth';
-  });
-  window.addEventListener('resize', updateFadeMasks);
-  // Initial check
-  setTimeout(updateFadeMasks, 100);
-
-  // ============================================================
-  // Strategy Card Tab Switcher
-  // ============================================================
-  function switchTab(group, index) {
-    const tabNav = document.getElementById('strategyTabs');
-    const buttons = tabNav.querySelectorAll('.tab-btn');
-    buttons.forEach((btn, i) => {
-      btn.classList.toggle('active', i === index);
+(function(){
+  // ── 1. PARALLAX BLOBS ──
+  var blobs = document.querySelectorAll('.js-parallax-blob');
+  window.addEventListener('mousemove', function(e) {
+    var cx = window.innerWidth / 2, cy = window.innerHeight / 2;
+    var mx = e.clientX - cx, my = e.clientY - cy;
+    blobs.forEach(function(b) {
+      var s = parseFloat(b.getAttribute('data-speed')) || 0.05;
+      b.style.transform = 'translate(' + (-mx * s) + 'px, ' + (-my * s) + 'px)';
     });
-
-    for (let i = 0; i < buttons.length; i++) {
-      const panel = document.getElementById('strategy-panel-' + i);
-      if (panel) panel.classList.toggle('active', i === index);
-    }
-  }
-
-  // Keyboard support for carousel
-  carousel.setAttribute('tabindex', '0');
-  carousel.addEventListener('keydown', (e) => {
-    if (e.key === 'ArrowLeft') { e.preventDefault(); scrollCarousel(-1); }
-    if (e.key === 'ArrowRight') { e.preventDefault(); scrollCarousel(1); }
   });
-</script>
 
+  // ── 2. 3D CARD TILT + SWAY ──
+  var cards = document.querySelectorAll('.liquid-glass');
+  cards.forEach(function(card) {
+    card.addEventListener('mouseenter', function() {
+      card.style.transition = 'box-shadow 0.6s ease, transform 0.12s ease-out';
+      card.style.animationPlayState = 'paused';
+    });
+    card.addEventListener('mousemove', function(e) {
+      var rect = card.getBoundingClientRect();
+      var x = e.clientX - rect.left, y = e.clientY - rect.top;
+      card.style.setProperty('--mouse-x', x + 'px');
+      card.style.setProperty('--mouse-y', y + 'px');
+      var rx = (y - rect.height / 2) / 35, ry = (rect.width / 2 - x) / 35;
+      card.style.transform = 'perspective(1200px) rotateX(' + rx + 'deg) rotateY(' + ry + 'deg) scale3d(1.03,1.03,1.03)';
+    });
+    card.addEventListener('mouseleave', function() {
+      card.style.transition = 'transform 0.8s cubic-bezier(0.23,1,0.32,1), box-shadow 0.6s ease';
+      card.style.transform = 'perspective(1200px) rotateX(0deg) rotateY(0deg) scale3d(1,1,1)';
+      card.style.animationPlayState = 'running';
+    });
+  });
+
+  // ── 3. GLACIAL BUTTON GLOW ──
+  var btns = document.querySelectorAll('.glacial-btn');
+  btns.forEach(function(b) {
+    b.addEventListener('mousemove', function(e) {
+      var r = b.getBoundingClientRect();
+      b.style.setProperty('--mouse-x', ((e.clientX - r.left) / r.width * 100) + '%');
+      b.style.setProperty('--mouse-y', ((e.clientY - r.top) / r.height * 100) + '%');
+    });
+  });
+})();
+
+function switchTab(i) {
+  var btns = document.querySelectorAll('#strategyTabs button');
+  btns.forEach(function(b, j) {
+    b.className = j === i
+      ? 'glacial-btn px-3 py-1.5 rounded-lg font-mono text-[10px] font-semibold text-on-primary bg-primary border-primary'
+      : 'glacial-btn px-3 py-1.5 rounded-lg font-mono text-[10px] font-semibold text-on-surface bg-on-surface/5 border border-on-surface/10';
+  });
+  for (var k = 0; k < 3; k++) {
+    var p = document.getElementById('strategy-panel-' + k);
+    if (p) p.classList.toggle('hidden', k !== i);
+  }
+}
+</script>
 </body>
 </html>

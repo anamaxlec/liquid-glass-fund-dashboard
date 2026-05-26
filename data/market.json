@@ -1,0 +1,54 @@
+{
+  "updated": "2026-05-26T14:30:00+08:00",
+  "indices": {
+    "sh_comp":      {"name": "上证指数", "short": "上证", "price": 4200, "change_pct": 0.35, "pe_ttm": 14.5, "pb": 1.48, "pe_percentile": 62, "level": "warm"},
+    "csi300":       {"name": "沪深300", "short": "沪深300", "price": 4580, "change_pct": 0.28, "pe_ttm": 13.8, "pb": 1.55, "pe_percentile": 85, "level": "hot"},
+    "csi500":       {"name": "中证500", "short": "中证500", "price": 6350, "change_pct": -0.12, "pe_ttm": 25.3, "pb": 1.92, "pe_percentile": 72, "level": "warm"},
+    "gem":          {"name": "创业板指", "short": "创业板指", "price": 2480, "change_pct": 0.52, "pe_ttm": 38.5, "pb": 4.85, "pe_percentile": 70.93, "level": "warm"},
+    "star50":       {"name": "科创50", "short": "科创50", "price": 1120, "change_pct": 0.85, "pe_ttm": 55.2, "pb": 5.12, "pe_percentile": 95, "level": "hot"},
+    "csi_all":      {"name": "中证全指", "short": "中证全指", "price": 5850, "change_pct": 0.32, "pe_ttm": 22.5, "pb": 1.85, "pe_percentile": 99.91, "level": "hot"},
+    "hsi":          {"name": "恒生指数", "short": "恒指", "price": 22100, "change_pct": -0.45, "pe_ttm": 11.8, "pb": 1.12, "pe_percentile": 92.75, "level": "hot"},
+    "hstech":       {"name": "恒生科技", "short": "恒科", "price": 4980, "change_pct": 0.15, "pe_ttm": 28.5, "pb": 3.25, "pe_percentile": 65, "level": "warm"},
+    "sp500":        {"name": "标普500", "short": "标普500", "price": 5920, "change_pct": 0.42, "pe_ttm": 24.8, "pb": 4.85, "pe_percentile": 88, "level": "hot"},
+    "nasdaq":       {"name": "纳斯达克100", "short": "纳指100", "price": 21300, "change_pct": 0.68, "pe_ttm": 32.5, "pb": 7.25, "pe_percentile": 82, "level": "warm"}
+  },
+  "macro": {
+    "sh_index": 4200,
+    "margin_balance": 2.7,
+    "avg_volume": 2.63,
+    "erp": 2.43,
+    "cpi": 1.0,
+    "ppi": 0.5,
+    "pmi": 50.5,
+    "new_accounts": 460
+  },
+  "us_macro": {
+    "sp500_pe": 24.8,
+    "sp500_pe_percentile": 88,
+    "nasdaq_pe": 32.5,
+    "nasdaq_pe_percentile": 82,
+    "us_cpi": 3.2,
+    "us_core_cpi": 3.0,
+    "us_pmi_ism": 52.1,
+    "fed_rate": "4.25-4.50",
+    "fed_next": "按兵不动",
+    "us_unemployment": 4.1,
+    "us_gdp_q1": 2.8,
+    "us_10y_yield": 4.35,
+    "vix": 18.5,
+    "dxy": 104.5
+  },
+  "signals": [
+    {"label": "A股估值分位", "value": "99.91% 极高", "level": "bad"},
+    {"label": "标普500 PE分位", "value": "88% 偏高", "level": "bad"},
+    {"label": "融资融券余额", "value": "2.7万亿 高位", "level": "bad"},
+    {"label": "新开户数 (3月)", "value": "460万 +82%", "level": "bad"},
+    {"label": "股债性价比 (ERP)", "value": "2.43% 中性", "level": "warn"},
+    {"label": "美联储利率", "value": "4.25-4.50% 暂停", "level": "warn"},
+    {"label": "VIX 恐慌指数", "value": "18.5 偏低", "level": "warn"},
+    {"label": "中国CPI温和", "value": "+1.0% 利好", "level": "good"},
+    {"label": "美国ISM PMI", "value": "52.1 扩张", "level": "good"},
+    {"label": "中国PMI扩张", "value": "50.5 荣枯线上", "level": "good"}
+  ],
+  "verdict": "全球市场整体偏热。A股中证全指PE处于99.91%历史极高分位，标普500 PE分位88%。中美PMI均在扩张区间，基本面稳健但估值已不便宜。不建议一次性重仓，可考虑定投+回调加仓策略，等待指数回调10-15%或PE回落至60%分位以下再加仓。"
+}
