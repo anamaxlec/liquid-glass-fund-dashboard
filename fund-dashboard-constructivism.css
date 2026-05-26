@@ -1,0 +1,1951 @@
+/* ============================================================
+   场外基金投资决策看板 — 构成主义(Constructivism)设计系统
+   Off-market Fund Investment Decision Dashboard
+   Style: Soviet Constructivism / Russian Avant-Garde
+   ============================================================ */
+
+/* =============================================================
+   PART 1: CSS 自定义属性 / Design Tokens
+   ============================================================= */
+:root {
+  /* --- 核心色彩 --- */
+  --c-red:         #CC0000;
+  --c-red-bright:  #E60000;
+  --c-red-dark:    #8B0000;
+  --c-red-blood:   #660000;
+  --c-black:       #0D0D0D;
+  --c-black-soft:  #1A1A1A;
+  --c-white:       #F0EDE8;   /* 微暖白，模拟纸张 */
+  --c-white-pure:  #FFFFFF;
+  --c-yellow:      #FFD700;
+  --c-yellow-deep: #E6B800;
+  --c-gold:        #C9A84C;
+  --c-gray-light:  #B0B0B0;
+  --c-gray-mid:    #6B6B6B;
+  --c-gray-dark:   #2A2A2A;
+
+  /* --- 语义色 --- */
+  --c-up:          #FF4444;   /* 涨：红色（A股传统） */
+  --c-down:        #33CC66;   /* 跌：绿色（A股传统） */
+  --c-warn:        #FFD700;
+  --c-danger:      #CC0000;
+  --c-info:        #B0B0B0;
+
+  /* --- 字体 --- */
+  --ff-display:    "Helvetica Neue", "Arial Black", "PingFang SC", "Microsoft YaHei", sans-serif;
+  --ff-body:       "Helvetica Neue", "Arial", "PingFang SC", "Microsoft YaHei", sans-serif;
+  --ff-mono:       "SF Mono", "Fira Code", "Consolas", monospace;
+
+  /* --- 字号 --- */
+  --fs-hero:       clamp(2.4rem, 5vw, 4.2rem);
+  --fs-h1:         clamp(1.8rem, 3.5vw, 2.6rem);
+  --fs-h2:         clamp(1.3rem, 2.5vw, 1.8rem);
+  --fs-h3:         clamp(1.1rem, 2vw, 1.4rem);
+  --fs-body:       0.95rem;
+  --fs-sm:         0.82rem;
+  --fs-xs:         0.72rem;
+  --fs-mono:       0.85rem;
+
+  /* --- 间距 --- */
+  --sp-xxs:  4px;
+  --sp-xs:   8px;
+  --sp-sm:   12px;
+  --sp-md:   20px;
+  --sp-lg:   32px;
+  --sp-xl:   48px;
+  --sp-xxl:  64px;
+
+  /* --- 边框 --- */
+  --border-thin:  1px;
+  --border-med:   3px;
+  --border-thick: 6px;
+  --border-heavy: 10px;
+
+  /* --- 斜切角度 --- */
+  --skew-angle:   -6deg;
+  --skew-sm:      -3deg;
+
+  /* --- 几何装饰 --- */
+  --diagonal-angle: 12deg;
+  --triangle-size:  24px;
+  --circle-size:    60px;
+
+  /* --- 阴影 --- */
+  --shadow-hard:   6px 6px 0 var(--c-black);
+  --shadow-red:    6px 6px 0 var(--c-red-dark);
+  --shadow-card:   8px 8px 0 var(--c-black);
+
+  /* --- Clip Path 预设 --- */
+  --clip-hex:     polygon(5% 0%, 95% 0%, 100% 50%, 95% 100%, 5% 100%, 0% 50%);
+  --clip-arrow:   polygon(0% 0%, 85% 0%, 100% 50%, 85% 100%, 0% 100%);
+  --clip-notch:   polygon(0% 0%, 100% 0%, 100% 70%, 92% 100%, 0% 100%);
+  --clip-diag:    polygon(0% 8%, 100% 0%, 100% 92%, 0% 100%);
+  --clip-pennant: polygon(0% 0%, 90% 0%, 100% 50%, 90% 100%, 0% 100%);
+  --clip-banner:  polygon(3% 0%, 100% 0%, 97% 100%, 0% 100%);
+}
+
+/* =============================================================
+   PART 2: Reset & Base
+   ============================================================= */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  font-size: 16px;
+  -webkit-font-smoothing: antialiased;
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: var(--ff-body);
+  font-size: var(--fs-body);
+  color: var(--c-white);
+  background: var(--c-black);
+  background-image:
+    /* 工业网格纹理 */
+    repeating-linear-gradient(
+      0deg,
+      transparent,
+      transparent 2px,
+      rgba(255,255,255,0.015) 2px,
+      rgba(255,255,255,0.015) 4px
+    ),
+    repeating-linear-gradient(
+      90deg,
+      transparent,
+      transparent 2px,
+      rgba(255,255,255,0.015) 2px,
+      rgba(255,255,255,0.015) 4px
+    );
+  line-height: 1.6;
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+/* =============================================================
+   PART 3: 全局布局 — 不对称 CSS Grid
+   ============================================================= */
+.dashboard {
+  display: grid;
+  grid-template-columns:
+    [full-start] 1fr
+    [wide-start]  minmax(0, 1400px)
+    [wide-end]    1fr
+    [full-end];
+  gap: var(--sp-md);
+  padding: var(--sp-md);
+}
+
+/* 全宽子元素 */
+.dashboard > .full-bleed {
+  grid-column: full-start / full-end;
+}
+
+/* 标准内容区 */
+.dashboard > *:not(.full-bleed) {
+  grid-column: wide-start / wide-end;
+}
+
+/* --- 主内容区不对称网格 --- */
+.main-grid {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1.5fr;  /* 不对称三列 */
+  grid-template-rows: auto;
+  gap: var(--sp-md);
+}
+
+/* 响应式：中屏两列 */
+@media (max-width: 1200px) {
+  .main-grid {
+    grid-template-columns: 1.5fr 1fr;
+  }
+}
+
+/* 响应式：小屏单列 */
+@media (max-width: 768px) {
+  .main-grid {
+    grid-template-columns: 1fr;
+  }
+  .dashboard {
+    padding: var(--sp-xs);
+  }
+  :root {
+    --shadow-hard: 4px 4px 0 var(--c-black);
+    --shadow-red:  4px 4px 0 var(--c-red-dark);
+    --shadow-card: 5px 5px 0 var(--c-black);
+  }
+}
+
+/* --- 子网格：两列不对称 --- */
+.grid-asym-2 {
+  display: grid;
+  grid-template-columns: 1.6fr 1fr;
+  gap: var(--sp-md);
+}
+
+/* --- 子网格：三列等高 --- */
+.grid-3 {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--sp-md);
+}
+
+/* --- 子网格：四列 --- */
+.grid-4 {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: var(--sp-md);
+}
+
+/* --- 子网格：2x3 --- */
+.grid-2x3 {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  grid-template-rows: repeat(2, auto);
+  gap: var(--sp-md);
+}
+
+@media (max-width: 768px) {
+  .grid-asym-2,
+  .grid-3,
+  .grid-4,
+  .grid-2x3 {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* =============================================================
+   PART 4: 几何边框 & 斜切卡片 — 核心UI组件
+   ============================================================= */
+
+/* 4.1 粗边框面板 */
+.panel {
+  position: relative;
+  background: var(--c-black-soft);
+  border: var(--border-thick) solid var(--c-red);
+  padding: var(--sp-lg);
+  /* 微斜切 */
+  transform: skewY(var(--skew-sm));
+  transition: transform 0.2s ease;
+}
+.panel > * {
+  /* 子元素反向斜切，保持文字可读 */
+  transform: skewY(calc(-1 * var(--skew-sm)));
+}
+.panel:hover {
+  transform: skewY(var(--skew-sm)) translateY(-2px);
+}
+
+/* 4.2 硬阴影卡片 */
+.card {
+  position: relative;
+  background: var(--c-black-soft);
+  border: var(--border-med) solid var(--c-white);
+  padding: var(--sp-md);
+  box-shadow: var(--shadow-card);
+  transition: box-shadow 0.2s, transform 0.2s;
+}
+.card:hover {
+  box-shadow: 10px 10px 0 var(--c-black);
+  transform: translate(-2px, -2px);
+}
+
+/* 4.3 红色强调卡片 */
+.card-red {
+  composes: card;
+  border-color: var(--c-red);
+  box-shadow: var(--shadow-red);
+}
+.card-red::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 4px;
+  background: var(--c-red);
+  transform: skewX(-20deg);
+  transform-origin: left;
+}
+
+/* 4.4 斜切头部（Banner风格） */
+.card-skew {
+  position: relative;
+  background: var(--c-black-soft);
+  border: var(--border-med) solid var(--c-red);
+  padding: var(--sp-lg);
+  clip-path: var(--clip-banner);
+  box-shadow: var(--shadow-red);
+}
+
+/* 4.5 带装饰三角的卡片 */
+.card-triangle {
+  position: relative;
+  background: var(--c-black-soft);
+  border: var(--border-med) solid var(--c-yellow);
+  padding: var(--sp-md);
+  clip-path: polygon(
+    0% var(--triangle-size),
+    var(--triangle-size) 0%,
+    100% 0%,
+    100% calc(100% - var(--triangle-size)),
+    calc(100% - var(--triangle-size)) 100%,
+    0% 100%
+  );
+}
+
+/* 4.6 有缺口的工业面板 */
+.panel-notch {
+  position: relative;
+  background: var(--c-black-soft);
+  border: var(--border-med) solid var(--c-red);
+  padding: var(--sp-lg);
+  clip-path: var(--clip-notch);
+}
+
+/* 4.7 箭头形卡片 */
+.card-arrow {
+  position: relative;
+  background: var(--c-black-soft);
+  border: var(--border-med) solid var(--c-red);
+  padding: var(--sp-md) var(--sp-lg) var(--sp-md) var(--sp-md);
+  clip-path: var(--clip-arrow);
+}
+
+/* =============================================================
+   PART 5: 装饰元素系统
+   ============================================================= */
+
+/* 5.1 大对角线分割线 */
+.diagonal-divider {
+  position: relative;
+  height: 60px;
+  overflow: hidden;
+  margin: var(--sp-lg) 0;
+}
+.diagonal-divider::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -5%;
+  width: 110%;
+  height: 100%;
+  background: repeating-linear-gradient(
+    45deg,
+    var(--c-red),
+    var(--c-red) 4px,
+    var(--c-black) 4px,
+    var(--c-black) 8px
+  );
+  transform: skewY(var(--diagonal-angle));
+}
+
+/* 5.2 红色/黑色条纹背景带 */
+.stripe-band {
+  position: relative;
+  padding: var(--sp-md) var(--sp-lg);
+  background: var(--c-red);
+  color: var(--c-white);
+  clip-path: var(--clip-diag);
+}
+.stripe-band::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(
+    135deg,
+    transparent,
+    transparent 3px,
+    rgba(0,0,0,0.15) 3px,
+    rgba(0,0,0,0.15) 6px
+  );
+  pointer-events: none;
+}
+
+/* 5.3 角标装饰（左上/右下） */
+.corner-tag {
+  position: absolute;
+  top: -1px;
+  left: -1px;
+  width: 50px;
+  height: 50px;
+  background: var(--c-red);
+  clip-path: polygon(0 0, 100% 0, 0 100%);
+  z-index: 2;
+}
+.corner-tag::after {
+  content: "";
+  position: absolute;
+  bottom: -1px;
+  right: -1px;
+  width: 30px;
+  height: 30px;
+  background: var(--c-yellow);
+  clip-path: polygon(0 0, 100% 0, 0 100%);
+}
+
+/* 右下角标 */
+.corner-tag-br {
+  position: absolute;
+  bottom: -1px;
+  right: -1px;
+  width: 50px;
+  height: 50px;
+  background: var(--c-red);
+  clip-path: polygon(100% 100%, 0 100%, 100% 0);
+  z-index: 2;
+}
+
+/* 5.4 圆形装饰 */
+.circle-deco {
+  position: absolute;
+  width: var(--circle-size);
+  height: var(--circle-size);
+  border: var(--border-heavy) solid var(--c-red);
+  border-radius: 50%;
+  opacity: 0.3;
+  pointer-events: none;
+}
+
+/* 5.5 同心圆标靶装饰 */
+.target-deco {
+  position: absolute;
+  width: 80px;
+  height: 80px;
+  border: var(--border-thin) solid var(--c-gray-mid);
+  border-radius: 50%;
+  opacity: 0.4;
+  pointer-events: none;
+}
+.target-deco::before {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 50%;
+  height: 50%;
+  transform: translate(-50%, -50%);
+  border: var(--border-thin) solid var(--c-yellow);
+  border-radius: 50%;
+}
+.target-deco::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 20%;
+  height: 20%;
+  transform: translate(-50%, -50%);
+  background: var(--c-red);
+  border-radius: 50%;
+}
+
+/* 5.6 工业铆钉装饰 */
+.rivet {
+  position: absolute;
+  width: 10px;
+  height: 10px;
+  background: var(--c-gray-light);
+  border-radius: 50%;
+  box-shadow: 0 1px 2px rgba(0,0,0,0.5);
+  z-index: 3;
+}
+.rivet::after {
+  content: "";
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: 4px;
+  height: 4px;
+  background: var(--c-white);
+  border-radius: 50%;
+}
+
+/* 面板四角铆钉 */
+.riveted {
+  position: relative;
+}
+.riveted .rivet-tl { top: 6px;  left: 6px; }
+.riveted .rivet-tr { top: 6px;  right: 6px; }
+.riveted .rivet-bl { bottom: 6px; left: 6px; }
+.riveted .rivet-br { bottom: 6px; right: 6px; }
+
+/* 5.7 大X型装饰 */
+.x-deco {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 40px;
+  height: 40px;
+  transform: translate(-50%, -50%) rotate(45deg);
+  opacity: 0.15;
+  pointer-events: none;
+}
+.x-deco::before,
+.x-deco::after {
+  content: "";
+  position: absolute;
+  background: var(--c-red);
+}
+.x-deco::before {
+  top: 0;
+  left: 50%;
+  width: 4px;
+  height: 100%;
+  transform: translateX(-50%);
+}
+.x-deco::after {
+  top: 50%;
+  left: 0;
+  width: 100%;
+  height: 4px;
+  transform: translateY(-50%);
+}
+
+/* 5.8 双向箭头装饰 */
+.arrow-deco {
+  position: relative;
+  display: inline-block;
+  width: 60px;
+  height: 4px;
+  background: var(--c-red);
+}
+.arrow-deco::before,
+.arrow-deco::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  width: 0;
+  height: 0;
+  border-top: 8px solid transparent;
+  border-bottom: 8px solid transparent;
+}
+.arrow-deco::before {
+  left: -2px;
+  transform: translateY(-50%);
+  border-left: 12px solid var(--c-red);
+}
+.arrow-deco::after {
+  right: -2px;
+  transform: translateY(-50%);
+  border-right: 12px solid var(--c-red);
+}
+
+/* 5.9 竖条装饰线 */
+.vert-bar {
+  width: 6px;
+  background: var(--c-red);
+  flex-shrink: 0;
+}
+
+/* =============================================================
+   PART 6: 标题 & 排版
+   ============================================================= */
+
+.hero-title {
+  font-family: var(--ff-display);
+  font-size: var(--fs-hero);
+  font-weight: 900;
+  text-transform: uppercase;
+  letter-spacing: -0.02em;
+  line-height: 1.05;
+  color: var(--c-white);
+  /* 文字下方红色粗线 */
+  border-bottom: var(--border-heavy) solid var(--c-red);
+  display: inline-block;
+  padding-bottom: var(--sp-xs);
+}
+
+/* 红色大字 */
+.title-red {
+  font-family: var(--ff-display);
+  font-size: var(--fs-h1);
+  font-weight: 900;
+  color: var(--c-red);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+/* 带对角线的标题 */
+.title-diagonal {
+  position: relative;
+  font-family: var(--ff-display);
+  font-size: var(--fs-h2);
+  font-weight: 800;
+  color: var(--c-white);
+  text-transform: uppercase;
+  padding-left: var(--sp-md);
+  margin-bottom: var(--sp-md);
+}
+.title-diagonal::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: var(--border-thick);
+  height: 120%;
+  background: var(--c-red);
+  transform: skewX(-15deg);
+}
+
+/* 黄色强调标题（用于警告/高亮） */
+.title-accent {
+  font-family: var(--ff-display);
+  font-size: var(--fs-h2);
+  font-weight: 800;
+  color: var(--c-yellow);
+  text-transform: uppercase;
+}
+
+/* 数字显示 */
+.stat-number {
+  font-family: var(--ff-display);
+  font-size: clamp(2rem, 4vw, 3rem);
+  font-weight: 900;
+  color: var(--c-red);
+  line-height: 1;
+}
+
+.stat-label {
+  font-family: var(--ff-body);
+  font-size: var(--fs-xs);
+  text-transform: uppercase;
+  letter-spacing: 0.15em;
+  color: var(--c-gray-light);
+  margin-top: var(--sp-xxs);
+}
+
+/* monospace 数据 */
+.data-mono {
+  font-family: var(--ff-mono);
+  font-size: var(--fs-mono);
+  color: var(--c-yellow);
+}
+
+/* =============================================================
+   PART 7: Header 区域
+   ============================================================= */
+.header {
+  position: relative;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  padding: var(--sp-xl) var(--sp-lg);
+  border-bottom: var(--border-thick) solid var(--c-red);
+  overflow: hidden;
+  background:
+    /* 顶部红色粗条 */
+    linear-gradient(180deg, var(--c-red) 8px, transparent 8px);
+}
+
+/* 标题区域左侧大三角 */
+.header::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 0;
+  height: 0;
+  border-left: 120px solid var(--c-red);
+  border-bottom: 120px solid transparent;
+  opacity: 0.7;
+  z-index: 0;
+}
+
+/* 右侧圆形装饰 */
+.header::after {
+  content: "";
+  position: absolute;
+  top: -40px;
+  right: -20px;
+  width: 200px;
+  height: 200px;
+  border: var(--border-heavy) solid var(--c-yellow);
+  border-radius: 50%;
+  opacity: 0.12;
+  z-index: 0;
+}
+
+.header-title-group {
+  position: relative;
+  z-index: 1;
+}
+
+.header-subtitle {
+  font-family: var(--ff-mono);
+  font-size: var(--fs-sm);
+  color: var(--c-gray-light);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  margin-top: var(--sp-xs);
+}
+
+.header-date {
+  position: relative;
+  z-index: 1;
+  font-family: var(--ff-mono);
+  font-size: var(--fs-sm);
+  color: var(--c-yellow);
+  padding: var(--sp-xs) var(--sp-md);
+  border: 2px solid var(--c-yellow);
+  clip-path: polygon(0% 10%, 95% 0%, 100% 90%, 5% 100%);
+}
+
+/* =============================================================
+   PART 8: 警告横幅
+   ============================================================= */
+.alert-banner {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: var(--sp-md);
+  padding: var(--sp-md) var(--sp-lg);
+  background: var(--c-red);
+  color: var(--c-white);
+  clip-path: var(--clip-diag);
+  font-family: var(--ff-display);
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  overflow: hidden;
+}
+
+/* 背景条纹 */
+.alert-banner::before {
+  content: "";
+  position: absolute;
+  inset: -50%;
+  background: repeating-linear-gradient(
+    -30deg,
+    transparent,
+    transparent 10px,
+    rgba(0,0,0,0.1) 10px,
+    rgba(0,0,0,0.1) 20px
+  );
+  pointer-events: none;
+}
+
+.alert-icon {
+  font-size: 1.6rem;
+  flex-shrink: 0;
+}
+
+.alert-text {
+  flex: 1;
+  font-size: var(--fs-body);
+  font-weight: 700;
+  z-index: 1;
+}
+
+/* =============================================================
+   PART 9: 指数估值进度条（6条）
+   ============================================================= */
+.valuation-bar-group {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-sm);
+}
+
+.valuation-row {
+  display: grid;
+  grid-template-columns: 120px 1fr 80px;
+  align-items: center;
+  gap: var(--sp-md);
+}
+
+.valuation-label {
+  font-family: var(--ff-display);
+  font-size: var(--fs-sm);
+  font-weight: 700;
+  color: var(--c-white);
+  text-transform: uppercase;
+  text-align: right;
+}
+
+.valuation-track {
+  position: relative;
+  height: 20px;
+  background: var(--c-gray-dark);
+  border: 1px solid var(--c-gray-mid);
+  clip-path: polygon(0% 0%, 100% 0%, 98% 100%, 2% 100%);
+  overflow: hidden;
+}
+
+.valuation-fill {
+  position: absolute;
+  top: 0;
+  left: 0;
+  height: 100%;
+  background: linear-gradient(
+    90deg,
+    var(--c-red-blood),
+    var(--c-red),
+    var(--c-red-bright)
+  );
+  /* 填充内部的斜纹纹理 */
+  background-image:
+    linear-gradient(
+      45deg,
+      transparent 25%,
+      rgba(255,255,255,0.08) 25%,
+      rgba(255,255,255,0.08) 50%,
+      transparent 50%,
+      transparent 75%,
+      rgba(255,255,255,0.08) 75%
+    );
+  background-size: 16px 16px;
+  transition: width 1.2s cubic-bezier(0.22, 0.61, 0.36, 1);
+}
+
+/* 估值阶段颜色变体 */
+.valuation-fill.undervalue {
+  background: linear-gradient(90deg, #006600, var(--c-down), #00AA00);
+  background-image: linear-gradient(45deg, transparent 25%, rgba(255,255,255,0.1) 25%, rgba(255,255,255,0.1) 50%, transparent 50%, transparent 75%, rgba(255,255,255,0.1) 75%);
+  background-size: 16px 16px;
+}
+.valuation-fill.overvalue {
+  background: linear-gradient(90deg, var(--c-red-dark), var(--c-danger), #FF4444);
+  background-image: linear-gradient(45deg, transparent 25%, rgba(255,255,255,0.08) 25%, rgba(255,255,255,0.08) 50%, transparent 50%, transparent 75%, rgba(255,255,255,0.08) 75%);
+  background-size: 16px 16px;
+}
+
+/* 进度条上的刻度标记 */
+.valuation-ticks {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  justify-content: space-between;
+  padding: 0;
+  pointer-events: none;
+}
+.valuation-ticks::before,
+.valuation-ticks::after {
+  position: absolute;
+  top: 0;
+  width: 2px;
+  height: 100%;
+  background: var(--c-black);
+  opacity: 0.5;
+}
+/* 通过JS或自定义属性设置刻度位置 */
+
+.valuation-value {
+  font-family: var(--ff-mono);
+  font-size: var(--fs-sm);
+  color: var(--c-yellow);
+  font-weight: 700;
+  text-align: left;
+}
+
+/* =============================================================
+   PART 10: 信号灯面板（8个指标）
+   ============================================================= */
+.signal-panel {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: var(--sp-sm);
+  position: relative;
+  background: var(--c-black-soft);
+  border: var(--border-thick) solid var(--c-red);
+  padding: var(--sp-md);
+}
+
+/* 面板顶部铆钉线 */
+.signal-panel::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: var(--border-thick);
+  background: repeating-linear-gradient(
+    90deg,
+    var(--c-red) 0px,
+    var(--c-red) 8px,
+    var(--c-black) 8px,
+    var(--c-black) 12px
+  );
+}
+
+.signal-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--sp-xs);
+  padding: var(--sp-sm);
+  border: 1px solid var(--c-gray-dark);
+  text-align: center;
+}
+
+/* 信号灯圆形 */
+.signal-light {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  border: 2px solid var(--c-gray-mid);
+  position: relative;
+  transition: all 0.3s;
+}
+.signal-light.green  { background: var(--c-down); box-shadow: 0 0 12px var(--c-down); }
+.signal-light.yellow { background: var(--c-yellow); box-shadow: 0 0 12px var(--c-yellow); }
+.signal-light.red    { background: var(--c-danger); box-shadow: 0 0 12px var(--c-danger); animation: blink-warn 1.5s ease-in-out infinite; }
+.signal-light.gray   { background: var(--c-gray-mid); }
+
+.signal-name {
+  font-family: var(--ff-display);
+  font-size: var(--fs-xs);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--c-gray-light);
+}
+
+.signal-value {
+  font-family: var(--ff-mono);
+  font-size: var(--fs-sm);
+  font-weight: 700;
+  color: var(--c-yellow);
+}
+
+@media (max-width: 768px) {
+  .signal-panel {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+/* =============================================================
+   PART 11: 四大主线板块卡片
+   ============================================================= */
+.sector-cards {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: var(--sp-md);
+}
+
+.sector-card {
+  position: relative;
+  background: var(--c-black-soft);
+  border: var(--border-med) solid var(--c-white);
+  padding: var(--sp-lg) var(--sp-md);
+  box-shadow: 8px 8px 0 var(--c-red-dark);
+  transition: all 0.3s ease;
+  overflow: hidden;
+  /* 每张卡有不同的clip-path，产生不对称感 */
+}
+.sector-card:nth-child(1) { clip-path: polygon(0% 0%, 100% 4%, 100% 100%, 0% 96%); }
+.sector-card:nth-child(2) { clip-path: polygon(0% 4%, 100% 0%, 100% 96%, 0% 100%); }
+.sector-card:nth-child(3) { clip-path: polygon(0% 0%, 96% 0%, 100% 100%, 4% 100%); }
+.sector-card:nth-child(4) { clip-path: polygon(4% 0%, 100% 0%, 96% 100%, 0% 100%); }
+
+.sector-card:hover {
+  transform: translate(-3px, -3px);
+  box-shadow: 12px 12px 0 var(--c-red);
+  border-color: var(--c-yellow);
+}
+
+/* 卡片右上角数字编号 */
+.sector-card .sector-no {
+  position: absolute;
+  top: 0;
+  right: 0;
+  font-family: var(--ff-display);
+  font-size: 3rem;
+  font-weight: 900;
+  color: var(--c-red);
+  opacity: 0.15;
+  line-height: 1;
+  pointer-events: none;
+}
+
+.sector-card .sector-icon {
+  font-size: 2rem;
+  margin-bottom: var(--sp-sm);
+}
+
+.sector-card .sector-title {
+  font-family: var(--ff-display);
+  font-size: var(--fs-h3);
+  font-weight: 800;
+  color: var(--c-white);
+  text-transform: uppercase;
+  margin-bottom: var(--sp-xs);
+}
+
+.sector-card .sector-subtitle {
+  font-family: var(--ff-mono);
+  font-size: var(--fs-xs);
+  color: var(--c-yellow);
+  margin-bottom: var(--sp-sm);
+}
+
+.sector-card .sector-indicators {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sp-xs);
+}
+
+.sector-tag {
+  display: inline-block;
+  padding: 2px 8px;
+  font-family: var(--ff-mono);
+  font-size: var(--fs-xs);
+  color: var(--c-white);
+  background: var(--c-red);
+  clip-path: polygon(0% 0%, 90% 0%, 100% 50%, 90% 100%, 0% 100%);
+  padding-right: 14px;
+}
+
+@media (max-width: 1200px) {
+  .sector-cards { grid-template-columns: repeat(2, 1fr); }
+}
+@media (max-width: 768px) {
+  .sector-cards { grid-template-columns: 1fr; }
+}
+
+/* =============================================================
+   PART 12: 行业涨跌幅热力图
+   ============================================================= */
+.heatmap-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(90px, 1fr));
+  gap: 2px;
+  padding: 2px;
+  background: var(--c-gray-dark);
+  border: var(--border-med) solid var(--c-gray-mid);
+}
+
+.heatmap-cell {
+  position: relative;
+  aspect-ratio: 1 / 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--ff-mono);
+  font-size: var(--fs-xs);
+  transition: transform 0.2s;
+  cursor: default;
+  /* 颜色由行内style动态设置 */
+  clip-path: polygon(5% 0%, 100% 0%, 95% 100%, 0% 100%);
+}
+
+.heatmap-cell:hover {
+  transform: scale(1.08);
+  z-index: 5;
+  box-shadow: 4px 4px 0 var(--c-black);
+}
+
+.heatmap-cell .cell-name {
+  font-size: var(--fs-xs);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+}
+.heatmap-cell .cell-change {
+  font-size: var(--fs-sm);
+  font-weight: 900;
+}
+
+/* 热力图图例 */
+.heatmap-legend {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-xs);
+  margin-top: var(--sp-xs);
+  font-size: var(--fs-xs);
+  color: var(--c-gray-light);
+}
+.heatmap-legend-bar {
+  width: 160px;
+  height: 10px;
+  background: linear-gradient(
+    to right,
+    #006600,
+    #33CC66,
+    #B0B0B0,
+    #FF6666,
+    #CC0000
+  );
+  clip-path: polygon(2% 0%, 100% 0%, 98% 100%, 0% 100%);
+}
+
+/* =============================================================
+   PART 13: 宏观数据表
+   ============================================================= */
+.macro-table-wrap {
+  position: relative;
+  border: var(--border-thick) solid var(--c-red);
+  background: var(--c-black-soft);
+  overflow: hidden;
+}
+
+.macro-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-family: var(--ff-mono);
+  font-size: var(--fs-sm);
+}
+
+.macro-table thead {
+  background: var(--c-red);
+}
+
+.macro-table th {
+  padding: var(--sp-sm) var(--sp-md);
+  font-family: var(--ff-display);
+  font-size: var(--fs-xs);
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--c-white);
+  text-align: left;
+  border-bottom: 3px solid var(--c-black);
+}
+
+/* 表头斜线装饰 */
+.macro-table th:first-child {
+  position: relative;
+}
+.macro-table th:first-child::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 120%;
+  height: 3px;
+  background: var(--c-yellow);
+  transform: skewX(-30deg);
+  transform-origin: left;
+}
+
+.macro-table td {
+  padding: var(--sp-sm) var(--sp-md);
+  border-bottom: 1px solid var(--c-gray-dark);
+  color: var(--c-white);
+}
+
+.macro-table tbody tr:nth-child(even) {
+  background: rgba(255,255,255,0.02);
+}
+
+.macro-table tbody tr:hover {
+  background: rgba(204,0,0,0.1);
+}
+
+/* 数值列右对齐 */
+.macro-table td:not(:first-child) {
+  text-align: right;
+}
+
+/* 方向箭头 */
+.macro-up   { color: var(--c-up);   }
+.macro-down { color: var(--c-down); }
+
+/* =============================================================
+   PART 14: 止盈策略（3列）
+   ============================================================= */
+.stop-profit-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--sp-md);
+}
+
+.stop-profit-card {
+  position: relative;
+  background: var(--c-black-soft);
+  border: var(--border-med) solid var(--c-yellow);
+  padding: var(--sp-lg);
+  text-align: center;
+  overflow: hidden;
+}
+
+/* 每列不同clip-path + skew */
+.stop-profit-card:nth-child(1) {
+  clip-path: polygon(0% 4%, 100% 0%, 100% 100%, 0% 96%);
+  transform: skewY(-1deg);
+}
+.stop-profit-card:nth-child(2) {
+  clip-path: polygon(0% 0%, 100% 4%, 100% 96%, 0% 100%);
+  transform: skewY(0deg);
+}
+.stop-profit-card:nth-child(3) {
+  clip-path: polygon(0% 0%, 96% 4%, 100% 96%, 4% 100%);
+  transform: skewY(1deg);
+}
+
+/* 目标收益率大数字 */
+.stop-profit-rate {
+  font-family: var(--ff-display);
+  font-size: clamp(2.5rem, 5vw, 4rem);
+  font-weight: 900;
+  color: var(--c-red);
+  line-height: 1;
+  position: relative;
+  z-index: 1;
+}
+
+/* 背景大圆圈 */
+.stop-profit-card::before {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 120px;
+  height: 120px;
+  transform: translate(-50%, -50%);
+  border: var(--border-thick) solid var(--c-gray-dark);
+  border-radius: 50%;
+  opacity: 0.25;
+}
+
+.stop-profit-label {
+  font-family: var(--ff-display);
+  font-size: var(--fs-h3);
+  font-weight: 800;
+  color: var(--c-white);
+  text-transform: uppercase;
+  margin: var(--sp-sm) 0;
+  position: relative;
+  z-index: 1;
+}
+
+.stop-profit-desc {
+  font-size: var(--fs-sm);
+  color: var(--c-gray-light);
+  position: relative;
+  z-index: 1;
+}
+
+@media (max-width: 768px) {
+  .stop-profit-grid { grid-template-columns: 1fr; }
+}
+
+/* =============================================================
+   PART 15: 避坑 + 投资建议
+   ============================================================= */
+.advice-section {
+  display: grid;
+  grid-template-columns: 1fr 1.8fr;
+  gap: var(--sp-md);
+}
+
+/* 避坑 — 红色警告风格 */
+.avoid-card {
+  position: relative;
+  background: var(--c-black-soft);
+  border-left: var(--border-heavy) solid var(--c-red);
+  padding: var(--sp-lg);
+  /* 背景斜纹 */
+  background-image:
+    linear-gradient(
+      135deg,
+      transparent 48%,
+      rgba(204,0,0,0.05) 48%,
+      rgba(204,0,0,0.05) 52%,
+      transparent 52%
+    );
+  background-size: 20px 20px;
+}
+
+.avoid-list {
+  list-style: none;
+  padding: 0;
+}
+
+.avoid-list li {
+  position: relative;
+  padding: var(--sp-sm) 0 var(--sp-sm) 36px;
+  border-bottom: 1px solid var(--c-gray-dark);
+  font-size: var(--fs-sm);
+  color: var(--c-white);
+}
+
+.avoid-list li::before {
+  content: "!";
+  position: absolute;
+  left: 4px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 22px;
+  height: 22px;
+  background: var(--c-red);
+  color: var(--c-white);
+  font-family: var(--ff-display);
+  font-weight: 900;
+  font-size: var(--fs-sm);
+  text-align: center;
+  line-height: 22px;
+  clip-path: polygon(50% 0%, 100% 50%, 50% 100%, 0% 50%);
+}
+
+/* 建议 — 黄色强调风格 */
+.suggestion-card {
+  position: relative;
+  background: var(--c-black-soft);
+  border: var(--border-med) solid var(--c-yellow);
+  padding: var(--sp-lg);
+  box-shadow: 6px 6px 0 var(--c-yellow-deep);
+}
+
+.suggestion-list {
+  list-style: none;
+  padding: 0;
+}
+
+.suggestion-list li {
+  position: relative;
+  padding: var(--sp-sm) 0 var(--sp-sm) 28px;
+  border-bottom: 1px solid var(--c-gray-dark);
+  font-size: var(--fs-sm);
+  color: var(--c-white);
+}
+
+.suggestion-list li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 12px;
+  height: 12px;
+  background: var(--c-yellow);
+  clip-path: polygon(50% 0%, 0% 100%, 100% 100%);
+}
+
+@media (max-width: 768px) {
+  .advice-section { grid-template-columns: 1fr; }
+}
+
+/* =============================================================
+   PART 16: 总结 + 免责声明
+   ============================================================= */
+.summary-banner {
+  position: relative;
+  padding: var(--sp-lg);
+  background: var(--c-black-soft);
+  border-top: var(--border-thick) solid var(--c-red);
+  border-bottom: var(--border-thick) solid var(--c-red);
+  clip-path: polygon(0% 5%, 100% 0%, 100% 95%, 0% 100%);
+}
+
+.summary-banner::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-image:
+    radial-gradient(circle at 10% 50%, var(--c-red) 2px, transparent 2px),
+    radial-gradient(circle at 90% 50%, var(--c-red) 2px, transparent 2px);
+  opacity: 0.3;
+}
+
+.summary-text {
+  font-family: var(--ff-display);
+  font-size: var(--fs-h3);
+  font-weight: 800;
+  color: var(--c-white);
+  line-height: 1.5;
+  position: relative;
+  z-index: 1;
+}
+
+.disclaimer {
+  padding: var(--sp-md);
+  font-size: var(--fs-xs);
+  color: var(--c-gray-mid);
+  text-align: center;
+  border-top: 1px solid var(--c-gray-dark);
+  margin-top: var(--sp-lg);
+}
+
+/* =============================================================
+   PART 17: 新增 — 基金配置建议板块
+   ============================================================= */
+.fund-allocation-section {
+  position: relative;
+  background: var(--c-black-soft);
+  border: var(--border-thick) solid var(--c-red);
+  padding: var(--sp-lg);
+  overflow: hidden;
+}
+
+/* 背景装饰几何线 */
+.fund-allocation-section::before {
+  content: "";
+  position: absolute;
+  top: -50%;
+  left: -10%;
+  width: 200%;
+  height: 200%;
+  background:
+    repeating-linear-gradient(
+      30deg,
+      transparent,
+      transparent 40px,
+      rgba(204,0,0,0.03) 40px,
+      rgba(204,0,0,0.03) 41px
+    );
+  pointer-events: none;
+}
+
+.fund-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-family: var(--ff-body);
+  font-size: var(--fs-sm);
+  position: relative;
+  z-index: 1;
+}
+
+.fund-table thead th {
+  padding: var(--sp-sm) var(--sp-md);
+  background: var(--c-red);
+  font-family: var(--ff-display);
+  font-size: var(--fs-xs);
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--c-white);
+  text-align: left;
+  border-bottom: 3px solid var(--c-black);
+}
+
+.fund-table tbody td {
+  padding: var(--sp-sm) var(--sp-md);
+  border-bottom: 1px solid var(--c-gray-dark);
+  color: var(--c-white);
+  vertical-align: middle;
+}
+
+.fund-table .sector-group {
+  font-family: var(--ff-display);
+  font-weight: 800;
+  color: var(--c-yellow);
+  text-transform: uppercase;
+  background: rgba(255,215,0,0.05);
+}
+
+.fund-table .fund-code {
+  font-family: var(--ff-mono);
+  font-size: var(--fs-sm);
+  color: var(--c-yellow);
+  font-weight: 700;
+}
+
+.fund-table .fund-name {
+  font-weight: 600;
+}
+
+.fund-table .fund-type-tag {
+  display: inline-block;
+  padding: 2px 8px;
+  font-size: var(--fs-xs);
+  font-family: var(--ff-mono);
+  color: var(--c-white);
+  background: var(--c-red-dark);
+  clip-path: polygon(0% 0%, 85% 0%, 100% 50%, 85% 100%, 0% 100%);
+  padding-right: 12px;
+}
+
+/* 推荐星级 */
+.fund-stars {
+  color: var(--c-yellow);
+  font-size: var(--fs-sm);
+  letter-spacing: 2px;
+}
+
+/* =============================================================
+   PART 18: 新增 — 纯CSS仓位饼图/柱状图
+   ============================================================= */
+
+/* 18.1 纯CSS饼图（Conic Gradient） */
+.pie-chart {
+  --p1: 40%;
+  --p2: 25%;
+  --p3: 20%;
+  --p4: 15%;
+  width: 220px;
+  height: 220px;
+  border-radius: 50%;
+  background: conic-gradient(
+    var(--c-red)        0%     var(--p1),
+    var(--c-yellow)     var(--p1) calc(var(--p1) + var(--p2)),
+    var(--c-white)      calc(var(--p1) + var(--p2)) calc(var(--p1) + var(--p2) + var(--p3)),
+    var(--c-gray-mid)   calc(var(--p1) + var(--p2) + var(--p3)) 100%
+  );
+  position: relative;
+  border: var(--border-thick) solid var(--c-black);
+  box-shadow: var(--shadow-hard);
+}
+
+/* 饼图中心镂空（甜甜圈风格） */
+.donut-chart {
+  --p1: 35%;
+  --p2: 28%;
+  --p3: 22%;
+  --p4: 10%;
+  --p5: 5%;
+  width: 240px;
+  height: 240px;
+  border-radius: 50%;
+  position: relative;
+  background: conic-gradient(
+    var(--c-red)        0%     var(--p1),
+    var(--c-yellow)     var(--p1) calc(var(--p1) + var(--p2)),
+    var(--c-white)      calc(var(--p1) + var(--p2)) calc(var(--p1) + var(--p2) + var(--p3)),
+    var(--c-gold)       calc(var(--p1) + var(--p2) + var(--p3)) calc(var(--p1) + var(--p2) + var(--p3) + var(--p4)),
+    var(--c-gray-mid)   calc(var(--p1) + var(--p2) + var(--p3) + var(--p4)) 100%
+  );
+  border: var(--border-thick) solid var(--c-black);
+  box-shadow: var(--shadow-hard);
+}
+.donut-chart::after {
+  content: attr(data-label);
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 55%;
+  height: 55%;
+  background: var(--c-black-soft);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--ff-display);
+  font-weight: 900;
+  font-size: var(--fs-sm);
+  color: var(--c-white);
+  text-align: center;
+  border: 3px solid var(--c-gray-dark);
+}
+
+/* 图例 */
+.pie-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sp-sm);
+  margin-top: var(--sp-md);
+  font-size: var(--fs-xs);
+}
+.pie-legend-item {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-family: var(--ff-mono);
+  color: var(--c-gray-light);
+}
+.pie-legend-dot {
+  width: 14px;
+  height: 14px;
+  clip-path: polygon(50% 0%, 0% 100%, 100% 100%);
+  flex-shrink: 0;
+}
+
+/* 18.2 纯CSS水平柱状图 */
+.bar-chart {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-sm);
+}
+
+.bar-row {
+  display: grid;
+  grid-template-columns: 90px 1fr 50px;
+  align-items: center;
+  gap: var(--sp-sm);
+}
+
+.bar-label {
+  font-family: var(--ff-display);
+  font-size: var(--fs-xs);
+  font-weight: 700;
+  color: var(--c-white);
+  text-transform: uppercase;
+  text-align: right;
+}
+
+.bar-track {
+  height: 28px;
+  background: var(--c-gray-dark);
+  border: 1px solid var(--c-gray-mid);
+  position: relative;
+  clip-path: polygon(0% 4px, 100% 0%, 100% calc(100% - 4px), 0% 100%);
+}
+
+.bar-fill {
+  height: 100%;
+  font-family: var(--ff-mono);
+  font-size: var(--fs-xs);
+  color: var(--c-white);
+  display: flex;
+  align-items: center;
+  padding-left: 6px;
+  font-weight: 700;
+  transition: width 1s cubic-bezier(0.22, 0.61, 0.36, 1);
+  /* 内部点阵纹理 */
+  background-image: radial-gradient(circle, rgba(255,255,255,0.1) 1px, transparent 1px);
+  background-size: 6px 6px;
+}
+
+.bar-fill.red     { background-color: var(--c-red); }
+.bar-fill.yellow  { background-color: var(--c-yellow); color: var(--c-black); }
+.bar-fill.white   { background-color: var(--c-gray-light); color: var(--c-black); }
+.bar-fill.gold    { background-color: var(--c-gold); }
+.bar-fill.dark    { background-color: var(--c-gray-mid); }
+
+.bar-value {
+  font-family: var(--ff-mono);
+  font-size: var(--fs-sm);
+  color: var(--c-yellow);
+  font-weight: 700;
+}
+
+/* 18.3 垂直柱状图组 */
+.vbar-group {
+  display: flex;
+  align-items: flex-end;
+  gap: var(--sp-md);
+  height: 200px;
+  padding: 0 var(--sp-md);
+  border-bottom: 3px solid var(--c-gray-mid);
+  position: relative;
+}
+
+.vbar-col {
+  flex: 1;
+  display: flex;
+  flex-direction: column-reverse;
+  align-items: center;
+  gap: var(--sp-xs);
+}
+
+.vbar {
+  width: 100%;
+  max-width: 60px;
+  background: var(--c-red);
+  position: relative;
+  clip-path: polygon(10% 0%, 90% 0%, 100% 100%, 0% 100%);
+  transition: height 0.8s cubic-bezier(0.22, 0.61, 0.36, 1);
+}
+
+.vbar:nth-child(even) { background: var(--c-yellow); }
+
+.vbar-value {
+  font-family: var(--ff-mono);
+  font-size: var(--fs-xs);
+  color: var(--c-yellow);
+  font-weight: 700;
+}
+
+.vbar-label-bottom {
+  font-family: var(--ff-display);
+  font-size: var(--fs-xs);
+  color: var(--c-gray-light);
+  text-transform: uppercase;
+  text-align: center;
+  margin-top: var(--sp-xs);
+}
+
+/* =============================================================
+   PART 19: 新增 — 定投计划建议
+   ============================================================= */
+.dca-plan {
+  position: relative;
+  background: var(--c-black-soft);
+  border: var(--border-med) solid var(--c-yellow);
+  padding: var(--sp-lg);
+  box-shadow: var(--shadow-red);
+}
+
+/* 定投时间线 */
+.dca-timeline {
+  position: relative;
+  padding-left: 40px;
+}
+
+.dca-timeline::before {
+  content: "";
+  position: absolute;
+  left: 16px;
+  top: 0;
+  bottom: 0;
+  width: 4px;
+  background: repeating-linear-gradient(
+    180deg,
+    var(--c-red) 0px,
+    var(--c-red) 8px,
+    transparent 8px,
+    transparent 12px
+  );
+}
+
+.dca-step {
+  position: relative;
+  padding-bottom: var(--sp-lg);
+}
+
+/* 时间线节点 */
+.dca-step::before {
+  content: attr(data-step);
+  position: absolute;
+  left: -28px;
+  top: 0;
+  width: 24px;
+  height: 24px;
+  background: var(--c-red);
+  color: var(--c-white);
+  font-family: var(--ff-display);
+  font-size: var(--fs-xs);
+  font-weight: 900;
+  text-align: center;
+  line-height: 24px;
+  border: 2px solid var(--c-black);
+  z-index: 1;
+}
+
+/* 已完成步骤 */
+.dca-step.done::before {
+  background: var(--c-down);
+}
+
+.dca-step .step-title {
+  font-family: var(--ff-display);
+  font-size: var(--fs-body);
+  font-weight: 800;
+  color: var(--c-white);
+  text-transform: uppercase;
+  margin-bottom: var(--sp-xs);
+}
+
+.dca-step .step-detail {
+  font-size: var(--fs-sm);
+  color: var(--c-gray-light);
+}
+
+.dca-step .step-funds {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sp-xs);
+  margin-top: var(--sp-xs);
+}
+
+.dca-fund-tag {
+  padding: 3px 10px;
+  font-family: var(--ff-mono);
+  font-size: var(--fs-xs);
+  color: var(--c-black);
+  background: var(--c-yellow);
+  font-weight: 700;
+  clip-path: polygon(0% 0%, 92% 0%, 100% 50%, 92% 100%, 0% 100%);
+  padding-right: 14px;
+}
+
+/* =============================================================
+   PART 20: 动画效果
+   ============================================================= */
+
+/* 20.1 警告灯闪烁 */
+@keyframes blink-warn {
+  0%, 100% { opacity: 1; }
+  50%      { opacity: 0.3; }
+}
+
+/* 20.2 进度条加载 */
+@keyframes bar-load {
+  from { width: 0%; }
+}
+
+/* 20.3 卡片入场 — 从左下方滑入并旋转 */
+@keyframes slide-in-skew {
+  from {
+    opacity: 0;
+    transform: translateX(-30px) translateY(20px) skewY(-4deg);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0) translateY(0) skewY(var(--skew-sm));
+  }
+}
+
+/* 20.4 从上方坠落 */
+@keyframes drop-in {
+  from {
+    opacity: 0;
+    transform: translateY(-40px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* 20.5 对角线扫码效果 */
+@keyframes scan-diagonal {
+  0%   { left: -100%; top: -100%; }
+  100% { left: 200%;  top: 200%;  }
+}
+
+/* 20.6 脉冲缩放 */
+@keyframes pulse-scale {
+  0%, 100% { transform: scale(1); }
+  50%      { transform: scale(1.04); }
+}
+
+/* 20.7 打字机效果（用于数据更新） */
+@keyframes typewriter {
+  from { width: 0; }
+  to   { width: 100%; }
+}
+
+/* 20.8 发光呼吸 */
+@keyframes glow-pulse {
+  0%, 100% { box-shadow: 0 0 4px  var(--c-red); }
+  50%      { box-shadow: 0 0 16px var(--c-red-bright); }
+}
+
+/* 20.9 条纹流动 */
+@keyframes stripe-flow {
+  0%   { background-position: 0 0; }
+  100% { background-position: 40px 0; }
+}
+
+/* 20.10 圆形扩散 */
+@keyframes circle-expand {
+  from {
+    transform: translate(-50%, -50%) scale(0);
+    opacity: 0.6;
+  }
+  to {
+    transform: translate(-50%, -50%) scale(4);
+    opacity: 0;
+  }
+}
+
+/* =============================================================
+   PART 21: 动画类应用
+   ============================================================= */
+
+/* 入场动画分配（通过animation-delay交错） */
+.animate-in {
+  animation: slide-in-skew 0.6s cubic-bezier(0.22, 0.61, 0.36, 1) both;
+}
+.animate-in:nth-child(1) { animation-delay: 0.05s; }
+.animate-in:nth-child(2) { animation-delay: 0.1s;  }
+.animate-in:nth-child(3) { animation-delay: 0.15s; }
+.animate-in:nth-child(4) { animation-delay: 0.2s;  }
+.animate-in:nth-child(5) { animation-delay: 0.25s; }
+.animate-in:nth-child(6) { animation-delay: 0.3s;  }
+.animate-in:nth-child(7) { animation-delay: 0.35s; }
+.animate-in:nth-child(8) { animation-delay: 0.4s;  }
+
+.animate-drop {
+  animation: drop-in 0.4s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+}
+
+/* 扫光线条（用于卡片hover） */
+.scan-line {
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 60%;
+  height: 100%;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255,255,255,0.06),
+    transparent
+  );
+  transform: skewX(-20deg);
+  pointer-events: none;
+}
+.card:hover .scan-line,
+.sector-card:hover .scan-line {
+  animation: scan-diagonal 0.8s ease-in-out;
+}
+
+/* 活跃数据脉冲 */
+.pulse-active {
+  animation: glow-pulse 2s ease-in-out infinite;
+}
+
+/* 条纹流动背景（用于loading/更新状态） */
+.stripe-animated {
+  background-size: 40px 40px;
+  animation: stripe-flow 1s linear infinite;
+}
+
+/* =============================================================
+   PART 22: 响应式微调与暗色模式
+   ============================================================= */
+
+/* 移动端字号和间距缩减 */
+@media (max-width: 480px) {
+  .header { padding: var(--sp-md) var(--sp-sm); }
+  .panel, .card, .card-skew, .card-arrow { padding: var(--sp-sm); }
+  .sector-cards { gap: var(--sp-sm); }
+  .pie-chart  { width: 160px; height: 160px; }
+  .donut-chart { width: 180px; height: 180px; }
+  .vbar-group { height: 140px; }
+  .macro-table { font-size: var(--fs-xs); }
+  .header::before { border-left-width: 60px; border-bottom-width: 60px; }
+  .header::after  { width: 100px; height: 100px; top: -20px; right: -10px; }
+}
+
+/* 打印样式 — 还原黑白 */
+@media print {
+  body {
+    background: white;
+    color: black;
+  }
+  .panel, .card, .card-red, .card-skew, .card-arrow,
+  .signal-panel, .fund-allocation-section, .dca-plan,
+  .stop-profit-card, .avoid-card, .suggestion-card,
+  .sector-card, .summary-banner {
+    background: white;
+    border-color: black;
+    box-shadow: none;
+    clip-path: none;
+    transform: none;
+  }
+  :root {
+    --c-red: #000;
+    --c-yellow: #000;
+    --c-white: #000;
+    --c-gray-light: #666;
+  }
+}
+
+/* =============================================================
+   PART 23: 工具类
+   ============================================================= */
+.text-red     { color: var(--c-red); }
+.text-yellow  { color: var(--c-yellow); }
+.text-mono    { font-family: var(--ff-mono); }
+.text-upper   { text-transform: uppercase; letter-spacing: 0.05em; }
+.text-display { font-family: var(--ff-display); }
+.font-heavy   { font-weight: 900; }
+.font-bold    { font-weight: 700; }
+
+.mt-sm { margin-top: var(--sp-sm); }
+.mt-md { margin-top: var(--sp-md); }
+.mt-lg { margin-top: var(--sp-lg); }
+.mb-sm { margin-bottom: var(--sp-sm); }
+.mb-md { margin-bottom: var(--sp-md); }
+.mb-lg { margin-bottom: var(--sp-lg); }
+
+.flex-between { display: flex; justify-content: space-between; align-items: center; }
+.flex-center  { display: flex; justify-content: center; align-items: center; }
+
+.relative { position: relative; }
+.overflow-hidden { overflow: hidden; }
+
+/* =============================================================
+   END OF CONSTRUCTIVISM DESIGN SYSTEM
+   ============================================================= */
