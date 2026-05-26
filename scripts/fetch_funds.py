@@ -8,12 +8,128 @@
 import json
 import re
 import ssl
+import time
 import urllib.request
 import urllib.error
 from datetime import date, datetime, timedelta
 from pathlib import Path
+from zoneinfo import ZoneInfo
 
 DATA_DIR = Path(__file__).resolve().parent.parent / "data"
+FUNDS_JSON = DATA_DIR / "funds.json"
+CN_TZ = ZoneInfo("Asia/Shanghai")
+
+
+def load_existing_funds():
+    if not FUNDS_JSON.exists():
+        return {}
+    try:
+        with open(FUNDS_JSON, "r", encoding="utf-8") as fh:
+            return json.load(fh)
+    except Exception as e:
+        print(f"  [WARN] existing funds.json load failed: {e}")
+        return {}
+
+
+def is_present(value):
+    return value is not None and value != "" and value != "-"
+
+
+def to_float(value):
+    if not is_present(value):
+        return None
+    try:
+        return float(value)
+    except Exception:
+        return None
+
+
+def merge_present(base, updates):
+    merged = dict(base or {})
+    for key, value in updates.items():
+        if is_present(value):
+            merged[key] = value
+    return merged
+
+
+def add_weight(bucket, key, weight):
+    if not key:
+        key = "未分类"
+    bucket[key] = round(bucket.get(key, 0) + weight, 2)
+
+
+def weighted_return(funds, field):
+    weighted = 0
+    covered_weight = 0
+    for fund in funds:
+        weight = to_float(fund.get("weight")) or 0
+        value = to_float(fund.get(field))
+        if weight <= 0 or value is None:
+            continue
+        covered_weight += weight
+        weighted += weight * value
+    if covered_weight <= 0:
+        return None, 0
+    return round(weighted / covered_weight, 2), round(covered_weight, 2)
+
+
+def return_leader(funds, field, reverse=True):
+    ranked = [
+        fund for fund in funds
+        if to_float(fund.get(field)) is not None
+    ]
+    if not ranked:
+        return None
+    fund = sorted(ranked, key=lambda item: to_float(item.get(field)), reverse=reverse)[0]
+    return {
+        "code": fund.get("code"),
+        "name": fund.get("name"),
+        "value": to_float(fund.get(field)),
+    }
+
+
+def build_portfolio(funds, updated_at):
+    role_weights = {}
+    market_weights = {}
+    total_weight = 0
+    for fund in funds:
+        weight = to_float(fund.get("weight")) or 0
+        total_weight += weight
+        add_weight(role_weights, fund.get("role"), weight)
+        market_key = "cash" if fund.get("role") == "现金" else fund.get("market")
+        add_weight(market_weights, market_key, weight)
+
+    portfolio = {
+        "updated": updated_at,
+        "total_weight": round(total_weight, 2),
+        "role_weights": role_weights,
+        "market_weights": market_weights,
+    }
+    for field in ("return_1m", "return_3m", "return_6m", "return_1y"):
+        value, coverage = weighted_return(funds, field)
+        suffix = field.replace("return_", "")
+        portfolio[f"weighted_return_{suffix}"] = value
+        portfolio[f"coverage_weight_{suffix}"] = coverage
+
+    portfolio["best_1m"] = return_leader(funds, "return_1m", reverse=True)
+    portfolio["worst_1m"] = return_leader(funds, "return_1m", reverse=False)
+    return portfolio
+
+
+def now_cn():
+    return datetime.now(CN_TZ)
+
+
+def timestamp_cn():
+    return now_cn().isoformat(timespec="seconds")
+
+
+def load_fund_pool():
+    existing = load_existing_funds()
+    funds = existing.get("funds")
+    if isinstance(funds, list) and funds:
+        return funds, existing
+    return FUND_POOL, existing
 
 # ============================================================
 # 基金池定义
@@ -45,7 +161,7 @@ FUND_POOL = [
 ]
 
 
-def http_get(url, referer=None, timeout=10):
+def http_get(url, referer=None, timeout=10, retries=2):
     """Simple HTTP GET with optional Referer. Returns response body as string."""
     req = urllib.request.Request(url)
     req.add_header("User-Agent",
@@ -55,8 +171,16 @@ def http_get(url, referer=None, timeout=10):
         req.add_header("Referer", referer)
 
     ctx = ssl.create_default_context()
-    with urllib.request.urlopen(req, timeout=timeout, context=ctx) as resp:
-        return resp.read().decode("utf-8", errors="replace")
+    last_error = None
+    for attempt in range(retries + 1):
+        try:
+            with urllib.request.urlopen(req, timeout=timeout, context=ctx) as resp:
+                return resp.read().decode("utf-8", errors="replace")
+        except Exception as e:
+            last_error = e
+            if attempt < retries:
+                time.sleep(0.8 * (attempt + 1))
+    raise last_error
 
 
 def fetch_fund_realtime(code):
@@ -79,6 +203,14 @@ def fetch_fund_realtime(code):
         return {}
 
 
+def format_history_date(value):
+    if not is_present(value):
+        return ""
+    if isinstance(value, (int, float)):
+        return datetime.fromtimestamp(value / 1000, CN_TZ).date().isoformat()
+    return str(value)
+
+
 def fetch_fund_history(code):
     """
     从东方财富获取历史净值数据。
@@ -96,9 +228,9 @@ def fetch_fund_history(code):
         raw = json.loads(m.group(1))
         out = []
         for pt in raw:
-            # pt = {"x": "2026-05-26", "y": 1.2345, "equityReturn": 0.0123}
+            # x may be "YYYY-MM-DD" or a millisecond timestamp, depending on fund type.
             out.append({
-                "date": pt.get("x", ""),
+                "date": format_history_date(pt.get("x", "")),
                 "nav": float(pt.get("y", 0)),
             })
         return out
@@ -127,11 +259,19 @@ def fetch_fund_info(code):
 
     info = {}
     info["name"] = rt.get("name", "")
-    info["nav"] = float(rt.get("dwjz", 0)) or None
+    info["nav"] = to_float(rt.get("dwjz"))
     info["nav_date"] = rt.get("jzrq", "")
-    info["est_nav"] = float(rt.get("gsz", 0)) or None          # 盘中估算净值
-    info["est_change_pct"] = float(rt.get("gszzl", 0)) or 0    # 盘中估算涨跌幅
+    info["est_nav"] = to_float(rt.get("gsz"))                 # 盘中估算净值
+    info["est_change_pct"] = to_float(rt.get("gszzl"))        # 盘中估算涨跌幅
     info["daily_change_pct"] = None
+
+    # 天天基金实时接口偶尔缺数据；历史净值能拿到时用它兜底。
+    if history:
+        latest = history[-1]
+        if not info["nav"] and latest.get("nav"):
+            info["nav"] = latest["nav"]
+        if not info["nav_date"] and latest.get("date"):
+            info["nav_date"] = latest["date"]
 
     # 从历史数据推算日涨跌和区间收益
     if history and info["nav"] and info["nav"] > 0:
@@ -171,53 +311,73 @@ def _try_read_name_from_pz(code):
 
 def main():
     print("=" * 60)
-    print(f"基金数据采集 · {datetime.now().strftime('%Y-%m-%d %H:%M:%S')}")
+    print(f"基金数据采集 · {now_cn().strftime('%Y-%m-%d %H:%M:%S')}")
     print("=" * 60)
 
+    run_started = timestamp_cn()
+    pool, existing = load_fund_pool()
+
     funds = []
-    for i, f in enumerate(FUND_POOL):
+    fetched_nav_count = 0
+    fetched_codes = []
+    preserved_codes = []
+    for i, f in enumerate(pool):
         code = f["code"]
-        print(f"\n[{i + 1}/{len(FUND_POOL)}] {code} {f['name']}")
+        print(f"\n[{i + 1}/{len(pool)}] {code} {f['name']}")
 
         info = fetch_fund_info(code)
+        if info.get("nav"):
+            fetched_nav_count += 1
+            fetched_codes.append(code)
+        else:
+            preserved_codes.append(code)
 
-        fund_entry = {
+        updates = {
             "code": code,
-            "name": info.get("name") or f["name"],
-            "category": f["category"],
-            "market": f["market"],
-            "type": f["type"],
+            "name": f.get("name") or info.get("name"),
             "nav": info.get("nav"),
-            "nav_date": info.get("nav_date") or str(date.today()),
-            "est_nav": info.get("est_nav"),
+            "nav_date": info.get("nav_date"),
             "daily_change_pct": info.get("daily_change_pct"),
-            "est_change_pct": info.get("est_change_pct"),
             "return_1m": info.get("return_1m"),
             "return_3m": info.get("return_3m"),
             "return_6m": info.get("return_6m"),
             "return_1y": info.get("return_1y"),
-            "weight": f["weight"],
-            "strategy": f["strategy"],
-            "role": f["role"],
         }
+        if "est_nav" in f:
+            updates["est_nav"] = info.get("est_nav")
+        if "est_change_pct" in f:
+            updates["est_change_pct"] = info.get("est_change_pct")
+
+        fund_entry = merge_present(f, updates)
         funds.append(fund_entry)
         print(f"  净值: {info.get('nav')} | 日涨跌: {info.get('daily_change_pct')}% | "
               f"1月: {info.get('return_1m')}% | 3月: {info.get('return_3m')}%")
 
-    output = {
-        "updated": datetime.now().strftime("%Y-%m-%dT%H:%M:%S+08:00"),
-        "funds": funds,
+    output = dict(existing)
+    if fetched_nav_count:
+        output["updated"] = run_started
+    output["funds"] = funds
+    output["portfolio"] = build_portfolio(funds, run_started)
+    output["_fetch"] = dict(existing.get("_fetch", {}))
+    output["_fetch"]["funds"] = {
+        "last_run_at": run_started,
+        "source": "fundgz.1234567.com.cn + fund.eastmoney.com",
+        "fetched_count": fetched_nav_count,
+        "preserved_count": len(preserved_codes),
+        "total_count": len(funds),
+        "fetched_codes": fetched_codes,
+        "preserved_codes": preserved_codes,
     }
 
     DATA_DIR.mkdir(parents=True, exist_ok=True)
-    outpath = DATA_DIR / "funds.json"
-    with open(outpath, "w", encoding="utf-8") as fh:
+    with open(FUNDS_JSON, "w", encoding="utf-8") as fh:
         json.dump(output, fh, ensure_ascii=False, indent=2)
+        fh.write("\n")
 
     # Summary
-    success = sum(1 for f_ in funds if f_["nav"])
+    preserved_nav_count = sum(1 for f_ in funds if f_.get("nav")) - fetched_nav_count
     print(f"\n{'=' * 60}")
-    print(f"完成: {success}/{len(funds)} 只基金获取成功 → {outpath}")
+    print(f"完成: 本次抓到 {fetched_nav_count}/{len(funds)} 只基金净值，保留旧净值 {preserved_nav_count} 只 → {FUNDS_JSON}")
     print("=" * 60)
 
 

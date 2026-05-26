@@ -4,6 +4,7 @@
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
 <title>Liquid Capital · 2026Q2 跨市场基金投资看板</title>
+<link rel="icon" href="data:,"/>
 <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Hanken+Grotesk:wght@600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet"/>
 <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
@@ -179,13 +180,13 @@ tailwind.config = {
   </div>
   <div class="flex items-center gap-3">
     <span class="w-1.5 h-1.5 rounded-full bg-error animate-pulse"></span>
-    <span class="font-mono text-[10px] text-on-surface-variant/60">2026.05.26</span>
+    <span id="last-updated" class="font-mono text-[10px] text-on-surface-variant/60">2026.05.26</span>
   </div>
 </nav>
 
 <!-- ═══════════ TICKER ═══════════ -->
 <div class="fixed top-14 left-0 right-0 z-40 h-7 flex items-center overflow-hidden bg-white/40 backdrop-blur-xl border-b border-on-surface/[0.04]">
-  <div class="ticker-track flex gap-12 whitespace-nowrap">
+  <div id="ticker-track" class="ticker-track flex gap-12 whitespace-nowrap">
     <span class="font-mono text-[10px] tracking-wider text-on-surface-variant/60">沪深300 4,580 <span class="text-up">+0.28%</span></span>
     <span class="font-mono text-[10px] tracking-wider text-on-surface-variant/60">上证 4,200 <span class="text-up">+0.35%</span></span>
     <span class="font-mono text-[10px] tracking-wider text-on-surface-variant/60">创业板 2,480 <span class="text-up">+0.52%</span></span>
@@ -218,8 +219,8 @@ tailwind.config = {
           <p class="text-[11px] text-on-surface-variant/60 mt-0.5">近6月累计收益 · 基准：沪深300</p>
         </div>
         <div class="flex items-center gap-4 text-xs">
-          <div class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-primary"></span><span class="text-on-surface-variant">组合</span><span class="font-mono font-bold text-primary">+28.5%</span></div>
-          <div class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-on-surface/20"></span><span class="text-on-surface-variant">基准</span><span class="font-mono text-on-surface-variant">+12.3%</span></div>
+          <div class="flex items-center gap-1.5 whitespace-nowrap"><span class="w-2.5 h-2.5 rounded-full bg-primary"></span><span class="text-on-surface-variant">组合</span><span id="portfolio-return" class="font-mono font-bold text-primary">+28.5%</span></div>
+          <div class="flex items-center gap-1.5 whitespace-nowrap"><span class="w-2.5 h-2.5 rounded-full bg-on-surface/20"></span><span class="text-on-surface-variant">基准</span><span id="benchmark-return" class="font-mono text-on-surface-variant">+12.3%</span></div>
         </div>
       </div>
       <div class="h-48 relative">
@@ -258,7 +259,7 @@ tailwind.config = {
       <span class="text-xl mt-0.5">⚠️</span>
       <div class="space-y-1">
         <h3 class="font-display font-bold text-sm text-error">全球市场处于高估值区间，建议谨慎操作</h3>
-        <p class="text-[11px] text-on-surface/80 leading-relaxed">A股中证全指PE处于近5年 <strong class="text-error">99.91%</strong> 极高分位，美股标普500 PE分位 <strong class="text-error">88%</strong>。当前策略：<strong>定投为主 + 回调10-15%加仓 + 保留5-10%现金</strong>。切勿FOMO追高。</p>
+        <p id="alert-text" class="text-[11px] text-on-surface/80 leading-relaxed">A股中证全指PE处于近5年 <strong class="text-error">99.91%</strong> 极高分位，美股标普500 PE分位 <strong class="text-error">88%</strong>。当前策略：<strong>定投为主 + 回调10-15%加仓 + 保留5-10%现金</strong>。切勿FOMO追高。</p>
       </div>
     </div>
   </div>
@@ -272,7 +273,7 @@ tailwind.config = {
         <h3 class="font-display font-semibold text-sm text-on-surface">指数估值分位 [近5年PE]</h3>
         <span class="tag-badge bg-error/10 text-error ml-auto text-[9px]">整体偏贵</span>
       </div>
-      <div class="space-y-2.5">
+      <div id="valuation-bars" class="space-y-2.5">
         <div><div class="flex justify-between text-[10px] mb-1"><span class="text-on-surface">中证全指</span><span class="font-mono text-error font-semibold">99.9%</span></div><div class="h-1.5 bg-on-surface/[0.06] rounded-full overflow-hidden"><div class="bar-fill bar-fill-hot" style="width:99.91%"></div></div></div>
         <div><div class="flex justify-between text-[10px] mb-1"><span class="text-on-surface">恒生指数</span><span class="font-mono text-error font-semibold">92.8%</span></div><div class="h-1.5 bg-on-surface/[0.06] rounded-full overflow-hidden"><div class="bar-fill bar-fill-hot" style="width:92.75%"></div></div></div>
         <div><div class="flex justify-between text-[10px] mb-1"><span class="text-on-surface">标普500</span><span class="font-mono text-error font-semibold">88.0%</span></div><div class="h-1.5 bg-on-surface/[0.06] rounded-full overflow-hidden"><div class="bar-fill bar-fill-hot" style="width:88%"></div></div></div>
@@ -289,9 +290,9 @@ tailwind.config = {
       <div class="flex items-center gap-2 mb-4">
         <span class="w-2 h-2 rounded-full bg-[#f59e0b]"></span>
         <h3 class="font-display font-semibold text-sm text-on-surface">进场时机信号灯</h3>
-        <span class="tag-badge bg-surface-container-high text-on-surface-variant ml-auto text-[9px]">4红·3黄·3绿</span>
+        <span id="signal-count" class="tag-badge bg-surface-container-high text-on-surface-variant ml-auto text-[9px]">4红·3黄·3绿</span>
       </div>
-      <div class="space-y-1.5">
+      <div id="signals-list" class="space-y-1.5">
         <div class="flex justify-between items-center py-1 border-b border-on-surface/[0.06] text-[10px]"><span class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-error"></span>A股估值分位</span><span class="font-mono font-semibold text-error">99.91% 极高</span></div>
         <div class="flex justify-between items-center py-1 border-b border-on-surface/[0.06] text-[10px]"><span class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-error"></span>标普500 PE分位</span><span class="font-mono font-semibold text-error">88% 偏高</span></div>
         <div class="flex justify-between items-center py-1 border-b border-on-surface/[0.06] text-[10px]"><span class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-error"></span>融资融券余额</span><span class="font-mono font-semibold text-error">2.7万亿 高位</span></div>
@@ -303,7 +304,7 @@ tailwind.config = {
         <div class="flex justify-between items-center py-1 border-b border-on-surface/[0.06] text-[10px]"><span class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-down"></span>美国ISM PMI</span><span class="font-mono font-semibold text-down">52.1 扩张</span></div>
         <div class="flex justify-between items-center py-1 text-[10px]"><span class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-down"></span>中国PMI扩张</span><span class="font-mono font-semibold text-down">50.5 荣枯线上</span></div>
       </div>
-      <div class="mt-3 p-2.5 bg-surface-container-low rounded-xl border border-on-surface/[0.04] text-[10px] text-on-surface-variant leading-relaxed">
+      <div id="market-verdict" class="mt-3 p-2.5 bg-surface-container-low rounded-xl border border-on-surface/[0.04] text-[10px] text-on-surface-variant leading-relaxed">
         <strong class="text-on-surface">研判：</strong>全球偏热但未极端。A股由AI产业革命驱动非全面泡沫；美股经济基本面强劲（GDP+2.8%）。<strong>建议定投+回调加仓，忌FOMO追高。</strong>
       </div>
     </div>
@@ -315,12 +316,12 @@ tailwind.config = {
     <div class="liquid-glass rounded-2xl p-5 animate-entrance float-4" style="animation-delay:0.16s">
       <div class="flex items-center gap-2 mb-4">
         <span class="w-2 h-2 rounded-full bg-primary-container"></span>
-        <h3 class="font-display font-semibold text-sm text-on-surface">4月行业涨跌幅热力图</h3>
+        <h3 class="font-display font-semibold text-sm text-on-surface">近1月行业涨跌幅热力图</h3>
         <span class="tag-badge bg-primary/10 text-primary ml-auto text-[9px]">分化剧烈</span>
       </div>
       <div class="mb-2.5">
         <div class="text-[9px] font-mono text-on-surface-variant/60 mb-1.5 uppercase tracking-wider">科技成长 (涨幅 10%+)</div>
-        <div class="flex flex-wrap gap-1">
+        <div id="sector-hot" class="flex flex-wrap gap-1">
           <span class="tag-badge bg-error/10 text-error">消费电子 +28.85%</span>
           <span class="tag-badge bg-error/10 text-error">芯片产业 +28.42%</span>
           <span class="tag-badge bg-error/10 text-error">科创AI +25.90%</span>
@@ -333,7 +334,7 @@ tailwind.config = {
       </div>
       <div class="mb-2.5">
         <div class="text-[9px] font-mono text-on-surface-variant/60 mb-1.5 uppercase tracking-wider">中等涨幅</div>
-        <div class="flex flex-wrap gap-1">
+        <div id="sector-warm" class="flex flex-wrap gap-1">
           <span class="tag-badge bg-[#f59e0b]/10 text-[#f59e0b]">云计算 +9.91%</span>
           <span class="tag-badge bg-[#f59e0b]/10 text-[#f59e0b]">细分化工 +9.95%</span>
           <span class="tag-badge bg-[#f59e0b]/10 text-[#f59e0b]">卫星产业 +8.61%</span>
@@ -342,7 +343,7 @@ tailwind.config = {
       </div>
       <div>
         <div class="text-[9px] font-mono text-on-surface-variant/60 mb-1.5 uppercase tracking-wider">滞涨 / 下跌</div>
-        <div class="flex flex-wrap gap-1">
+        <div id="sector-cool" class="flex flex-wrap gap-1">
           <span class="tag-badge bg-down/10 text-down">房地产 +5.99%</span>
           <span class="tag-badge bg-down/10 text-down">恒生科技 +3.86%</span>
           <span class="tag-badge bg-down/10 text-down">保险 +1.72%</span>
@@ -363,7 +364,7 @@ tailwind.config = {
       <div class="grid grid-cols-2 gap-3">
         <div>
           <div class="text-[9px] font-mono font-semibold text-on-surface-variant/60 uppercase tracking-wider mb-1.5 border-b border-on-surface/[0.06] pb-1">🇨🇳 中国</div>
-          <table class="w-full text-[10px]">
+          <table id="macro-cn-table" class="w-full text-[10px]">
             <tr class="border-b border-on-surface/[0.04]"><td class="py-0.5 pr-2 text-on-surface-variant/70 whitespace-nowrap">上证指数</td><td class="py-0.5 font-mono font-semibold">4200 点</td></tr>
             <tr class="border-b border-on-surface/[0.04]"><td class="py-0.5 pr-2 text-on-surface-variant/70 whitespace-nowrap">融资余额</td><td class="py-0.5 font-mono font-semibold text-up">2.7万亿</td></tr>
             <tr class="border-b border-on-surface/[0.04]"><td class="py-0.5 pr-2 text-on-surface-variant/70 whitespace-nowrap">日均成交</td><td class="py-0.5 font-mono font-semibold">2.63万亿</td></tr>
@@ -376,7 +377,7 @@ tailwind.config = {
         </div>
         <div>
           <div class="text-[9px] font-mono font-semibold text-on-surface-variant/60 uppercase tracking-wider mb-1.5 border-b border-on-surface/[0.06] pb-1">🇺🇸 美国</div>
-          <table class="w-full text-[10px]">
+          <table id="macro-us-table" class="w-full text-[10px]">
             <tr class="border-b border-on-surface/[0.04]"><td class="py-0.5 pr-2 text-on-surface-variant/70 whitespace-nowrap">标普500 PE</td><td class="py-0.5 font-mono font-semibold text-up">24.8(88%分位)</td></tr>
             <tr class="border-b border-on-surface/[0.04]"><td class="py-0.5 pr-2 text-on-surface-variant/70 whitespace-nowrap">纳指100 PE</td><td class="py-0.5 font-mono font-semibold text-up">32.5(82%分位)</td></tr>
             <tr class="border-b border-on-surface/[0.04]"><td class="py-0.5 pr-2 text-on-surface-variant/70 whitespace-nowrap">CPI</td><td class="py-0.5 font-mono font-semibold text-up">+3.2%</td></tr>
@@ -398,7 +399,7 @@ tailwind.config = {
     <div class="liquid-glass rounded-2xl p-5 animate-entrance float-6" style="animation-delay:0.2s">
       <div class="flex items-center gap-2 mb-4">
         <span class="w-2 h-2 rounded-full bg-primary"></span>
-        <h3 class="font-display font-semibold text-sm text-on-surface">跨市场跨行业基金组合 · 15只</h3>
+        <h3 class="font-display font-semibold text-sm text-on-surface">跨市场跨行业基金组合 · <span id="fund-count">15</span>只</h3>
         <span class="tag-badge bg-primary/10 text-primary ml-auto text-[9px]">doko-research 调研精选</span>
       </div>
       <div class="overflow-x-auto">
@@ -408,7 +409,7 @@ tailwind.config = {
               <th class="text-left py-1.5 px-2">市场</th><th class="text-left py-1.5 px-2">板块</th><th class="text-left py-1.5 px-2">基金名称</th><th class="text-left py-1.5 px-2">代码</th><th class="text-left py-1.5 px-2">类型</th><th class="text-right py-1.5 px-2">仓位</th><th class="text-right py-1.5 px-2">净值</th><th class="text-right py-1.5 px-2">日涨跌</th><th class="text-right py-1.5 px-2">1月收益</th>
             </tr>
           </thead>
-          <tbody>
+          <tbody id="fund-table-body">
             <tr class="table-row-hover border-b border-on-surface/[0.04]"><td class="py-1.5 px-2"><span class="tag-badge bg-on-surface/5 text-on-surface">A股</span></td><td class="py-1.5 px-2 font-mono text-[9px] text-on-surface-variant/60">半导体设备</td><td class="py-1.5 px-2 font-semibold text-on-surface">易方达半导体设备ETF联接A</td><td class="py-1.5 px-2 font-mono text-[10px] text-primary font-semibold">021893</td><td class="py-1.5 px-2 text-on-surface-variant/60 text-[9px]">指数联接</td><td class="py-1.5 px-2 text-right font-mono font-semibold">9%</td><td class="py-1.5 px-2 text-right font-mono text-[10px]">2.3500</td><td class="py-1.5 px-2 text-right font-mono text-up">+1.52%</td><td class="py-1.5 px-2 text-right font-mono text-up">+12.50%</td></tr>
             <tr class="table-row-hover border-b border-on-surface/[0.04]"><td class="py-1.5 px-2"><span class="tag-badge bg-on-surface/5 text-on-surface">A股</span></td><td class="py-1.5 px-2 font-mono text-[9px] text-on-surface-variant/60">芯片</td><td class="py-1.5 px-2 font-semibold text-on-surface">华夏国证半导体芯片ETF联接A</td><td class="py-1.5 px-2 font-mono text-[10px] text-primary font-semibold">008887</td><td class="py-1.5 px-2 text-on-surface-variant/60 text-[9px]">指数联接</td><td class="py-1.5 px-2 text-right font-mono font-semibold">7%</td><td class="py-1.5 px-2 text-right font-mono text-[10px]">1.5210</td><td class="py-1.5 px-2 text-right font-mono text-up">+2.10%</td><td class="py-1.5 px-2 text-right font-mono text-up">+9.50%</td></tr>
             <tr class="table-row-hover border-b border-on-surface/[0.04]"><td class="py-1.5 px-2"><span class="tag-badge bg-on-surface/5 text-on-surface">A股</span></td><td class="py-1.5 px-2 font-mono text-[9px] text-on-surface-variant/60">CPO光通信</td><td class="py-1.5 px-2 font-semibold text-on-surface">通信ETF华夏联接A</td><td class="py-1.5 px-2 font-mono text-[10px] text-primary font-semibold">008086</td><td class="py-1.5 px-2 text-on-surface-variant/60 text-[9px]">指数联接</td><td class="py-1.5 px-2 text-right font-mono font-semibold">8%</td><td class="py-1.5 px-2 text-right font-mono text-[10px]">1.3500</td><td class="py-1.5 px-2 text-right font-mono text-up">+3.20%</td><td class="py-1.5 px-2 text-right font-mono text-up">+18.60%</td></tr>
@@ -463,13 +464,13 @@ tailwind.config = {
         <span class="w-2 h-2 rounded-full bg-primary-container"></span>
         <h3 class="font-display font-semibold text-xs text-on-surface">仓位分配</h3>
       </div>
-      <div class="space-y-1.5 mb-3 text-[11px]">
+      <div id="allocation-list" class="space-y-1.5 mb-3 text-[11px]">
         <div class="flex items-center gap-2"><span class="w-2.5 h-2.5 rounded-sm bg-primary"></span><span class="text-on-surface">进攻</span><span class="ml-auto font-mono font-semibold">55%</span></div>
         <div class="flex items-center gap-2"><span class="w-2.5 h-2.5 rounded-sm bg-secondary"></span><span class="text-on-surface">防守</span><span class="ml-auto font-mono font-semibold">30%</span></div>
         <div class="flex items-center gap-2"><span class="w-2.5 h-2.5 rounded-sm bg-down"></span><span class="text-on-surface">对冲</span><span class="ml-auto font-mono font-semibold">10%</span></div>
         <div class="flex items-center gap-2"><span class="w-2.5 h-2.5 rounded-sm bg-on-surface/20"></span><span class="text-on-surface">现金</span><span class="ml-auto font-mono font-semibold">5%</span></div>
       </div>
-      <div class="p-2.5 bg-surface-container-low rounded-xl text-[10px] font-mono text-on-surface-variant/70">
+      <div id="allocation-summary" class="p-2.5 bg-surface-container-low rounded-xl text-[10px] font-mono text-on-surface-variant/70">
         跨境：<strong class="text-primary">A股60% · 港股13% · 美股13% · 商品5% · 海外债5% · 现金4%</strong>
       </div>
     </div>
@@ -501,13 +502,332 @@ tailwind.config = {
   </div>
 
   <!-- Footer -->
-  <div class="text-center text-[9px] font-mono text-on-surface-variant/30 mt-8">
+  <div id="footer-source" class="text-center text-[9px] font-mono text-on-surface-variant/30 mt-8">
     数据来源：天天基金 · 东方财富 · 新浪财经 · TradingKey ｜ 2026.05.26 ｜ doko-research
   </div>
 </main>
 
 <!-- ═══════════ INTERACTIVITY ═══════════ -->
 <script>
+(function(){
+  var INDEX_ORDER = ["csi300", "sh_comp", "gem", "star50", "hsi", "hstech", "sp500", "nasdaq"];
+  var VALUATION_ORDER = ["csi_all", "hsi", "sp500", "csi300", "csi500", "gem", "sh_comp", "star50"];
+  var MARKET_LABELS = {
+    a_share: ["A股", "bg-on-surface/5 text-on-surface"],
+    hk: ["港股", "bg-error/10 text-error"],
+    us: ["美股", "bg-primary/10 text-primary"],
+    commodity: ["商品", "bg-gold-soft text-gold-deep"],
+    overseas: ["海外债", "bg-down/10 text-down"],
+    cash: ["现金", "bg-on-surface/10 text-on-surface-variant"]
+  };
+  var CATEGORY_LABELS = {
+    semiconductor_equip: "半导体设备",
+    chip: "芯片",
+    cpo_optical: "CPO光通信",
+    ai_tech: "AI/科技",
+    metals_mining: "有色矿业",
+    energy_storage: "光伏储能",
+    dividend_lowvol: "红利低波",
+    free_cashflow: "自由现金流",
+    short_bond: "现金/短债",
+    hstech: "港股科技",
+    hk_dividend: "港股红利",
+    sp500: "标普500",
+    nasdaq: "纳斯达克",
+    gold: "黄金",
+    overseas_bond: "海外债"
+  };
+  var ROLE_COLORS = {
+    "进攻": "bg-primary",
+    "防守": "bg-secondary",
+    "对冲": "bg-down",
+    "现金": "bg-on-surface/20"
+  };
+
+  function escapeHtml(value) {
+    return String(value == null ? "" : value)
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;")
+      .replace(/'/g, "&#39;");
+  }
+
+  function setHtml(id, html) {
+    var el = document.getElementById(id);
+    if (el) el.innerHTML = html;
+  }
+
+  function formatDate(value) {
+    if (!value) return "--";
+    var text = String(value);
+    var date = text.slice(0, 10);
+    return date.length === 10 ? date.replace(/-/g, ".") : text;
+  }
+
+  function numberValue(value) {
+    var n = Number(value);
+    return Number.isFinite(n) ? n : null;
+  }
+
+  function formatNumber(value, digits) {
+    var n = numberValue(value);
+    if (n == null) return "--";
+    return n.toLocaleString("zh-CN", { maximumFractionDigits: digits == null ? 2 : digits });
+  }
+
+  function formatFixed(value, digits) {
+    var n = numberValue(value);
+    if (n == null) return "--";
+    return n.toFixed(digits);
+  }
+
+  function formatPct(value, digits) {
+    var n = numberValue(value);
+    if (n == null) return "--";
+    var sign = n > 0 ? "+" : "";
+    return sign + n.toFixed(digits == null ? 2 : digits) + "%";
+  }
+
+  function pctClass(value) {
+    var n = numberValue(value);
+    if (n == null) return "text-on-surface-variant";
+    return n >= 0 ? "text-up" : "text-down";
+  }
+
+  function levelColor(level) {
+    return level === "bad" ? "bg-error" : level === "warn" ? "bg-[#f59e0b]" : "bg-down";
+  }
+
+  function valueColor(level) {
+    return level === "bad" ? "text-error" : level === "warn" ? "text-[#f59e0b]" : "text-down";
+  }
+
+  function barClass(value) {
+    var n = numberValue(value);
+    if (n == null || n < 60) return "bar-fill-cool";
+    if (n >= 85) return "bar-fill-hot";
+    return "bar-fill-warm";
+  }
+
+  function barTextClass(value) {
+    var n = numberValue(value);
+    if (n == null || n < 60) return "text-down";
+    if (n >= 85) return "text-error";
+    return "text-[#f59e0b]";
+  }
+
+  function fetchJson(path) {
+    return fetch(path + "?v=" + Date.now()).then(function(resp) {
+      if (!resp.ok) throw new Error(path + " " + resp.status);
+      return resp.json();
+    });
+  }
+
+  function renderTicker(market) {
+    var indices = market.indices || {};
+    var items = INDEX_ORDER.map(function(key) { return indices[key]; }).filter(Boolean);
+    var html = items.map(function(item) {
+      return '<span class="font-mono text-[10px] tracking-wider text-on-surface-variant/60">' +
+        escapeHtml(item.short || item.name) + ' ' + formatNumber(item.price, 2) +
+        ' <span class="' + pctClass(item.change_pct) + '">' + formatPct(item.change_pct, 2) + '</span></span>';
+    }).join("");
+    setHtml("ticker-track", html + html);
+  }
+
+  function renderValuations(market) {
+    var indices = market.indices || {};
+    var items = VALUATION_ORDER.map(function(key) { return indices[key]; })
+      .filter(function(item) { return item && numberValue(item.pe_percentile) != null; });
+    setHtml("valuation-bars", items.map(function(item) {
+      var pct = Math.max(0, Math.min(100, Number(item.pe_percentile)));
+      return '<div><div class="flex justify-between text-[10px] mb-1"><span class="text-on-surface">' +
+        escapeHtml(item.name) + '</span><span class="font-mono ' + barTextClass(pct) + ' font-semibold">' +
+        pct.toFixed(1) + '%</span></div><div class="h-1.5 bg-on-surface/[0.06] rounded-full overflow-hidden">' +
+        '<div class="bar-fill ' + barClass(pct) + '" style="width:' + pct + '%"></div></div></div>';
+    }).join(""));
+  }
+
+  function renderSignals(market) {
+    var signals = Array.isArray(market.signals) ? market.signals : [];
+    var counts = signals.reduce(function(acc, item) {
+      acc[item.level] = (acc[item.level] || 0) + 1;
+      return acc;
+    }, {});
+    setHtml("signal-count", (counts.bad || 0) + "红·" + (counts.warn || 0) + "黄·" + (counts.good || 0) + "绿");
+    setHtml("signals-list", signals.map(function(item, index) {
+      var border = index === signals.length - 1 ? "" : " border-b border-on-surface/[0.06]";
+      return '<div class="flex justify-between items-center py-1' + border + ' text-[10px]"><span class="flex items-center gap-2">' +
+        '<span class="w-1.5 h-1.5 rounded-full ' + levelColor(item.level) + '"></span>' +
+        escapeHtml(item.label) + '</span><span class="font-mono font-semibold ' + valueColor(item.level) + '">' +
+        escapeHtml(item.value) + '</span></div>';
+    }).join(""));
+    if (market.verdict) {
+      setHtml("alert-text", escapeHtml(market.verdict));
+      setHtml("market-verdict", '<strong class="text-on-surface">研判：</strong>' + escapeHtml(market.verdict));
+    }
+  }
+
+  function sectorTag(item) {
+    var cls = item.group === "hot" ? "bg-error/10 text-error" : item.group === "warm" ? "bg-[#f59e0b]/10 text-[#f59e0b]" : "bg-down/10 text-down";
+    return '<span class="tag-badge ' + cls + '">' + escapeHtml(item.name) + ' ' + formatPct(item.change_pct, 2) + '</span>';
+  }
+
+  function renderSectors(sectors) {
+    var industries = Array.isArray(sectors.industries) ? sectors.industries : [];
+    setHtml("sector-hot", industries.filter(function(item) { return item.group === "hot"; }).map(sectorTag).join(""));
+    setHtml("sector-warm", industries.filter(function(item) { return item.group === "warm"; }).map(sectorTag).join(""));
+    setHtml("sector-cool", industries.filter(function(item) { return item.group !== "hot" && item.group !== "warm"; }).map(sectorTag).join(""));
+  }
+
+  function tableRows(rows) {
+    return rows.map(function(row, index) {
+      var border = index === rows.length - 1 ? "" : " border-b border-on-surface/[0.04]";
+      return '<tr class="' + border + '"><td class="py-0.5 pr-2 text-on-surface-variant/70 whitespace-nowrap">' +
+        escapeHtml(row[0]) + '</td><td class="py-0.5 font-mono font-semibold ' + (row[2] || "") + '">' +
+        escapeHtml(row[1]) + '</td></tr>';
+    }).join("");
+  }
+
+  function renderMacro(market) {
+    var indices = market.indices || {};
+    var macro = market.macro || {};
+    var us = market.us_macro || {};
+    var margin = numberValue(macro.margin_balance);
+    var marginText = margin == null ? "--" : (margin >= 1000 ? (margin / 10000).toFixed(2) + "万亿" : margin.toFixed(2) + "万亿");
+    setHtml("macro-cn-table", tableRows([
+      ["上证指数", formatNumber(indices.sh_comp && indices.sh_comp.price, 2) + " 点"],
+      ["融资余额", marginText, "text-up"],
+      ["日均成交", formatNumber(macro.avg_volume, 2) + "万亿"],
+      ["新开户数", formatNumber(macro.new_accounts, 0) + "万", "text-up"],
+      ["ERP", formatNumber(macro.erp, 2) + "%"],
+      ["CPI", formatPct(macro.cpi, 1), "text-down"],
+      ["PPI", formatPct(macro.ppi, 1), "text-down"],
+      ["PMI", formatNumber(macro.pmi, 1), "text-down"]
+    ]));
+    setHtml("macro-us-table", tableRows([
+      ["标普500 PE", formatNumber(us.sp500_pe, 1) + "(" + formatNumber(us.sp500_pe_percentile, 0) + "%分位)", "text-up"],
+      ["纳指100 PE", formatNumber(us.nasdaq_pe, 1) + "(" + formatNumber(us.nasdaq_pe_percentile, 0) + "%分位)", "text-up"],
+      ["CPI", formatPct(us.us_cpi, 1), "text-up"],
+      ["ISM PMI", formatNumber(us.us_pmi_ism, 1), "text-down"],
+      ["联邦基金利率", us.fed_rate || "--"],
+      ["失业率", formatNumber(us.us_unemployment, 1) + "%", "text-down"],
+      ["GDP Q1", formatPct(us.us_gdp_q1, 1), "text-down"],
+      ["10Y美债", formatNumber(us.us_10y_yield, 2) + "%"],
+      ["VIX", formatNumber(us.vix, 1), "text-down"],
+      ["DXY", formatNumber(us.dxy, 1)]
+    ]));
+  }
+
+  function marketBadge(market) {
+    var config = MARKET_LABELS[market] || [market || "--", "bg-on-surface/5 text-on-surface"];
+    return '<span class="tag-badge ' + config[1] + '">' + escapeHtml(config[0]) + '</span>';
+  }
+
+  function renderFunds(fundsData) {
+    var funds = Array.isArray(fundsData.funds) ? fundsData.funds : [];
+    var portfolio = fundsData.portfolio || {};
+    setHtml("fund-count", String(funds.length));
+    setHtml("fund-table-body", funds.map(function(fund, index) {
+      var border = index === funds.length - 1 ? "" : " border-b border-on-surface/[0.04]";
+      var category = CATEGORY_LABELS[fund.category] || String(fund.category || "").replace(/_/g, "/");
+      return '<tr class="table-row-hover' + border + '">' +
+        '<td class="py-1.5 px-2">' + marketBadge(fund.market) + '</td>' +
+        '<td class="py-1.5 px-2 font-mono text-[9px] text-on-surface-variant/60">' + escapeHtml(category) + '</td>' +
+        '<td class="py-1.5 px-2 font-semibold text-on-surface">' + escapeHtml(fund.name) + '</td>' +
+        '<td class="py-1.5 px-2 font-mono text-[10px] text-primary font-semibold">' + escapeHtml(fund.code) + '</td>' +
+        '<td class="py-1.5 px-2 text-on-surface-variant/60 text-[9px]">' + escapeHtml(fund.type) + '</td>' +
+        '<td class="py-1.5 px-2 text-right font-mono font-semibold">' + formatNumber(fund.weight, 0) + '%</td>' +
+        '<td class="py-1.5 px-2 text-right font-mono text-[10px]">' + formatFixed(fund.nav, 4) + '</td>' +
+        '<td class="py-1.5 px-2 text-right font-mono ' + pctClass(fund.daily_change_pct) + '">' + formatPct(fund.daily_change_pct, 2) + '</td>' +
+        '<td class="py-1.5 px-2 text-right font-mono ' + pctClass(fund.return_1m) + '">' + formatPct(fund.return_1m, 2) + '</td>' +
+        '</tr>';
+    }).join(""));
+    renderAllocation(funds, portfolio);
+    renderPortfolioReturn(funds, portfolio);
+  }
+
+  function sumBy(items, keyFn) {
+    return items.reduce(function(acc, item) {
+      var key = keyFn(item);
+      acc[key] = (acc[key] || 0) + (numberValue(item.weight) || 0);
+      return acc;
+    }, {});
+  }
+
+  function normalizeWeightMap(map) {
+    return Object.keys(map || {}).reduce(function(acc, key) {
+      var value = numberValue(map[key]);
+      if (value != null) acc[key] = value;
+      return acc;
+    }, {});
+  }
+
+  function renderAllocation(funds, portfolio) {
+    var byRole = Object.keys(portfolio.role_weights || {}).length ?
+      normalizeWeightMap(portfolio.role_weights) :
+      sumBy(funds, function(fund) { return fund.role || "未分类"; });
+    var roleOrder = ["进攻", "防守", "对冲", "现金"];
+    setHtml("allocation-list", roleOrder.filter(function(role) { return byRole[role] != null; }).map(function(role) {
+      return '<div class="flex items-center gap-2"><span class="w-2.5 h-2.5 rounded-sm ' + (ROLE_COLORS[role] || "bg-on-surface/20") + '"></span>' +
+        '<span class="text-on-surface">' + escapeHtml(role) + '</span><span class="ml-auto font-mono font-semibold">' +
+        formatNumber(byRole[role], 0) + '%</span></div>';
+    }).join(""));
+
+    var byMarket = Object.keys(portfolio.market_weights || {}).length ?
+      normalizeWeightMap(portfolio.market_weights) :
+      sumBy(funds, function(fund) { return fund.role === "现金" ? "cash" : fund.market; });
+    var marketOrder = ["a_share", "hk", "us", "commodity", "overseas", "cash"];
+    var summary = marketOrder.filter(function(market) { return byMarket[market] != null; }).map(function(market) {
+      return (MARKET_LABELS[market] ? MARKET_LABELS[market][0] : market) + formatNumber(byMarket[market], 0) + "%";
+    }).join(" · ");
+    setHtml("allocation-summary", '跨境：<strong class="text-primary">' + escapeHtml(summary) + '</strong>');
+  }
+
+  function renderPortfolioReturn(funds, portfolio) {
+    var portfolioReturn = numberValue(portfolio.weighted_return_6m);
+    if (portfolioReturn != null) {
+      setHtml("portfolio-return", formatPct(portfolioReturn, 1));
+      return;
+    }
+    var totalWeight = funds.reduce(function(sum, fund) { return sum + (numberValue(fund.weight) || 0); }, 0);
+    var weighted = funds.reduce(function(sum, fund) {
+      var weight = numberValue(fund.weight) || 0;
+      var ret = numberValue(fund.return_6m);
+      return ret == null ? sum : sum + weight * ret;
+    }, 0);
+    if (totalWeight > 0) setHtml("portfolio-return", formatPct(weighted / totalWeight, 1));
+  }
+
+  function renderFooter(market, funds, sectors) {
+    var updated = [market.updated, funds.updated, sectors.updated].filter(Boolean).sort().pop();
+    setHtml("last-updated", formatDate(updated));
+    setHtml("footer-source", "数据来源：data/market.json · data/funds.json · data/sectors.json ｜ " + formatDate(updated) + " ｜ 自动更新");
+  }
+
+  function renderDashboard(data) {
+    var market = data[0] || {};
+    var funds = data[1] || {};
+    var sectors = data[2] || {};
+    renderTicker(market);
+    renderValuations(market);
+    renderSignals(market);
+    renderMacro(market);
+    renderSectors(sectors);
+    renderFunds(funds);
+    renderFooter(market, funds, sectors);
+  }
+
+  Promise.all([
+    fetchJson("data/market.json"),
+    fetchJson("data/funds.json"),
+    fetchJson("data/sectors.json")
+  ]).then(renderDashboard).catch(function(error) {
+    console.error("Dashboard data load failed", error);
+    setHtml("footer-source", "数据加载失败：" + escapeHtml(error.message));
+  });
+})();
+
 (function(){
   // ── 1. PARALLAX BLOBS ──
   var blobs = document.querySelectorAll('.js-parallax-blob');

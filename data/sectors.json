@@ -1,35 +1,324 @@
 {
-  "updated": "2026-05-26T14:30:00+08:00",
+  "updated": "2026-05-26T17:03:48+08:00",
   "industries": [
-    {"code": "BK0001", "name": "消费电子", "change_pct": 28.85, "group": "hot"},
-    {"code": "BK0002", "name": "芯片产业", "change_pct": 28.42, "group": "hot"},
-    {"code": "BK0003", "name": "科创AI", "change_pct": 25.90, "group": "hot"},
-    {"code": "BK0004", "name": "通信设备", "change_pct": 23.89, "group": "hot"},
-    {"code": "BK0005", "name": "中证高装", "change_pct": 18.38, "group": "hot"},
-    {"code": "BK0006", "name": "新能源车", "change_pct": 15.23, "group": "hot"},
-    {"code": "BK0007", "name": "CS计算机", "change_pct": 12.95, "group": "hot"},
-    {"code": "BK0008", "name": "机器人", "change_pct": 12.50, "group": "hot"},
-    {"code": "BK0009", "name": "云计算", "change_pct": 9.91, "group": "warm"},
-    {"code": "BK0010", "name": "细分化工", "change_pct": 9.95, "group": "warm"},
-    {"code": "BK0011", "name": "卫星产业", "change_pct": 8.61, "group": "warm"},
-    {"code": "BK0012", "name": "红利质量", "change_pct": 8.09, "group": "warm"},
-    {"code": "BK0013", "name": "房地产", "change_pct": 5.99, "group": "cool"},
-    {"code": "BK0014", "name": "恒生科技", "change_pct": 3.86, "group": "cool"},
-    {"code": "BK0015", "name": "保险", "change_pct": 1.72, "group": "cool"},
-    {"code": "BK0016", "name": "CS食品饮", "change_pct": 0.83, "group": "cool"},
-    {"code": "BK0017", "name": "中证银行", "change_pct": -0.71, "group": "cool"},
-    {"code": "BK0018", "name": "中证白酒", "change_pct": -2.17, "group": "cool"}
+    {
+      "code": "BK0001",
+      "name": "消费电子",
+      "change_pct": 8.85,
+      "group": "warm",
+      "source_code": "BK1037",
+      "source_name": "消费电子",
+      "price": 2387.95,
+      "return_1m": 8.85,
+      "as_of": "2026-05-26",
+      "source_secid": "90.BK1037"
+    },
+    {
+      "code": "BK0002",
+      "name": "芯片产业",
+      "change_pct": 24.83,
+      "group": "hot",
+      "source_code": "BK1036",
+      "source_name": "半导体",
+      "price": 3007.02,
+      "return_1m": 24.83,
+      "as_of": "2026-05-26",
+      "source_secid": "90.BK1036"
+    },
+    {
+      "code": "BK0003",
+      "name": "科创AI",
+      "change_pct": -0.73,
+      "group": "cool",
+      "source_code": "BK0800",
+      "source_name": "人工智能",
+      "price": 1949.98,
+      "return_1m": -0.73,
+      "as_of": "2026-05-26",
+      "source_secid": "90.BK0800"
+    },
+    {
+      "code": "BK0004",
+      "name": "通信设备",
+      "change_pct": 1.61,
+      "group": "cool",
+      "source_code": "BK0448",
+      "source_name": "通信设备",
+      "price": 26163.56,
+      "return_1m": 1.61,
+      "as_of": "2026-05-26",
+      "source_secid": "90.BK0448"
+    },
+    {
+      "code": "BK0005",
+      "name": "中证高装",
+      "change_pct": 18.38,
+      "group": "hot"
+    },
+    {
+      "code": "BK0006",
+      "name": "新能源车",
+      "change_pct": 2.63,
+      "group": "cool",
+      "source_code": "BK0900",
+      "source_name": "新能源车",
+      "price": 2799.07,
+      "return_1m": 2.63,
+      "as_of": "2026-05-26",
+      "source_secid": "90.BK0900"
+    },
+    {
+      "code": "BK0007",
+      "name": "CS计算机",
+      "change_pct": 1.4,
+      "group": "cool",
+      "source_code": "BK0735",
+      "source_name": "计算机设备",
+      "price": 1786.56,
+      "return_1m": 1.4,
+      "as_of": "2026-05-26",
+      "source_secid": "90.BK0735"
+    },
+    {
+      "code": "BK0008",
+      "name": "机器人",
+      "change_pct": 3.87,
+      "group": "cool",
+      "source_code": "BK1090",
+      "source_name": "机器人概念",
+      "price": 2295.06,
+      "return_1m": 3.87,
+      "as_of": "2026-05-26",
+      "source_secid": "90.BK1090"
+    },
+    {
+      "code": "BK0009",
+      "name": "云计算",
+      "change_pct": -3.4,
+      "group": "cool",
+      "source_code": "BK0579",
+      "source_name": "云计算",
+      "price": 3708.84,
+      "return_1m": -3.4,
+      "as_of": "2026-05-26",
+      "source_secid": "90.BK0579"
+    },
+    {
+      "code": "BK0010",
+      "name": "细分化工",
+      "change_pct": -3.13,
+      "group": "cool",
+      "source_code": "BK0512",
+      "source_name": "化工原料",
+      "price": 29858.04,
+      "return_1m": -3.13,
+      "as_of": "2026-05-26",
+      "source_secid": "90.BK0512"
+    },
+    {
+      "code": "BK0011",
+      "name": "卫星产业",
+      "change_pct": -1.97,
+      "group": "cool",
+      "source_code": "BK0921",
+      "source_name": "卫星互联网",
+      "price": 2302.99,
+      "return_1m": -1.97,
+      "as_of": "2026-05-26",
+      "source_secid": "90.BK0921"
+    },
+    {
+      "code": "BK0012",
+      "name": "红利质量",
+      "change_pct": -2.78,
+      "group": "cool",
+      "source_code": "BK1641",
+      "source_name": "红利股",
+      "price": 973.25,
+      "return_1m": -2.78,
+      "as_of": "2026-05-26",
+      "source_secid": "90.BK1641"
+    },
+    {
+      "code": "BK0013",
+      "name": "房地产",
+      "change_pct": -1.35,
+      "group": "cool",
+      "source_code": "BK0451",
+      "source_name": "房地产开发",
+      "price": 14558.4,
+      "return_1m": -1.35,
+      "as_of": "2026-05-26",
+      "source_secid": "90.BK0451"
+    },
+    {
+      "code": "BK0014",
+      "name": "恒生科技",
+      "change_pct": 1.67,
+      "group": "cool",
+      "source_name": "恒生科技指数",
+      "source_tencent": "hkHSTECH",
+      "price": 4946.88,
+      "return_1m": 1.67,
+      "as_of": "2026-05-26"
+    },
+    {
+      "code": "BK0015",
+      "name": "保险",
+      "change_pct": -6.84,
+      "group": "cool",
+      "source_code": "BK0474",
+      "source_name": "保险Ⅱ",
+      "price": 1284.73,
+      "return_1m": -6.84,
+      "as_of": "2026-05-26",
+      "source_secid": "90.BK0474"
+    },
+    {
+      "code": "BK0016",
+      "name": "CS食品饮",
+      "change_pct": -6.6,
+      "group": "cool",
+      "source_code": "BK1280",
+      "source_name": "食品加工",
+      "price": 4382.98,
+      "return_1m": -6.6,
+      "as_of": "2026-05-26",
+      "source_secid": "90.BK1280"
+    },
+    {
+      "code": "BK0017",
+      "name": "中证银行",
+      "change_pct": -3.71,
+      "group": "cool",
+      "source_code": "BK0475",
+      "source_name": "银行Ⅱ",
+      "price": 4038.45,
+      "return_1m": -3.71,
+      "as_of": "2026-05-26",
+      "source_secid": "90.BK0475"
+    },
+    {
+      "code": "BK0018",
+      "name": "中证白酒",
+      "change_pct": -2.99,
+      "group": "cool",
+      "source_code": "BK0896",
+      "source_name": "白酒",
+      "price": 1993.84,
+      "return_1m": -2.99,
+      "as_of": "2026-05-26",
+      "source_secid": "90.BK0896"
+    }
   ],
   "concepts_top20": [
-    {"code": "GN001", "name": "AI服务器", "change_pct": 28.5},
-    {"code": "GN002", "name": "CPO光通信", "change_pct": 25.8},
-    {"code": "GN003", "name": "HBM存储", "change_pct": 22.3},
-    {"code": "GN004", "name": "先进封装", "change_pct": 20.5},
-    {"code": "GN005", "name": "机器人", "change_pct": 18.9},
-    {"code": "GN006", "name": "液冷散热", "change_pct": 17.2},
-    {"code": "GN007", "name": "低空经济", "change_pct": 15.6},
-    {"code": "GN008", "name": "卫星互联网", "change_pct": 14.8},
-    {"code": "GN009", "name": "固态电池", "change_pct": 13.5},
-    {"code": "GN010", "name": "核能", "change_pct": 12.1}
-  ]
+    {
+      "code": "GN001",
+      "name": "AI服务器",
+      "change_pct": 28.5,
+      "source_code": "BK1134",
+      "source_name": "算力概念"
+    },
+    {
+      "code": "GN002",
+      "name": "CPO光通信",
+      "change_pct": 16.36,
+      "source_code": "BK1128",
+      "source_name": "CPO概念",
+      "price": 9796.59,
+      "return_1m": 16.36,
+      "as_of": "2026-05-26",
+      "source_secid": "90.BK1128"
+    },
+    {
+      "code": "GN003",
+      "name": "HBM存储",
+      "change_pct": 22.3,
+      "source_code": "BK1152",
+      "source_name": "高带宽内存"
+    },
+    {
+      "code": "GN004",
+      "name": "先进封装",
+      "change_pct": 38.71,
+      "source_code": "BK1101",
+      "source_name": "先进封装",
+      "price": 3831.23,
+      "return_1m": 38.71,
+      "as_of": "2026-05-26",
+      "source_secid": "90.BK1101"
+    },
+    {
+      "code": "GN005",
+      "name": "机器人",
+      "change_pct": 3.87,
+      "source_code": "BK1090",
+      "source_name": "机器人概念",
+      "price": 2295.06,
+      "return_1m": 3.87,
+      "as_of": "2026-05-26",
+      "source_secid": "90.BK1090"
+    },
+    {
+      "code": "GN006",
+      "name": "液冷散热",
+      "change_pct": 17.2,
+      "source_code": "BK1138",
+      "source_name": "液冷概念"
+    },
+    {
+      "code": "GN007",
+      "name": "低空经济",
+      "change_pct": 15.6,
+      "source_code": "BK1166",
+      "source_name": "低空经济"
+    },
+    {
+      "code": "GN008",
+      "name": "卫星互联网",
+      "change_pct": 14.8,
+      "source_code": "BK0921",
+      "source_name": "卫星互联网"
+    },
+    {
+      "code": "GN009",
+      "name": "固态电池",
+      "change_pct": 13.5,
+      "source_code": "BK0968",
+      "source_name": "固态电池"
+    },
+    {
+      "code": "GN010",
+      "name": "核能",
+      "change_pct": 12.1,
+      "source_code": "BK0577",
+      "source_name": "核能核电"
+    }
+  ],
+  "_fetch": {
+    "sectors": {
+      "last_run_at": "2026-05-26T17:03:48+08:00",
+      "source": "push2.eastmoney.com + push2his.eastmoney.com",
+      "period": "近22个交易日",
+      "industry_matches": 4,
+      "industry_total": 18,
+      "industry_mapped": 17,
+      "industry_available": 17,
+      "unmapped_industries": [
+        "中证高装"
+      ],
+      "concept_matches": 2,
+      "concept_total": 10,
+      "concept_mapped": 10,
+      "concept_available": 3,
+      "unmapped_concepts": [],
+      "supports_manual_mapping": [
+        "source_code",
+        "source_name",
+        "source_secid",
+        "source_tencent",
+        "aliases"
+      ]
+    }
+  }
 }
