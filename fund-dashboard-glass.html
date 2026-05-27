@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
-<title>Liquid Capital · 2026Q2 跨市场基金投资看板</title>
+<title>基金面板 · 2026Q2 跨市场基金投资看板</title>
 <link rel="icon" href="data:,"/>
 <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Hanken+Grotesk:wght@600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet"/>
@@ -175,7 +175,7 @@ tailwind.config = {
 <!-- ═══════════ NAV ═══════════ -->
 <nav class="fixed top-0 w-full z-50 flex justify-between items-center px-6 lg:px-10 h-14 bg-surface/60 backdrop-blur-2xl border-b border-on-surface/5">
   <div class="flex items-center gap-3">
-    <span class="font-display text-lg font-bold shimmer-text">Liquid Capital</span>
+    <span class="font-display text-lg font-bold shimmer-text">基金面板</span>
     <span class="hidden sm:inline font-mono text-[10px] text-on-surface-variant/50 tracking-widest">2026 Q2</span>
   </div>
   <div class="flex items-center gap-3">
@@ -320,7 +320,7 @@ tailwind.config = {
         <span class="tag-badge bg-primary/10 text-primary ml-auto text-[9px]">分化剧烈</span>
       </div>
       <div class="mb-2.5">
-        <div class="text-[9px] font-mono text-on-surface-variant/60 mb-1.5 uppercase tracking-wider">科技成长 (涨幅 10%+)</div>
+        <div class="text-[9px] font-mono text-on-surface-variant/60 mb-1.5 uppercase tracking-wider">强势 (近1月 ≥10%)</div>
         <div id="sector-hot" class="flex flex-wrap gap-1">
           <span class="tag-badge bg-error/10 text-error">消费电子 +28.85%</span>
           <span class="tag-badge bg-error/10 text-error">芯片产业 +28.42%</span>
@@ -342,7 +342,7 @@ tailwind.config = {
         </div>
       </div>
       <div>
-        <div class="text-[9px] font-mono text-on-surface-variant/60 mb-1.5 uppercase tracking-wider">滞涨 / 下跌</div>
+        <div class="text-[9px] font-mono text-on-surface-variant/60 mb-1.5 uppercase tracking-wider">弱势 (近1月 ＜0%)</div>
         <div id="sector-cool" class="flex flex-wrap gap-1">
           <span class="tag-badge bg-down/10 text-down">房地产 +5.99%</span>
           <span class="tag-badge bg-down/10 text-down">恒生科技 +3.86%</span>
@@ -350,6 +350,13 @@ tailwind.config = {
           <span class="tag-badge bg-down/10 text-down">CS食品饮 +0.83%</span>
           <span class="tag-badge bg-down/10 text-down">中证银行 -0.71%</span>
           <span class="tag-badge bg-down/10 text-down">中证白酒 -2.17%</span>
+        </div>
+      </div>
+      <!-- 热门概念 -->
+      <div class="mt-3 pt-3 border-t border-on-surface/[0.06]">
+        <div class="text-[9px] font-mono text-on-surface-variant/60 mb-1.5 uppercase tracking-wider">🔥 热门概念 Top10</div>
+        <div id="concepts-list" class="flex flex-wrap gap-1">
+          <span class="tag-badge bg-primary/10 text-primary">--</span>
         </div>
       </div>
     </div>
@@ -406,7 +413,7 @@ tailwind.config = {
         <table class="w-full text-[11px] whitespace-nowrap">
           <thead>
             <tr class="border-b border-on-surface/[0.08] text-on-surface-variant/60 font-mono text-[9px] uppercase tracking-wider">
-              <th class="text-left py-1.5 px-2">市场</th><th class="text-left py-1.5 px-2">板块</th><th class="text-left py-1.5 px-2">基金名称</th><th class="text-left py-1.5 px-2">代码</th><th class="text-left py-1.5 px-2">类型</th><th class="text-right py-1.5 px-2">仓位</th><th class="text-right py-1.5 px-2">净值</th><th class="text-right py-1.5 px-2">日涨跌</th><th class="text-right py-1.5 px-2">1月收益</th>
+              <th class="text-left py-1.5 px-2">市场</th><th class="text-left py-1.5 px-2">板块</th><th class="text-left py-1.5 px-2">基金名称</th><th class="text-left py-1.5 px-2">代码</th><th class="text-left py-1.5 px-2">类型</th><th class="text-right py-1.5 px-2">仓位</th><th class="text-right py-1.5 px-2">净值</th><th class="text-right py-1.5 px-2">日涨跌</th><th class="text-right py-1.5 px-2">1月收益</th><th class="text-right py-1.5 px-2">3月收益</th><th class="text-right py-1.5 px-2">6月收益</th>
             </tr>
           </thead>
           <tbody id="fund-table-body">
@@ -669,15 +676,39 @@ tailwind.config = {
   }
 
   function sectorTag(item) {
-    var cls = item.group === "hot" ? "bg-error/10 text-error" : item.group === "warm" ? "bg-[#f59e0b]/10 text-[#f59e0b]" : "bg-down/10 text-down";
-    return '<span class="tag-badge ' + cls + '">' + escapeHtml(item.name) + ' ' + formatPct(item.change_pct, 2) + '</span>';
+    // 优先展示近一月收益，回退到当日涨跌
+    var pct = numberValue(item.return_1m) != null ? item.return_1m : item.change_pct;
+    var cls = numberValue(pct) >= 10 ? "bg-error/10 text-error"
+      : numberValue(pct) >= 0 ? "bg-[#f59e0b]/10 text-[#f59e0b]"
+      : "bg-down/10 text-down";
+    return '<span class="tag-badge ' + cls + '">' + escapeHtml(item.name) + ' ' + formatPct(pct, 2) + '</span>';
   }
 
   function renderSectors(sectors) {
     var industries = Array.isArray(sectors.industries) ? sectors.industries : [];
-    setHtml("sector-hot", industries.filter(function(item) { return item.group === "hot"; }).map(sectorTag).join(""));
-    setHtml("sector-warm", industries.filter(function(item) { return item.group === "warm"; }).map(sectorTag).join(""));
-    setHtml("sector-cool", industries.filter(function(item) { return item.group !== "hot" && item.group !== "warm"; }).map(sectorTag).join(""));
+    // 按近一月收益排序
+    var sorted = industries.slice().sort(function(a, b) {
+      return (numberValue(b.return_1m) || numberValue(b.change_pct) || 0) -
+             (numberValue(a.return_1m) || numberValue(a.change_pct) || 0);
+    });
+    setHtml("sector-hot", sorted.filter(function(item) {
+      return (numberValue(item.return_1m) || numberValue(item.change_pct) || 0) >= 10;
+    }).map(sectorTag).join(""));
+    setHtml("sector-warm", sorted.filter(function(item) {
+      var pct = numberValue(item.return_1m) || numberValue(item.change_pct) || 0;
+      return pct >= 0 && pct < 10;
+    }).map(sectorTag).join(""));
+    setHtml("sector-cool", sorted.filter(function(item) {
+      return (numberValue(item.return_1m) || numberValue(item.change_pct) || 0) < 0;
+    }).map(sectorTag).join(""));
+    // 热门概念
+    var concepts = Array.isArray(sectors.concepts_top20) ? sectors.concepts_top20 : [];
+    if (concepts.length) {
+      setHtml("concepts-list", concepts.slice(0, 10).map(function(item) {
+        return '<span class="tag-badge bg-primary/10 text-primary">' +
+          escapeHtml(item.name) + ' ' + formatPct(item.change_pct, 2) + '</span>';
+      }).join(""));
+    }
   }
 
   function tableRows(rows) {
@@ -741,6 +772,8 @@ tailwind.config = {
         '<td class="py-1.5 px-2 text-right font-mono text-[10px]">' + formatFixed(fund.nav, 4) + '</td>' +
         '<td class="py-1.5 px-2 text-right font-mono ' + pctClass(fund.daily_change_pct) + '">' + formatPct(fund.daily_change_pct, 2) + '</td>' +
         '<td class="py-1.5 px-2 text-right font-mono ' + pctClass(fund.return_1m) + '">' + formatPct(fund.return_1m, 2) + '</td>' +
+        '<td class="py-1.5 px-2 text-right font-mono ' + pctClass(fund.return_3m) + '">' + formatPct(fund.return_3m, 2) + '</td>' +
+        '<td class="py-1.5 px-2 text-right font-mono ' + pctClass(fund.return_6m) + '">' + formatPct(fund.return_6m, 2) + '</td>' +
         '</tr>';
     }).join(""));
     renderAllocation(funds, portfolio);

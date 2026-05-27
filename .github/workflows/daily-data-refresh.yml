@@ -2,8 +2,9 @@ name: Daily data refresh
 
 on:
   schedule:
-    # 18:00 Asia/Shanghai, Monday-Friday.
-    - cron: "0 10 * * 1-5"
+    # 10:00 CST — 开盘后, 14:00 CST — 收盘前, Monday-Friday.
+    - cron: "0 2 * * 1-5"
+    - cron: "0 6 * * 1-5"
   workflow_dispatch:
 
 permissions:
